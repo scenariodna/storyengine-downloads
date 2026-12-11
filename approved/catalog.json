@@ -4,15 +4,15 @@
       "label": "ChatGPT Integration",
       "file": "storyengine-integration-chatgpt.zip",
       "skill": "storyengine-integration",
-      "version": "1.3.11",
-      "sha256": "0d111f740941734de24472a4f8dc16d9ffd1992fd4535a7ebae4b0e9a2021192"
+      "version": "1.3.12",
+      "sha256": "fb7dae31a71f845f2da156398cd9e0aeb7fc7e68bbaa714313082ce181ece782"
     },
     {
       "label": "Claude Integration",
       "file": "storyengine-integration-claude.zip",
       "skill": "storyengine-integration",
-      "version": "1.3.11",
-      "sha256": "121002c7191399207057d6ef42f5b0e55f21021501c577e29066f472494e6551"
+      "version": "1.3.12",
+      "sha256": "072f157e9f7efd41d26b8b9fcbae94adcfb31913b95f005bf140fe0b3fd6b81f"
     },
     {
       "label": "Claude Inputs",
