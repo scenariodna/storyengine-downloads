@@ -1,0 +1,32 @@
+{
+  "packages": [
+    {
+      "label": "ChatGPT Integration",
+      "file": "storyengine-integration-chatgpt.zip",
+      "skill": "storyengine-integration",
+      "version": "1.3.5",
+      "sha256": "6ea4adadfac81337952ce0c5b4f3099596b297c7200d507147780b38784f8db5"
+    },
+    {
+      "label": "Claude Integration",
+      "file": "storyengine-integration-claude.zip",
+      "skill": "storyengine-integration",
+      "version": "1.3.5",
+      "sha256": "1df9156ebf4f60e5bc436c2521b6af6dc554943c0d9737ee9d548368cf9a998d"
+    },
+    {
+      "label": "Claude Inputs",
+      "file": "storyengine-inputs-claude.zip",
+      "skill": "storyengine-inputs",
+      "version": "1.2.6",
+      "sha256": "5b69635921f6c0fee3880c2b0bc96a921a8d02ece0218dd9d268b866d842f8ad"
+    },
+    {
+      "label": "Perplexity Audit Gate",
+      "file": "storyengine-audit-gate-perplexity.zip",
+      "skill": "storyengine-audit-gate",
+      "version": "1.3.5",
+      "sha256": "8f8038925b2d3fc10060c5aca6954f01c1535582294b0de4127dfa1f6881e451"
+    }
+  ]
+}
