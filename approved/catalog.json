@@ -5,7 +5,7 @@
       "file": "storyengine-integration-chatgpt.zip",
       "skill": "storyengine-integration",
       "version": "1.4.1",
-      "sha256": "7e81cb4628febb387a9ffc172b6b4f99b39f683b98fb736672d276d7f455721e"
+      "sha256": "709abefae2ca28373ec82838b2af8d52779ca88a3a913e7c4e80fc7394a5bfc8"
     },
     {
       "label": "Claude Integration",
