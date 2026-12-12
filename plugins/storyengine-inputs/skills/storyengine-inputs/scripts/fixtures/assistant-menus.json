@@ -1,0 +1,121 @@
+{
+  "Primer": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/cultural-intel-primer",
+    "observed_at": "2026-10-23",
+    "text": "Menu:\n\nSearch for news and social signals\nGenerate a Cultural Research Framework\nReturn to input menu\n\nReply with the step number (1–3).",
+    "expected_main_labels": [
+      "Search for news and social signals",
+      "Generate a Cultural Research Framework",
+      "Return to input menu"
+    ]
+  },
+  "Diagnostic": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/diagnostic-toolkit",
+    "observed_at": "2026-10-23",
+    "text": "Menu:\n\nPESTELE Signal Collection\nSignal Clustering\nSubculture Identification\nCulture Mapping\nDiagnostic Techniques\nInsight Synthesis\nAction Plan + Innovation Strategy\nSpeculative Futures / Bayesian Layer\n\nActions:\n\nA. Continue to next state\nB. Re-run current state\nC. Add more evidence\nD. Restart\n\nReply with the step number (1–8).",
+    "expected_main_labels": [
+      "PESTELE Signal Collection",
+      "Signal Clustering",
+      "Subculture Identification",
+      "Culture Mapping",
+      "Diagnostic Techniques",
+      "Insight Synthesis",
+      "Action Plan + Innovation Strategy",
+      "Speculative Futures / Bayesian Layer"
+    ]
+  },
+  "Contrarian": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/contrarian-toolkit",
+    "observed_at": "2026-10-23",
+    "text": "Full Diagnostic Menu:\n\nContrarian Setup\nPESTELE Signal Collection\nCognitive Dissonance Mapping\nSubculture Analysis (Live Sociolinguistic Signal Search)\nOutside-In Thinking\nRed Teaming + Semiotic Inversion\nDecolonization Framework\nAfrofuturism Lens + Counterfactual Simulation\nQueer Futurism Lens + Minority Report Analysis\n\nActions:\n\nA. Continue to next state B. Re-run current state C. Add more evidence D. Restart\n\nReply with the state number or action letter.",
+    "expected_main_labels": [
+      "Contrarian Setup",
+      "PESTELE Signal Collection",
+      "Cognitive Dissonance Mapping",
+      "Subculture Analysis (Live Sociolinguistic Signal Search)",
+      "Outside-In Thinking",
+      "Red Teaming + Semiotic Inversion",
+      "Decolonization Framework",
+      "Afrofuturism Lens + Counterfactual Simulation",
+      "Queer Futurism Lens + Minority Report Analysis"
+    ]
+  },
+  "Brand Decoder": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/brand-decoder",
+    "observed_at": "2026-10-23",
+    "text": "Steps:\n\nBrand Signal Collection\nMeaning System Extraction\nCode Classification\nTension & Contradiction Analysis\nStrategic Readout\nBrand Scene Render\n\nActions:\n\nA. Continue to Step 2: Meaning System Extraction\nB. Return to Main Menu\nC. Stress-test current interpretation\nD. Compare brand against competitor or category\nE. Search recent brand signals\n\nReply with the step number (1–6) or action letter (A–E).",
+    "expected_main_labels": [
+      "Brand Signal Collection",
+      "Meaning System Extraction",
+      "Code Classification",
+      "Tension & Contradiction Analysis",
+      "Strategic Readout",
+      "Brand Scene Render"
+    ]
+  },
+  "Regional Codes": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/regional-code-toolkit",
+    "observed_at": "2026-10-23",
+    "text": " Assistant = scenarioDNA Regional Assistant State = Main Menu Mode = navigation Context = [Countries / regions] | [Trend topic] | [Timeframe]\n\nMenu\n\nStates:\n\nContextual Signals\nHofstede Analysis\nSemiotic Code Analysis\nRegional Codebook\nPolitical and Social Influencers\nscenarioDNA Culture Mapping Analysis\nStart Over\n\nActions: A. Continue to [Next State Number]. [Next State Name] B. Return to Main Menu C. Regenerate current state D. Start Over\n\nReply with the state number, action letter, or \"next.\"\n\n",
+    "expected_main_labels": [
+      "Contextual Signals",
+      "Hofstede Analysis",
+      "Semiotic Code Analysis",
+      "Regional Codebook",
+      "Political and Social Influencers",
+      "scenarioDNA Culture Mapping Analysis",
+      "Start Over"
+    ]
+  },
+  "Packaging Analysis": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/packaging-analysis-toolkit",
+    "observed_at": "2026-10-23",
+    "text": "\nAssistant = Packaging Assistant\nStep / State = [Current State]\nMode = [setup / analysis]\nMenu 1: Next step\n1. Generate a Code Book\n2. Scan for news and social signals\n3. Generate an Innovation Render\n4. Generate Innovation Platforms\n5. Start over\nMenu 2\n1) Render: {Platform 1 name}\n2) Render: {Platform 2 name}\n3) Render: {Platform 3 name}\n4) Continue analysis\n5) Start over\nCommands:\n- /menu or menu = Show current main menu\n- /restart or restart = Clear current analytical state, retain module\n- /reset or reset = Clear session state, return to startup condition\n- /help or help = Show concise usage guidance\n\nReply with the number only.\n\n",
+    "expected_main_labels": [
+      "Generate a Code Book",
+      "Scan for news and social signals",
+      "Generate an Innovation Render",
+      "Generate Innovation Platforms",
+      "Start over"
+    ]
+  },
+  "Culture Mapping": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/culture-mapping-toolkit",
+    "observed_at": "2026-10-23",
+    "text": "Menu\nRun Contextual Signal Scan\nBuild Culture Map\nRun Archetype Analysis\nGenerate Speculative Design Futures\nGround with Real-World Examples\nActivate Interactive Archetypes\nReturn to Main Menu\nRefine or re-run current step\nAdd source material\nChange topic / inputs\nRestart\n\nReply with the number only.",
+    "expected_main_labels": [
+      "Run Contextual Signal Scan",
+      "Build Culture Map",
+      "Run Archetype Analysis",
+      "Generate Speculative Design Futures",
+      "Ground with Real-World Examples",
+      "Activate Interactive Archetypes"
+    ]
+  },
+  "Speculative Futures": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/speculative-futures-toolkit",
+    "observed_at": "2026-10-23",
+    "text": "Menu\nA) Utopia vs. Dystopia Mapping\nB) Speculative Histories\nC) Scan-to-Horizons\nD) Science Fiction Narrative Scan\nE) Futures Cone Builder\nF) Design Fiction & Speculative Prototyping\nPresent state: Speculative Futures Introduction\nNext: choose a lens (A–F) with a topic, type a lens alone to reuse the current topic, type /export to save, or type /reset.",
+    "expected_main_labels": [
+      "Utopia vs. Dystopia Mapping",
+      "Speculative Histories",
+      "Scan-to-Horizons",
+      "Science Fiction Narrative Scan",
+      "Futures Cone Builder",
+      "Design Fiction & Speculative Prototyping"
+    ]
+  },
+  "Crisis Simulator": {
+    "source_url": "https://storyengine.scenariodna.com/gpt5/crisis-simulator",
+    "observed_at": "2026-10-23",
+    "text": "Steps:\n\nInitial Contextual Scan\nMeaning Structure\nCrisis Simulation\nCurrent System Condition\nInterpretation & Stress Test\nTrajectory & Action\n\nActions:\n\nA. Continue to Current System Condition\nB. Return to Main Menu\n\nReply with the step number (1–6) or action letter (A–B).",
+    "expected_main_labels": [
+      "Initial Contextual Scan",
+      "Meaning Structure",
+      "Crisis Simulation",
+      "Current System Condition",
+      "Interpretation & Stress Test",
+      "Trajectory & Action"
+    ]
+  }
+}

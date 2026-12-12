@@ -23,6 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/check_downloads.py
+      - run: python tools/check_marketplace.py
       - uses: actions/upload-artifact@v4
         with:
           name: checked-downloads

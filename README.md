@@ -1,34 +1,40 @@
-# StoryEngine approved downloads
+# StoryEngine approved client skills
 
-This is the download shelf for scenarioDNA client skills. Working files and unfinished changes stay in the private StoryEngine skills repository. Student Workshop releases stay in the separate Analyzing Trends repository.
+Approved downloads and the Claude client marketplace live here. Development, experiments and reviews remain in a separate private repository. Nothing here reads from that repository automatically.
 
-The website at https://www.scenariodna.com/skilldownloads keeps its existing password. These downloadable files are public: anyone with a direct file link can download them.
+## Claude: install once, receive approved updates
 
-## Get the current approved files
+1. Open Claude → Plugins → Add → Add marketplace.
+2. Paste `https://github.com/scenariodna/storyengine-downloads`.
+3. Add **Storyengine integration** and **Storyengine inputs** from this marketplace.
+4. In **Add → Manage marketplaces**, keep **Sync automatically** on.
+5. If you previously uploaded the ZIPs, disable those **Local uploads / My Uploads** copies once the marketplace copies are active. Keep one active copy of each skill.
+6. Start a new chat: **StoryEngine Integration: Help me investigate [topic].**
+
+Integration guides the research workflow and living workbook. Inputs helps interpret pasted StoryEngine outputs. Under Manage marketplaces, **Check for updates** refreshes the approved version now. This sync is for Claude accounts that offer Add marketplace; use the ZIPs below if it is unavailable.
+
+## Manual downloads
 
 - [ChatGPT Integration](https://github.com/scenariodna/storyengine-downloads/releases/latest/download/storyengine-integration-chatgpt.zip)
 - [Claude Integration](https://github.com/scenariodna/storyengine-downloads/releases/latest/download/storyengine-integration-claude.zip)
 - [Claude Inputs](https://github.com/scenariodna/storyengine-downloads/releases/latest/download/storyengine-inputs-claude.zip)
 - [Perplexity Audit Gate](https://github.com/scenariodna/storyengine-downloads/releases/latest/download/storyengine-audit-gate-perplexity.zip)
 
-These addresses stay the same when a new approved release is published. They do not update skills already installed in ChatGPT or Perplexity.
+ChatGPT and Perplexity ZIP downloads do not update already installed copies automatically. Replace the existing upload when an approved update is available.
 
-## Release an improvement
+The client page at https://www.scenariodna.com/skilldownloads retains its password. These approved files and marketplace sources are public.
 
-1. Develop the change in the private repository. Test it with representative StoryEngine examples in the intended app.
-2. Put the approved ZIP files in `approved/`, keeping the four filenames unchanged. Update `approved/catalog.json` with their real versions and SHA-256 file checksums. Keep all four files in each release, including unchanged ones.
-3. GitHub checks the files and runs the tests included in each skill. A normal file change does not change the website downloads.
-4. When ready, open **Actions → Check and publish downloads → Run workflow**. Use **main** and turn on **Publish these checked files to the website download links**.
-5. The files are checked again. GitHub publishes the complete release only after the uploaded files have also been verified. The existing website buttons then deliver those files. No Squarespace upload or button edit is needed.
+## Maintaining approved releases
 
-The starting files are the same client versions previously offered on the website: Integration 1.3.5 for ChatGPT and Claude, Inputs 1.2.6, and Audit Gate 1.3.5. Newer experimental versions have not been substituted.
+Develop and test privately. Obtain Tim's approval before copying changes here. Updating the public marketplace source can automatically reach subscribed Claude users and is publication.
 
-## What the checks establish
+After approval:
+1. Copy the approved Claude package contents to the corresponding plugin folder and update its plugin version.
+2. Put the complete four-package download set in `approved/`; update the catalog checksums.
+3. Run the package and marketplace consistency checks.
+4. Use **Actions → Check and publish downloads → Run workflow**, with **Publish** enabled, to publish the checked downloads.
+5. Verify the downloads and installed sync. Record the result in the private repository.
 
-They check file integrity, archive contents, skill identity, version agreement, and the tests included in the packages. They do not establish the quality of live AI answers, whether an account can install a skill, or whether a live StoryEngine run succeeded. Test those separately before approving an improvement.
+Normal private commits never publish. Public marketplace source and ZIP releases must both be updated deliberately after approval. Keep earlier approved releases for rollback.
 
-## Go back to an earlier release
-
-Keep previous releases. To restore one, open it under **Releases**, choose **Edit**, mark it as the latest release and save. Check that all four downloads are present before doing so. The same website buttons will then serve the earlier files.
-
-© scenarioDNA. Public download availability does not change the skills' usage terms.
+© scenarioDNA. Public availability does not change usage terms.

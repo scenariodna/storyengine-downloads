@@ -1,0 +1,122 @@
+{
+  "name": "storyengine-inputs",
+  "version": "1.2.6",
+  "released": "2026-10-31",
+  "shared_files": [
+    "references/assistant-menus.json",
+    "references/assistant-menus.md",
+    "references/checks.md",
+    "references/map-geometry-standards.md",
+    "scripts/check_response.py",
+    "scripts/test_check_response.py",
+    "scripts/test_observed_menus.py",
+    "scripts/fixtures/assistant-menus.json"
+  ],
+  "works_with": {
+    "storyengine-integration": "1.3.4",
+    "storyengine-audit-gate": "1.3.4"
+  },
+  "changes": [
+    "1.2.6: Archetype order corrected to the counterclockwise language order in the live StoryEngine instructions of 31 October 2026: Rebel, Sage, Magician; Explorer, Creator, Jester; Hero, Lover, Innocent; Caregiver, Ruler, Everyman. Replaces the 1.2.5 order (Everyman first, Innocent first).",
+    "1.2.6: Tension partners corrected: each archetype mirrors its partner straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer).",
+    "1.2.6: Drawing-order rule added: drawings place the top row left to right as Everyman, Ruler, Caregiver | Innocent, Lover, Hero, so each archetype sits directly above its partner.",
+    "1.2.6: Shared files from StoryEngine Integration 1.3.4: map-geometry-standards.md (Archetype order and Drawing order sections), assistant-menus.json framework_rules, and check_response.py with the corrected partners and a new tension_slips check that flags pairs written as tensions that are not partners; tests updated.",
+    "1.2.5: Synced with the live StoryEngine instructions supplied by scenarioDNA on 30 October 2026 (Global Method Layer Section 1.1.3, Signals, Codes and Archetypes, and the framework anchor every assistant now carries).",
+    "1.2.5: Mainstream / Subculture are the halves above and below the X axis, as the live code defines them, not old axis wording. They are valid half labels; used as Y axis endpoints they are read as Static / Progressive and noted. Norm affirmation / norm resistance remain old wording.",
+    "1.2.5: map-geometry-standards.md adds the twelve fixed archetypes in wheel order (Residual Everyman, Ruler, Caregiver; Dominant Innocent, Lover, Hero; Emergent Explorer, Creator, Jester; Disruptive Rebel, Sage, Magician), tension partners, signals versus codes versus taxonomy, crossover, the order of operations, counterclockwise movement, and the rule that Johari and Greimas cells are not DEDR quadrants.",
+    "1.2.5: checks.md adds a Framework layers arrival check; check_response.py flags poles named as archetypes or codes, codes named with an archetype or quadrant, clockwise movement and archetypes placed outside their quadrant.",
+    "1.2.5: assistant-menus.json: all nine main menus confirmed against the live code (live_code_checked_at 2026-10-30); shared framework_rules added; Culture Mapping live_rules updated; Regional Codes alias 'Regenerate this state'.",
+    "1.2.5: Blocking into story spaces names the code as a behavior, places it where most of its signals land, and takes the archetype from its quadrant with its tension partner; SKILL.md carries the framework-layer check.",
+    "1.2.4: Culture Map vertical axis is Static (top) and Progressive (bottom) in every file, script and test. Mainstream / Subculture and norm affirmation / norm resistance are read as old wording and flagged, never used in new output.",
+    "1.2.4: Placement check matches the live Sandbox test: X cue (how the practice is organized) plus the signifier and the norm it affirms or reworks. No behavioral data required; response strengthens a placement but is not required. Replaces 1.3.1's action / response / context test.",
+    "1.2.4: Culture Mapping warning lines use Static / Progressive and the Sandbox's own test.",
+    "1.2.4: assistant-menus.json records Culture Mapping's startup inputs, one-state-per-response rule, the state each menu choice requires, and a dated digest of its live rules. check_response.py reports them.",
+    "1.2.4: New instruction-fit check in checks.md: a defect the assistant was instructed to produce becomes an instruction note for the maintainer, not a correction.",
+    "1.2.4: Shared files identical across Integration (Claude, ChatGPT), Inputs (Claude) and the Audit Gate (Perplexity).",
+    "1.2.2: Paired with storyengine-integration 1.3.0. Every prompt back into StoryEngine carries the gateway link, run instructions and what happens on return; a returned answer continues without a menu; a client with a question but no output gets a starting prompt or is handed to Integration. Shared files unchanged.",
+    "1.2.1: Shared files updated with storyengine-integration 1.2.2: observed menus for all nine assistants with date and coverage; the checker reads plain, numbered, fenced and alternate menus and accepts only exact labels.",
+    "1.2.0: Checks before building, fitted to correct-the-step-not-the-reading; menu-choice prompts with the shared header; stop as a next move; return checks; handoff with storyengine-integration; shared files."
+  ],
+  "files": {
+    "SKILL.md": "3320cddd14452c44a416757cecb0e95a105e785c6fdf7102663b125358938278",
+    "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
+    "references/assistant-menus.md": "66d352c1ac685e7c8add95a33ca2db996e2f1ec2963373caffa7d666ed8e6212",
+    "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
+    "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
+    "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
+    "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+    "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
+    "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483"
+  },
+  "upgrade_baselines": [
+    {
+      "id": "claude-1.2.5",
+      "files": {
+        "SKILL.md": "1e0fd15dcb40ac8162d2b897d10a8e3cb8f61b937e3c81ab3be1e6c98aff78e3",
+        "references/assistant-menus.json": "12f9e38f53c72dedc0c2114c26c88d135f70ff799efee6cfa36d044b857f58c7",
+        "references/assistant-menus.md": "66d352c1ac685e7c8add95a33ca2db996e2f1ec2963373caffa7d666ed8e6212",
+        "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
+        "references/map-geometry-standards.md": "8a5fa998ac8830bc8489c947e0829a2a19103e67f65edd7f0657d59a7c9ae00a",
+        "scripts/check_response.py": "71ac70e59455214139149629ed77322b22e4a415578d33ab868f2bd27709d07b",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/test_check_response.py": "cea92d6adede553e9e318a0336fffead7e7103bb562e6a9a1bba7ba8b0258a57",
+        "scripts/test_observed_menus.py": "b7aafe9c1b02620f07b82c09149dac90f97fad0d1654b9644c5bd26d5efa745c"
+      }
+    },
+    {
+      "id": "claude-1.2.4",
+      "files": {
+        "SKILL.md": "1b686ec6df20f719e535b45626ea9e8488562d1ef1a0b76f2844f703e6f7b071",
+        "references/assistant-menus.json": "f1f957e29b19e680f6240b8a05b55a69b0a2eac1274f5269285145148672b61f",
+        "references/assistant-menus.md": "2fb30468d95b35d0b88b1013a71ee50d86690be8081053531a17b55d4824135b",
+        "references/checks.md": "94fb445eec3c933556144f791d44864b6159d66cdb0b6d4524ef7a4a0c86b115",
+        "references/map-geometry-standards.md": "409de20246872675b22ea8aaed700617531a3f6115b191dd902aaaaaee2e3277",
+        "scripts/check_response.py": "e0953b16e156bf2e223d878e6cc0d2e1756efbfb11e312d1d5a2f14c9216fdf9",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/test_check_response.py": "bb3e69cbad9984a9bd46dd8521eed3a4b42d42701a8270cc865120d87b0d46cd",
+        "scripts/test_observed_menus.py": "5c30be133144d9c363658b860a732eeeb9012a1bf7ee4e895b3b7a3464c6ed98"
+      }
+    },
+    {
+      "id": "claude-1.2.2",
+      "files": {
+        "SKILL.md": "bd8b7f64b18f99478eb20c2a06a7030fba2c3965cde735bae6d7ed8da3c6cd68",
+        "references/assistant-menus.json": "83d288547ef6caed3e44ab24fd383c30dab6826c18ed7417e96d9b37379ed847",
+        "references/assistant-menus.md": "cceedb1288e8de9a587f856aedd52a61b117f998b04f246618a7fbfe3dde6c06",
+        "references/checks.md": "f6be2ae6e2d750f4f7a7320caf94e976909939e863f01e3ca93d2fe61e2e0f01",
+        "references/map-geometry-standards.md": "4c137750629a5f2ae9b3277ca6d38aed323d5f76e506f0b63c0128f546bc00d1",
+        "scripts/check_response.py": "f108f9f10281f20c9e20832678b2c1b4d60706b0c21107f60fbbb783743b5b71",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/test_check_response.py": "4bd2890317dce7b680a382330690100fd62df3a15274422d9bcfeea4e6a05098",
+        "scripts/test_observed_menus.py": "2c4960479f1083fad87bca63ba5faa499a20ee72aee780592911709829e5ef9f"
+      }
+    },
+    {
+      "id": "claude-release-1.2.1",
+      "files": {
+        "SKILL.md": "2621634c983e5d8019def9695e76c6ff9f80df9838e3b049548ee4d909a666b3",
+        "references/assistant-menus.json": "83d288547ef6caed3e44ab24fd383c30dab6826c18ed7417e96d9b37379ed847",
+        "references/assistant-menus.md": "cceedb1288e8de9a587f856aedd52a61b117f998b04f246618a7fbfe3dde6c06",
+        "references/checks.md": "f6be2ae6e2d750f4f7a7320caf94e976909939e863f01e3ca93d2fe61e2e0f01",
+        "references/map-geometry-standards.md": "4c137750629a5f2ae9b3277ca6d38aed323d5f76e506f0b63c0128f546bc00d1",
+        "scripts/check_response.py": "f108f9f10281f20c9e20832678b2c1b4d60706b0c21107f60fbbb783743b5b71",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/test_check_response.py": "4bd2890317dce7b680a382330690100fd62df3a15274422d9bcfeea4e6a05098",
+        "scripts/test_observed_menus.py": "2c4960479f1083fad87bca63ba5faa499a20ee72aee780592911709829e5ef9f"
+      }
+    },
+    {
+      "id": "claude-release-1.2.0",
+      "files": {
+        "SKILL.md": "823f78c9bf2485621e5164e862739d4d69d52b3db6fe98ce0cd204d4740588bd",
+        "references/assistant-menus.json": "00f974f98bb46fe837ac652427a7331ecb7ad9938ad87bab90efe69739c64966",
+        "references/assistant-menus.md": "1ceb79d4e557d4397483701b3462d76c0010c5a54d655f08d5af19109a82dc7c",
+        "references/checks.md": "f6be2ae6e2d750f4f7a7320caf94e976909939e863f01e3ca93d2fe61e2e0f01",
+        "references/map-geometry-standards.md": "4c137750629a5f2ae9b3277ca6d38aed323d5f76e506f0b63c0128f546bc00d1",
+        "scripts/check_response.py": "c807e73ea6a60448859d57c2847ad15d20c64d0515bf7a3624d3bae8eaf928ff",
+        "scripts/test_check_response.py": "d9fa1b656eaa19b43c8bca531eb93cae8f85eb58ae75739617491837c3289b0c"
+      }
+    }
+  ],
+  "method_version": "1.3.4"
+}

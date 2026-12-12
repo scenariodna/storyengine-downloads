@@ -1,0 +1,58 @@
+{
+  "Primer": [
+    {"pattern": "cultural intelligence primer|cultural intel primer|\\bprimer\\b", "weight": 8},
+    {"pattern": "explicit.{0,20}implicit", "weight": 3},
+    {"pattern": "knowns?.{0,20}unknowns?", "weight": 3},
+    {"pattern": "hypothesis index", "weight": 4},
+    {"pattern": "confidence rating", "weight": 2}
+  ],
+  "Diagnostic": [
+    {"pattern": "diagnostic (assistant|toolkit)|\\bdiagnostic\\b", "weight": 8},
+    {"pattern": "what is actually happening", "weight": 4},
+    {"pattern": "symptom.{0,30}mechanism|mechanism.{0,30}symptom", "weight": 3},
+    {"pattern": "evidence gap", "weight": 2},
+    {"pattern": "competing hypoth", "weight": 3}
+  ],
+  "Contrarian": [
+    {"pattern": "contrarian (assistant|toolkit)|\\bcontrarian\\b", "weight": 8},
+    {"pattern": "dominant (assumption|narrative|code)", "weight": 3},
+    {"pattern": "counterfactual", "weight": 3},
+    {"pattern": "alternative reading", "weight": 2}
+  ],
+  "Packaging Analysis": [
+    {"pattern": "packaging analysis", "weight": 8},
+    {"pattern": "packaging (cue|design|material|aesthetic|label)", "weight": 3},
+    {"pattern": "category convention", "weight": 3},
+    {"pattern": "shelf|unboxing", "weight": 2}
+  ],
+  "Brand Decoder": [
+    {"pattern": "brand decoder", "weight": 8},
+    {"pattern": "brand positioning", "weight": 2},
+    {"pattern": "brand (move|campaign|collaboration|identity)", "weight": 2},
+    {"pattern": "symbolic positioning|category code", "weight": 2}
+  ],
+  "Regional Codes": [
+    {"pattern": "regional codes?", "weight": 8},
+    {"pattern": "local cultural (logic|code)", "weight": 3},
+    {"pattern": "geograph|place-specific", "weight": 1},
+    {"pattern": "market-specific|region-specific|translation risk", "weight": 2}
+  ],
+  "Culture Mapping": [
+    {"pattern": "culture mapping", "weight": 8},
+    {"pattern": "residual.{0,40}dominant.{0,40}emergent", "weight": 4},
+    {"pattern": "meaning migration", "weight": 4},
+    {"pattern": "signal.{0,20}signifier.{0,20}code", "weight": 4}
+  ],
+  "Speculative Futures": [
+    {"pattern": "speculative futures", "weight": 8},
+    {"pattern": "plausible future", "weight": 3},
+    {"pattern": "future scenario|future trajector", "weight": 3},
+    {"pattern": "disconfirming indicator|present-day signals?", "weight": 1}
+  ],
+  "Crisis Simulator": [
+    {"pattern": "crisis simulator", "weight": 8},
+    {"pattern": "stakeholder", "weight": 2},
+    {"pattern": "disruption|controversy|instability|reputational shock", "weight": 2},
+    {"pattern": "escalat|de-escalat", "weight": 2}
+  ]
+}

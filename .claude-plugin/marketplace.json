@@ -1,0 +1,19 @@
+{
+  "name": "storyengine-client-skills",
+  "description": "Approved scenarioDNA client skills. Updates are published only after review.",
+  "owner": {
+    "name": "scenarioDNA"
+  },
+  "plugins": [
+    {
+      "name": "storyengine-integration",
+      "source": "./plugins/storyengine-integration",
+      "description": "Guide an investigation, check evidence and maintain a living research workbook."
+    },
+    {
+      "name": "storyengine-inputs",
+      "source": "./plugins/storyengine-inputs",
+      "description": "Understand pasted StoryEngine outputs and develop the next research question."
+    }
+  ]
+}
