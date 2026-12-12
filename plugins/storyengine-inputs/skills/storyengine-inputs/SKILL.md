@@ -5,7 +5,7 @@ description: Analyze scenarioDNA StoryEngine or Culture Mapping outputs. Use whe
 
 # StoryEngine Inputs
 
-Version 1.3.0, paired with `storyengine-integration` 1.4.0. Version history is in `release.json`. These files are identical in both skills and change together or not at all: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and fixtures, and the renderers `scripts/render_map.py`, `scripts/render_map_table.py` and `scripts/render_pass_widget.py` with their tests.
+Version 1.3.1, paired with `storyengine-integration` 1.4.3. Version history is in `release.json`. These files are identical in both skills and change together or not at all: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and fixtures, and the renderers `scripts/render_map.py`, `scripts/render_map_table.py` and `scripts/render_pass_widget.py` with their tests.
 
 ## When this runs
 

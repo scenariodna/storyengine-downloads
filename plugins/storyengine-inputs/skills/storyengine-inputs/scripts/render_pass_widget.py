@@ -8,6 +8,7 @@ pass.json:
   {
     "card": {
       "pass": "P2", "assistant": "Diagnostic", "menu": "Root Cause Analysis",
+      "host": "Claude",                     # the host's own name: Claude, ChatGPT or Codex
       "status": "response received",       # prepared, awaiting your run, submitted,
                                             # response received, partial, complete
       "question": "...",                    # the working question, client's terms
@@ -38,8 +39,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_map_table as maps  # noqa: E402
 
-STEPS = [("Question", "client"), ("Structure", "StoryEngine"), ("Evidence", "Claude"),
-         ("Model", "client and Claude"), ("Next pass", "")]
+STEPS = [("Question", "client"), ("Structure", "StoryEngine"), ("Evidence", "{host}"),
+         ("Model", "client and {host}"), ("Next pass", "")]
 RESULTS = {"Preserved", "Sharpened", "Split", "Localized", "Challenged", "Unchanged"}
 STATUSES = {"prepared", "awaiting your run", "submitted", "response received", "partial", "complete"}
 SLOTS = ("pass", "assistant", "status", "question", "frame", "frame_note", "result",
@@ -47,19 +48,21 @@ SLOTS = ("pass", "assistant", "status", "question", "frame", "frame_note", "resu
 COUNTS = (("supported", "#1D9E75"), ("complicated", "#BA7517"), ("countered", "#C0392B"), ("open", "#5B7DB1"))
 
 CARD_CSS = (
-    ".h{font-size:13px;color:var(--text-secondary);margin:0 0 6px}.h b{font-weight:500;color:var(--text-primary)}"
-    ".q{font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--text-primary)}"
-    ".p{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--text-secondary);margin:0 0 12px}"
-    ".p b{font-weight:500;color:var(--text-primary)}.p .now,.p .now b{color:#D85A30}"
-    ".g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}"
-    ".c{background:var(--bg-neutral);border-radius:12px;padding:14px 16px}.c.f{border:1px solid #D85A30}"
-    ".k{font-size:12px;color:var(--text-secondary);margin:0 0 6px}.c.f .k{color:#D85A30}"
-    ".t{font-size:15px;line-height:1.45;margin:0 0 6px;color:var(--text-primary)}"
-    ".d{font-size:13px;line-height:1.5;margin:0;color:var(--text-secondary)}"
-    ".n{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:0 0 6px;color:var(--text-primary)}"
+    ".sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}"
+    ".c,.r{box-sizing:border-box;min-width:0}.q,.t,.d,.r{overflow-wrap:break-word;text-wrap:pretty}"
+    ".h{font-size:13px;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent));margin:0 0 6px}.h b{font-weight:500;color:var(--text-primary,currentColor)}"
+    ".q{font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--text-primary,currentColor)}"
+    ".p{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent));margin:0 0 12px}"
+    ".p b{font-weight:500;color:var(--text-primary,currentColor)}.p .now,.p .now b{color:#D85A30}"
+    ".g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}"
+    ".c{background:var(--bg-neutral,color-mix(in srgb,currentColor 7%,transparent));border-radius:12px;padding:14px 16px}.c.f{border:1px solid #D85A30}"
+    ".k{font-size:12px;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent));margin:0 0 6px}.c.f .k{color:#D85A30}"
+    ".t{font-size:15px;line-height:1.45;margin:0 0 6px;color:var(--text-primary,currentColor)}"
+    ".d{font-size:13px;line-height:1.5;margin:0;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))}"
+    ".n{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:0 0 6px;color:var(--text-primary,currentColor)}"
     ".n span{border-left:3px solid;padding-left:6px}"
-    ".r{border-top:3px solid;padding-top:8px;font-size:13px;line-height:1.5;color:var(--text-secondary)}"
-    ".r b{display:block;font-weight:500;color:var(--text-primary)}"
+    ".r{border-top:3px solid;padding-top:8px;font-size:13px;line-height:1.5;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))}"
+    ".r b{display:block;font-weight:500;color:var(--text-primary,currentColor)}"
 )
 
 
@@ -67,9 +70,10 @@ def esc(s) -> str:
     return html.escape(str(s or ""), quote=True)
 
 
-def strip(step: int) -> str:
+def strip(step: int, host: str = "") -> str:
     parts = []
     for i, (name, who) in enumerate(STEPS):
+        who = who.replace("{host}", host or "this session")
         who_txt = f" {esc(who)}" if who else ""
         if i < step:
             parts.append(f"<span><b>{name}</b>{who_txt} ✓</span>")
@@ -112,13 +116,15 @@ def render_card(card: dict) -> str:
     if not counts:
         counts.append('<span style="border-color:#5B7DB1">no claims tested yet</span>')
     c = {k: esc(card[k]) for k in SLOTS}
+    host = str(card.get("host", "") or "").strip()
+    added = f"{esc(host)} added" if host else "Added in this session"
     menu = f' · “{esc(card["menu"])}”' if str(card.get("menu", "")).strip() else ""
     return "\n".join([
         f'<h2 class="sr-only">StoryEngine pass {c["pass"]}: {c["question"]}</h2>',
         f"<style>{CARD_CSS}</style>",
         f'<p class="h"><b>Pass {c["pass"]}</b> · {c["assistant"]}{menu} · {c["status"]}</p>',
         f'<p class="q">{c["question"]}</p>',
-        f'<div class="p">{strip(step)}</div>',
+        f'<div class="p">{strip(step, host)}</div>',
         '<div class="g">',
         f'<div class="c"><p class="k">StoryEngine structured</p><p class="t">{c["frame"]}</p><p class="d">{c["frame_note"]}</p></div>',
         f'<div class="c f"><p class="k">Evidence against the structure</p><p class="t">{c["result"]}</p>'
@@ -127,7 +133,7 @@ def render_card(card: dict) -> str:
         "</div>",
         '<div class="g" style="margin-top:12px">',
         f'<div class="r" style="border-color:#1D9E75"><b>StoryEngine contributed</b>{c["se_did"]}</div>',
-        f'<div class="r" style="border-color:#D85A30"><b>Claude added</b>{c["claude_did"]}</div>',
+        f'<div class="r" style="border-color:#D85A30"><b>{added}</b>{c["claude_did"]}</div>',
         f'<div class="r" style="border-color:#BA7517"><b>Decision this supports</b>{c["decision"]}</div>',
         "</div>",
     ])

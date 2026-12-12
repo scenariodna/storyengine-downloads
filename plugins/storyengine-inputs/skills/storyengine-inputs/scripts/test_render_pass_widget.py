@@ -51,6 +51,13 @@ def main() -> None:
     assert "not stated" in w.render({"card": {k: v for k, v in CARD.items() if k != "use_note"}}), "a missing minor slot is filled, not refused"
     assert refused({"card": {k: v for k, v in CARD.items() if k != "frame"}}), "the frame is required"
     assert "&lt;b&gt;" in w.render({"card": {**CARD, "frame": "<b>"}}), "slot text is escaped"
+    codex = w.render({"card": {**CARD, "host": "Codex"}})
+    assert "<b>Codex added</b>" in codex and "<b>Evidence</b> Codex" in codex and "client and Codex" in codex, "host name on label and strip"
+    assert "Claude" not in codex, "no fixed host name"
+    assert "<b>Added in this session</b>" in out and "<b>Evidence</b> this session" in out, "no host never names the wrong one"
+    assert ".sr-only{position:absolute" in out, "screen-reader heading hidden in any host"
+    assert "var(--bg-neutral," in out and "var(--text-primary," in out and "var(--text-secondary," in out, "colors have fallbacks outside Claude"
+    assert "minmax(min(180px,100%),1fr)" in out, "columns can shrink on narrow screens"
     print("render_pass_widget: all checks passed")
 
 

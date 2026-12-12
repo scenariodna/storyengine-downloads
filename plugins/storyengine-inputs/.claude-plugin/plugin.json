@@ -1,8 +1,8 @@
 {
   "name": "storyengine-inputs",
-  "version": "1.3.0",
-  "description": "Read and interpret pasted StoryEngine outputs.",
+  "version": "1.3.1",
+  "description": "Analyze scenarioDNA StoryEngine or Culture Mapping outputs.",
   "author": {
-    "name": "scenarioDNA"
+    "name": "Tim Stock, scenarioDNA"
   }
 }
