@@ -68,7 +68,7 @@ Before retrying an uncertain submission, inspect the conversation or returned op
 
 ## 4. Apply evidence gates at meaningful transitions
 
-Proactively recommend relevant checks at these transitions, scaled to the task, using `perplexity-gate-handoff.md` for the explicit manual/available-assisted choice. Automatic execution still requires authorization for the displayed packet:
+For a full investigation with automatic gates requested, use these default transitions, scaled to the task:
 
 | Gate | Question | Work it controls |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ The returned evidence record should include:
 | Evidence assessment | Supported, complicated, contradicted or unresolved, with reasons. |
 | Disposition | Proceed, revise or hold, with next action and wording that may be used. |
 
-Before adopting material conclusions, inspect the supporting original sources in the host. If originals remain inaccessible, record that limit rather than claiming source verification. Sources that repeat the same announcement are not independent corroboration. Agreement among models is not evidence. An announcement can establish a capability or positioning without proving uptake, efficacy, coercion or cultural prevalence.
+Inspect sources supporting material conclusions in the host when possible. If originals remain inaccessible, record that limit rather than claiming source verification. Sources that repeat the same announcement are not independent corroboration. Agreement among models is not evidence. An announcement can establish a capability or positioning without proving uptake, efficacy, coercion or cultural prevalence.
 
 ## 5. Decide what can proceed
 
@@ -120,7 +120,3 @@ Check current capabilities before setup; these are documentation references, not
 - [OpenAI plugin architecture](https://developers.openai.com/plugins/concepts/plugins): instructions and external tool connections are separate capabilities.
 - [Perplexity research MCP](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server): search/research connection and authentication.
 - [Perplexity Computer MCP](https://docs.perplexity.ai/docs/getting-started/integrations/computer-mcp-server): continuing external work with returned thread references. Verify availability of the client's installed StoryEngine instructions separately.
-
-## Mandatory source verification on return
-
-Read `source-verification.md` before adopting returned findings or preparing the next packet. Inspect originals; keep inaccessible and uninspected findings explicitly provisional. Carry each premise’s source ID, scope and verification state forward. Use compact inline claim cards rather than a wide findings table.

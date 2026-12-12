@@ -39,23 +39,9 @@ Prioritize:
 1. Primary sources: official announcements, datasets, filings, product pages, speeches, direct transcripts, original research.
 2. Direct cultural artifacts: campaigns, interfaces, packaging, videos, posts, memes, community rules, public-facing creative material.
 3. High-quality reporting and specialist analysis.
-4. Public social/community material: Reddit threads, public posts, creator discourse, comments and forums. For reception claims and empty Culture Map cells, the audience-search requirement below is mandatory; accessibility limits must be recorded.
+4. Public social/community material: Reddit threads, public posts, creator discourse, comments, forums, trend pages, when accessible.
 
 Treat social material as evidence of expression, vocabulary, ritual, or localized behavior. Do not infer prevalence without representative data.
-
-## Required audience search before reception claims or empty map cells
-
-Before writing how customers or fans received a practice, or declaring audience evidence missing, run at least two distinct searches targeting public community sites for that practice in each market being discussed. Use the relevant market language(s), local names and vocabulary. One search should target direct experience or use; the other should seek criticism, rejection or an alternative reading. Choose sites used by the relevant community; do not default every market to Reddit. This is a bounded minimum, not a demand for exhaustive social listening.
-
-Apply the same minimum before presenting a Culture Map cell as empty or "not found in the reviewed material." Search for the practice or relationship the cell would represent, without assuming that it exists. One logged search pair may cover several claims or cells only when its terms genuinely address each; reuse that record within the same scoped pass rather than rerunning identical searches.
-
-Open relevant original posts or threads before treating their content as checked evidence. Record a source ID, direct link, date and market/context where available; keep the reported expression separate from the analyst's placement. Search snippets and inaccessible posts remain leads. Company pages, operator reports and news coverage—including local-language reporting—do not substitute for this public-community search. A post is evidence of that person's expression, not representative customer sentiment, verified identity or prevalence.
-
-If usable material is found, include the relevant evidence, including contrary accounts, and connect any placement to its evidence ID. If no usable material is found, the affected Limit line must say **Searched: [exact terms and target sites]; [outcome/access limit].** For an empty map cell, keep a short search reference in the cell and put that same search record immediately below the map. Distinguish no relevant result, irrelevant results and inaccessible results. Never turn a bounded search into "customers do not..." or "no audience evidence exists."
-
-Record the search date, market/language, exact queries, target sites and outcome in the research record; preserve it in the workbook when one is in use. Retain StoryEngine's original hypothetical placements and label them as hypotheses; this requirement does not authorize inventing evidence or silently erasing the original structure.
-
-If browsing is unavailable, access is blocked, or the user explicitly limits the task to supplied material or forbids new research, do not claim the searches ran. Say **Audience search not completed: [reason]**, provide two ready-to-run local-language queries, and keep reception claims unresolved. Mark any empty cell as unassessed for audience evidence, not a negative search result. Drafting queries alone does not pass the requirement.
 
 ## 4. Label the epistemic status
 
@@ -71,7 +57,11 @@ Absence of evidence is not disproof. When a search finds nothing, the claim stay
 
 ## 5. Map evidence back to StoryEngine
 
-In chat use one compact record per element, with at most two columns (**Field** / **Reading**) or labeled paragraphs. Include separate rows for StoryEngine element, source-linked Reported/Checked observation, analyst Reading, evidence status, effect on analysis, and Limit/next test. Follow `analysis-first-workflow.md` and `inline-research-presentation.md`; never expand these fields into a wide comparison table.
+Use a table when useful:
+
+| StoryEngine element | New evidence | Status | Effect on analysis | Source |
+|---|---|---|---|---|
+| [signal/code/hypothesis] | [finding] | Observed/Inferred/Hypothesis | Supports / complicates / contradicts / reframes / opens question | [citation] |
 
 ## 6. Social-signal discipline
 
@@ -79,7 +69,7 @@ Use precise language:
 
 - "Examples of this language appear in..." rather than "people are saying..."
 - "This thread illustrates..." rather than "consumers believe..."
-- "Searched: [exact terms and target sites]; no usable audience evidence found in these searches" only when those searches ran; otherwise state that the audience search is not completed.
+- "No strong public evidence found yet" when that is the result.
 
 Do not fabricate inaccessible social metrics or imply comprehensive social listening.
 

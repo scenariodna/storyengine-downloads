@@ -51,15 +51,14 @@ The top-level `framework_rules` list applies to all nine. It records Global Meth
 
 ## The return prompt
 
-Every prompt back into an assistant starts with a short header, then the request. The header carries attributed premises, their verification status and corrections into the turn, so the prompt works even before the assistant's own instructions are fixed.
+Every prompt back into an assistant starts with a short header, then the request. The header carries the facts and corrections into the turn, so the prompt works even before the assistant's own instructions are fixed.
 
 ```
 Pass: <ID> | Assistant: <name> | Menu choice: "<exact label>"
-Source premises: <ID; attributed claim; source/page or section; checked or reported/unverified; preserve numbers, units and qualifiers>
-Analyst hypotheses: <interpretations to test, not facts>
+Facts (copy exactly): <numbers, units, baselines from the packet>
 Thesis (exact wording): <only when one is being tested>
 Corrections to your last output: <one line each, or "none">
-Prior work to preserve: <what not to repeat; preserve provisional status>
+Already settled: <what not to redo>
 Warnings: <the warning lines for this assistant from assistant-menus.json>
 Request: Select "<exact label>" and run it now. Do not offer another menu
 or ask setup questions. <the specific job in one or two sentences>

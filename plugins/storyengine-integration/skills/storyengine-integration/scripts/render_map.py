@@ -152,77 +152,48 @@ ARCHETYPES = {
 HALVES = {"y_top": "Mainstream", "y_bottom": "Subculture"}
 
 
-def normalize_axis(value: str) -> str:
-    return " ".join(str(value).strip().casefold().split())
-
-
 def check_axes(spec: dict) -> None:
-    """Compare complete labels; substring matching confuses known with not known."""
+    """Refuse a map whose supplied axis labels differ from the canonical ones.
+
+    The renderer used to ignore axis labels in the input and draw canonical
+    ones, which hid a wrong-axis export behind correct-looking labels. Placements
+    made on wrong axes are not trustworthy, so stop and say so. Set
+    "noncanonical_ok": true only to reproduce a source exactly for critique.
+    """
     key = spec.get("map", "culture").lower()
     if key not in MAPS:
-        raise SystemExit(f"unknown map '{key}'")
+        return
     m = MAPS[key]
     supplied = dict(spec.get("axes") or {})
-    supplied.update({f: spec[f] for f in AXIS_FIELDS if f in spec})
-    aliases = {
-        ("culture", "y_top"): {"mainstream": "half", "static (mainstream)": "half",
-            "static (above the x axis: mainstream)": "half", "norm affirmation": "old",
-            "mainstream / norm affirmation": "old"},
-        ("culture", "y_bottom"): {"subculture": "half", "progressive (subculture)": "half",
-            "progressive (below the x axis: subculture)": "half", "norm resistance": "old",
-            "subculture / norm resistance": "old"},
-    }
+    for f in AXIS_FIELDS:
+        if f in spec:
+            supplied[f] = spec[f]
     bad = []
     for f, value in supplied.items():
         if f not in AXIS_FIELDS:
             bad.append(f"unknown axis field '{f}'")
             continue
-        got, want = normalize_axis(value), normalize_axis(m[f])
-        if got == want:
-            continue
-        alias = aliases.get((key, f), {}).get(got)
-        if alias:
-            note = "names a half, not a pole" if alias == "half" else "old axis wording"
-            sys.stderr.write(f"note: '{value}' {note}; axis drawn as '{m[f]}'\n")
-            continue
-        bad.append(f"{f}: got '{value}', canonical is '{m[f]}'")
+        want = m[f].lower()
+        got = str(value).strip().lower()
+        if got and got not in want and want not in got:
+            if any(half in got for half in HALF_NAMES.get(key, {}).get(f, ())) and \
+                    not any(old in got for old in LEGACY_AXES.get(key, {}).get(f, ())):
+                sys.stderr.write(f"note: '{value}' names a half, not a pole; axis drawn as "
+                                 f"'{m[f]}'\n")
+                continue
+            if any(old in got for old in LEGACY_AXES.get(key, {}).get(f, ())):
+                sys.stderr.write(f"note: old axis wording '{value}' read as '{m[f]}'\n")
+                continue
+            bad.append(f"{f}: got '{value}', canonical is '{m[f]}'")
     if bad and not spec.get("noncanonical_ok"):
-        raise SystemExit("NONCANONICAL AXES - check the placements before rendering:\n  " + "\n  ".join(bad))
-
-
-def display_map(spec: dict) -> dict:
-    """Critique exports keep supplied labels and explicitly identify their status."""
-    check_axes(spec)
-    m = dict(MAPS[spec.get("map", "culture").lower()])
-    if spec.get("noncanonical_ok"):
-        supplied = dict(spec.get("axes") or {})
-        supplied.update({f: spec[f] for f in AXIS_FIELDS if f in spec})
-        for f in AXIS_FIELDS:
-            if f in supplied:
-                m[f] = str(supplied[f])
-    return m
-
-
-def output_cells(spec: dict, m: dict) -> dict:
-    # Lazy import shares the table renderer's status and provenance rules.
-    from render_map_table import empty_text, check_provenance
-    cells = dict(spec.get("cells", {}) or {})
-    valid = {q[1] for q in m["quadrants"]}
-    status = spec.get("status", {}) or {}
-    unknown = (set(cells) | set(status)) - valid
-    if unknown:
-        raise SystemExit("unknown cell key(s): " + ", ".join(sorted(unknown)))
-    check_provenance(spec, cells)
-    for cell in valid:
-        if cell in status or not cells.get(cell):
-            text = empty_text(cell, cells, status)
-            if not cells.get(cell):
-                cells[cell] = [text]
-    return cells
+        raise SystemExit(
+            "NONCANONICAL AXES - these placements were made against other axes; check "
+            "them against the canonical axes before rendering:\n  " + "\n  ".join(bad)
+        )
 
 
 def pole_labels(key: str, m: dict, spec: dict) -> tuple[str, str]:
-    if key == "culture" and spec.get("show_halves") and not spec.get("noncanonical_ok"):
+    if key == "culture" and spec.get("show_halves"):
         return (f"{m['y_top']} (above the X axis: {HALVES['y_top']})",
                 f"{m['y_bottom']} (below the X axis: {HALVES['y_bottom']})")
     return m["y_top"], m["y_bottom"]
@@ -232,8 +203,8 @@ def render(spec: dict) -> str:
     key = spec.get("map", "culture").lower()
     if key not in MAPS:
         raise SystemExit(f"unknown map '{key}'. Use one of: {', '.join(MAPS)}")
-    m = display_map(spec)
-    cells = output_cells(spec, m)
+    m = MAPS[key]
+    cells = spec.get("cells", {}) or {}
     accent = (spec.get("accent") or "").lower()
 
     unknown = [k for k in cells if k not in {q[1] for q in m["quadrants"]}]
@@ -259,8 +230,6 @@ def render(spec: dict) -> str:
     ]
 
     title = spec.get("title") or m["name"]
-    if spec.get("noncanonical_ok"):
-        title = "NONCANONICAL CRITIQUE: " + title
     out.append(
         f'<text x="120" y="140" font-size="64" font-weight="700" fill="{INK}" '
         f'letter-spacing="-1">{esc(title)}</text>'
@@ -293,9 +262,8 @@ def render(spec: dict) -> str:
             ty = oy + 150
         for line in cells.get(ckey, []) or []:
             for seg in wrap(str(line), 34):
-                if ty > oy + hh - 34 or len(seg) > 34:
-                    raise SystemExit(f"MAP OVERFLOW in {ckey}: content cannot fit without loss. "
-                                     "Use render_map_table.py or the editable notebook; do not omit items.")
+                if ty > oy + hh - 34:
+                    break
                 out.append(
                     f'<text x="{ox + 36}" y="{ty}" font-size="24" fill="{INK}">{esc(seg)}</text>'
                 )
@@ -337,8 +305,8 @@ def render_ascii(spec: dict, width: int = 78) -> str:
     key = spec.get("map", "culture").lower()
     if key not in MAPS:
         raise SystemExit(f"unknown map '{key}'. Use one of: {', '.join(MAPS)}")
-    m = display_map(spec)
-    cells = output_cells(spec, m)
+    m = MAPS[key]
+    cells = spec.get("cells", {}) or {}
     accent = (spec.get("accent") or "").lower()
 
     valid = {q[1] for q in m["quadrants"]}
@@ -365,8 +333,6 @@ def render_ascii(spec: dict, width: int = 78) -> str:
 
     out: list[str] = []
     title = spec.get("title") or m["name"]
-    if spec.get("noncanonical_ok"):
-        title = "NONCANONICAL CRITIQUE: " + title
     out.append(title)
     if spec.get("subtitle"):
         out.append(str(spec["subtitle"]))

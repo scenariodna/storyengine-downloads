@@ -1,76 +1,9 @@
 ---
 name: storyengine-integration
-description: Guides commercial StoryEngine Sandbox clients through research that never dead-ends - starting an investigation from a problem, checking assistant output against evidence, preparing or running the next Sandbox pass, and tracking what survives. Use when a client names StoryEngine Integration or the Research Bridge, wants to start or continue a StoryEngine investigation, replies "next" or pastes back a response to a pending Integration prompt, asks which assistant or menu choice to run next, wants an evidence-versus-frame delta, or wants the workflow moved into another tool. A plain paste with no investigation or routing request belongs to storyengine-inputs when installed. Also use for living research workbooks and reports derived from the client investigation. Not for standalone scans, op-eds or teaching.
+description: Guides commercial StoryEngine Sandbox clients through research that never dead-ends - starting an investigation from a problem, checking assistant output against evidence, preparing or running the next Sandbox pass, and tracking what survives. Use when a client names StoryEngine Integration or the Research Bridge, wants to start or continue a StoryEngine investigation, replies "next" or pastes back a response to a pending Integration prompt, asks which assistant or menu choice to run next, wants an evidence-versus-frame delta, or wants the workflow moved into another tool. A plain paste with no investigation or routing request belongs to storyengine-inputs when installed. Not for scans, reports, op-eds or teaching.
 ---
 
-
-## Living workbook: Google Doc first
-
-For starting, adding to, continuing or reporting from a workbook, read `references/workbook-delivery.md`. Default to a clean, designed Google Doc that evolves with the investigation; retain the user's existing chosen medium. Give the full substantive analysis and inline visuals in chat, then preserve the developed work in the Doc when requested. Read `references/interactive-workbook.md` only for an explicitly requested interactive view or continuation of an existing portable workbook. The dynamic view is secondary; do not require it or a ZIP to begin.
-
-## Analysis-first research
-
-**Substantive return rule:** When StoryEngine output arrives, follow **Develop every substantive StoryEngine return** in `references/analysis-first-workflow.md`. Preserve and develop its consequential hypotheses, knowns/unknowns and relationships with evidence in chat. Orientation, summary, table-count and report-front budgets never cap this stage. Apply its **Required visible return records**: named knowns/unknowns, parallel hypothesis records, and a source-complete copy-ready return prompt.
-
-Use descriptive evidence names, compact naturally wrapping maps, and qualified interpretations throughout. Apply the reader-facing references in `references/inline-research-presentation.md` and the two-column workbook evidence format in `references/workbook-delivery.md`; these replace older bare-code and wide-table presentation examples.
-
-For substantive investigations, read `references/context-brief.md`: maintain a scoped current context brief, working narrative hypothesis and useful sourced visuals. Refresh on material change, preserve supplied-only limits, and retain the richer analysis and Google Doc workbook.
-
-For each substantive research input or returned StoryEngine output, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, develop the layered interpretation after the short opening, retain inline map/evidence, and show contextual next-step choices. Concise presentation never caps the full analysis or reduces it to a workbook update. This governs substantive-return coverage and presentation; preserve workshop course/module boundaries, evidence checks, routing and execution boundaries.
-
-
-## Source verification and readable evidence returns
-
-Before any substantive research response, including an article-only first pass, or a StoryEngine continuation, read `references/source-verification.md`. Open original sources before promoting material findings to verified observations. Unavailable sources stay explicitly provisional everywhere, including the next prompt. Verify PDF passage locations against page images and distinguish printed pages from PDF viewer pages. Use the compact two-column overview and inline claim cards for evidence-gate returns; never a wide quoted-findings table.
-
-
-## Explicit Perplexity check choices
-
-Before framing-dependent claims, scenario premises or material report claims are treated as established, read `references/perplexity-gate-handoff.md`. Proactively recommend the relevant check, prepare its prompt, show **Run it yourself** and **Have me run it** (or clearly state assisted execution is unavailable), and explain how findings return to this investigation and StoryEngine. A recommendation does not run the check. Preserve source/operator/geography matches in every outgoing packet.
-
-
-## Consistent workflow guidance
-
-At every substantive Integration checkpoint, including an article-only first pass, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop course/module boundaries.
-
-
-# StoryEngine Integration 1.3.15 (claude)
-
-## Inline analysis is the default
-
-Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering and appendix-only instructions for chat output. Preserve method, provenance, routing and workshop course/module boundaries; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
-
-## Concise illustrated summaries
-
-When creating or revising a report, read `references/concise-report-front.md`. Lead with a short research summary and evidence-linked source images; put detail in the appendix. Follow its editorial budget, spacious layout and actual-render/link checks even when an earlier report uses a longer opening.
-
-## Living workbooks and research reports
-
-When a client wants to retain research, add to an investigation over time, resume from a workbook, or produce a report from it, read `references/workbook-delivery.md` for the default Google Doc and `references/living-research-workbook.md` for research-record and report checks. Use the portable helper in `scripts/research_workbook.py` only for the selected portable/dynamic route. Preserve research history, keep StoryEngine analysis distinct from checked evidence, and export reports as dated selections from a specific revision. This route includes reports derived from an Integration investigation; standalone scans, op-eds and teaching remain outside Integration scope.
-
-## Source image access and recovery
-
-Before retrieving or adding research images, read `references/source-image-recovery.md`. Use inspected originals already attached or retained in the workbook before trying the network again. A failed download is an access limitation, not a reason to invent an image or abandon the research. Preserve original files and source details, distinguish attached-file inspection from live website verification, and reconcile all current records after recovery.
-
-## Causal wording and image captions
-
-For evidence review, apply the causal-conclusions rule in `references/research-output-standard.md`: unsupported is not disproven; a competing cause does not exclude other contributions. Check the final prose and visuals for this distinction. Caption any added image annotations explicitly.
-
-## Evidence scope and current-state review
-
-Before making a customer/fan reception claim or marking audience evidence or a Culture Map cell as missing, apply the required audience search in `references/research-protocol.md`: at least two distinct public-community searches per relevant practice and market, in the relevant local language(s). Cite inspected results or show the actual search terms and outcome. This applies to summaries, maps, limits and handoffs; wording uncertainty alone does not satisfy the search requirement.
-
-Keep missing evidence within the search actually performed: “not supplied or found in the reviewed material,” not “does not exist” or “never measured.” An earliest example located is not a first-ever occurrence. Attribute interpretations; do not infer all audiences' readings from circulation or design. Leave an unmeasured effect's size and likelihood unknown. Apply this to conclusions, alternatives, captions, finding limits and copy-ready gateway handoffs, as well as the main evidence table.
-
-When evidence changes, review the complete current records—not only their main text. Reconcile scope, limits, status, image-inspection flags, next tests and pending actions with what has now been checked. Preserve the old wording in history; correct the current record in a new revision. A source that remains unavailable stays unverified. Read `references/living-research-workbook.md` for the report and continuation checks.
-
-## Audience wording check
-
-Before delivering any research output, check that you have not assumed interviewees, regular customers, former customers, or contributors to a count change are separate groups. Their overlap is unknown without linked evidence. Visits are not distinct visitors. Apply the audience-overlap rule in `references/research-output-standard.md` to every summary, table and caption.
-
-## Research presentation update
-
-This approved package is **1.3.15 (claude)**, based on approved 1.3.13. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+# StoryEngine Integration
 
 ## Who this serves
 
@@ -107,7 +40,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is the approved storyengine-integration **1.3.15 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is StoryEngine Integration **1.3.5 (Claude package)**, method 1.3.5. 1.3.5 adds one routing check before every handoff: research and source verification go to external research, not StoryEngine, and two passes in a row that fail to advance a question trigger a routing review. 1.3.4 corrects the archetype order to the counterclockwise language order (Caregiver, Ruler, Everyman; Hero, Lover, Innocent), sets the tension partners mirrored straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer), adds the drawing-order rule, and flags mismatched tension pairs. Version 1.3.0 merged the Claude 1.2.2 checks and observed-menu registry with the guided-continuity contract from the ChatGPT 1.2.0-beta.5 package. 1.3.3 syncs with the live StoryEngine instructions of 30 October 2026: it adds Global Section 1.1.3 (signals, codes, archetypes and taxonomy) and a framework-layer check, reads Mainstream / Subculture as the halves above and below the X axis rather than old axis wording, fixes the archetype order and tension partners, and makes movement counterclockwise. All nine menus were confirmed against the live code. 1.3.2 set the Culture Map's vertical axis to Static (top) and Progressive (bottom), checks placements with the Sandbox's own test (X cue, signifier and norm), records Culture Mapping's state order, and adds an instruction-fit check before any correction. The ChatGPT package and the Perplexity Audit Gate run the same 1.3.3 method; StoryEngine Inputs 1.2.5 is its pair. The installed identity remains `storyengine-integration`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## The no-dead-end contract
 
@@ -135,7 +68,7 @@ Whenever recommending or continuing a Sandbox assistant, keep two choices separa
 >
 > **Status: prompt prepared; the Sandbox assistant has not run.**
 
-Adapt option 2 to the actual tools in this conversation, as `references/workflow-handoff.md` specifies. Do not promise a browser or instruct the user to enable a mode whose availability is not established. If execution tools are absent, say assisted execution is unavailable here and give the full manual route.
+Adapt option 2 to actual capability. In Claude, automatic runs go through a browser: use the preferred browser when its tools are present, otherwise the other one, and load the matching browser skill (`built-in-browser` or `chrome-browser`) before the first browser step. If no browser tools exist in the session, say in one line that automatic running is unavailable here and keep the complete manual path. Tools being present means a run can be attempted, not that Sandbox access is verified. Never imply that installing this skill creates a connection.
 
 Do not block on a mode-selection menu: prepare the packet immediately. Once the client chooses a method, retain it for the rest of the conversation and do not ask again. "Run that for me" switches to automatic; "I'll paste it myself" switches to manual. Preserve the same question, prompt, evidence and pending work across a switch. If a reply such as "do that" does not distinguish the two offered paths, ask only: "Would you like to paste it yourself, or have me run it in Sandbox?"
 
@@ -149,7 +82,7 @@ Offer a working question in the client's language, keep their original wording b
 
 Recommend one starting assistant by missing analytical function (read `references/assistant-capability-map.md`), with one or two alternatives when useful and what each would contribute. A futures question may start with Speculative Futures; an unclear mechanism may need Diagnostic. Respect a named assistant unless there is a concrete mismatch, and stay inside the client's toolkits (`references/assistant-menus.md`).
 
-When the user requests an initial host reading without execution, deliver a concise provisional host reading and, only if useful, a map labeled **Host draft — pending StoryEngine** first, then the prepared workflow handoff; do not run it. Otherwise make the first StoryEngine move concrete before writing any extended host analysis: name the assistant and its job, then provide the two-path handoff. Host framing is preparatory and stays attributed to the host. Never replace a requested StoryEngine pass with a host-written imitation, even with a disclaimer.
+Make the first StoryEngine move concrete before writing any extended host analysis: name the assistant and its job, then provide the two-path handoff. Host framing is preparatory and stays attributed to the host. Never replace a requested StoryEngine pass with a host-written imitation, even with a disclaimer.
 
 Build the first prompt with the working question, relevant supplied material, scope, observed-versus-assumed distinctions and the output sought. Do not front-load every framework or grading rubric. "Help me use StoryEngine" authorizes guidance; "choose and run the best starting assistant" also authorizes that one bounded submission. Never send private material merely because it was read for context.
 
@@ -165,7 +98,7 @@ Resolve short continuation replies against the latest checkpoint, the retained t
 
 | Current state | Action |
 | --- | --- |
-| Automatic; one next move and its prompt already displayed | A clear “next” or “run” approves that displayed move, including its named assistant. Execute it within scope; if the prompt is not yet shown, prepare it first unless an explicit delegated sequence covers it. |
+| Automatic; one next move clearly recommended | Execute that bounded move, including a recommended assistant switch. Do not re-ask for routine navigation or submission. |
 | Manual; a next move clearly recommended | Prepare its packet, destination and return instruction. Do not imply it has run. |
 | Manual; packet given but no response returned | Keep the step awaiting your run. Point to the packet, ask for the actual response, offer the automatic path if available. Do not invent the return or advance dependent analysis. |
 | Automatic; response loading or submission uncertain | Inspect the existing conversation before any retry or advance. |
@@ -278,7 +211,7 @@ Read `references/assistant-menus.md` whenever you write a prompt back into an as
 
 - Recommend an assistant and a menu choice, not an assistant alone, and only an assistant inside the client's toolkits.
 - Use the exact labels from the export's own menu when it shows one; otherwise `references/assistant-menus.json`; otherwise ask for the job directly and do not invent an option name.
-- Start every return prompt with the header in `assistant-menus.md`: menu choice, source premises with IDs, precise locators and verification status, the exact thesis when one is tested, corrections, prior work to preserve without treating it as verified, the assistant's warning lines, "Run it now. Do not offer another menu or ask setup questions.", and what to bring back.
+- Start every return prompt with the header in `assistant-menus.md`: menu choice, facts to copy exactly, the exact thesis when one is tested, corrections, what is settled, the assistant's warning lines, "Run it now. Do not offer another menu or ask setup questions.", and what to bring back.
 - Every prompt carries the question, scope, relevant evidence with URLs, contrary evidence, unknowns and the selected action. For a stateful assistant such as Culture Mapping, the prompt runs from the state its menu choice requires: in a new conversation, the startup inputs and the first required state; in a continuing one, the next state only (see `assistant-menus.md`, Stateful assistants). Never ask one response for several states' work. Do not assume an assistant can read host-private files.
 - In manual use, tell the client in plain words which choice to pick and what to bring back.
 - When running in the browser, select menu choices by label, never by number. If no label matches, stop that step and record what the screen showed. Answering a menu is a routing step, not a repair attempt. Submit once, then observe; after a timeout, inspect the conversation before resubmitting.
@@ -293,7 +226,7 @@ Preserve the StoryEngine formulation as the before-state. Do not penalize famili
 
 Read `references/map-geometry-standards.md` before constructing, interpreting, comparing, teaching or visualizing a Culture Map, Johari Window, Greimas Semiotic Square or any output that depends on their spatial relationships. Treat coordinates as method invariants. Never rotate, mirror, transpose or infer placement from arrow notation. For scenarioDNA Culture Mapping, Disruptive is the fourth story space; Contrarian is a separate analytical function, not a quadrant. The same file summarizes Global Section 1.1.3: halves, the twelve fixed archetypes and tension partners, signals versus codes versus taxonomy, and counterclockwise movement.
 
-For an explicitly requested exported map, when code execution is available, run `python3 scripts/render_map.py <content.json>` from the skill directory first; it returns SVG on the house palette with the canonical coordinates locked. Supply content by semantic key; `"show_archetypes": true` adds each quadrant's fixed archetypes and `"show_halves": true` adds Mainstream / Subculture to the pole labels. Without code execution, give a coordinate-labeled text map and state the limit. For a designed image, pass the exact coordinates and axis endpoint labels into the image specification; never prompt an image model with the framework name alone. The renderer refuses noncanonical axis labels; set `noncanonical_ok` only to reproduce a wrong map exactly for critique.
+When a map is rendered and code execution is available, run `python3 scripts/render_map.py <content.json>` from the skill directory first; it returns SVG on the house palette with the canonical coordinates locked. Supply content by semantic key; `"show_archetypes": true` adds each quadrant's fixed archetypes and `"show_halves": true` adds Mainstream / Subculture to the pole labels. Without code execution, give a coordinate-labeled text map and state the limit. For a designed image, pass the exact coordinates and axis endpoint labels into the image specification; never prompt an image model with the framework name alone. The renderer refuses noncanonical axis labels; set `noncanonical_ok` only to reproduce a wrong map exactly for critique.
 
 ## Intake
 
@@ -373,6 +306,6 @@ Default response shape:
 3. **The work**: the selected route, or the choice when one is genuinely needed.
 4. **The transition**: contribution, model update, next move and the ready handoff, per the no-dead-end contract.
 
-Keep the opening concise; size the analytical body to the consequential structures and evidence in the return, with no fixed total word cap. Put each return packet in its own copyable block. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply rather than holding parts back behind a menu.
+Keep the main reply to about 600 words for a single export, proportionally more for several. Put each return packet in its own copyable block. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply rather than holding parts back behind a menu.
 
 Avoid generic AI coaching language. Use StoryEngine and scenarioDNA vocabulary precisely when the input supports it.

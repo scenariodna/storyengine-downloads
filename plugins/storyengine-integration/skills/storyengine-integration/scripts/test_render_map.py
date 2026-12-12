@@ -75,16 +75,5 @@ class CultureMapAxisTests(unittest.TestCase):
             self.assertNotIn(old, out)
 
 
-class RendererOverflow(unittest.TestCase):
-    def test_overfull_svg_is_rejected_without_partial_output(self):
-        with tempfile.TemporaryDirectory() as folder:
-            spec = Path(folder) / "map.json"
-            spec.write_text(json.dumps({"map": "culture", "cells": {"residual": ["A distinct research signal"] * 40}}))
-            result = subprocess.run([sys.executable, str(HERE / "render_map.py"), str(spec)], capture_output=True, text=True)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("MAP OVERFLOW", result.stderr)
-            self.assertEqual(result.stdout, "")
-
-
 if __name__ == "__main__":
     unittest.main()
