@@ -40,7 +40,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.4.1 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.4.2 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
@@ -303,6 +303,6 @@ No Python, workspace or image generator is required for ordinary conversation us
 
 ## Output standard
 
-A StoryEngine response gets the layout in `references/pass-pack.md`: status line, Your question read through StoryEngine, the pass card, the method lens, What StoryEngine structured, Evidence against the structure, Following the sign on the map (when the pass covers several cases), What changed, What this means for your question and How to continue, with everything after the card under about 600 words. The reply speaks to the client about their own question: it uses StoryEngine's analysis to make the inquiry clearer and to show how to continue it. Follow a recurring sign across cases and time rather than reducing each case to one label. A new problem gets the working question, the recommended assistant and menu choice, and the prompt with the two-path handoff. Put each prompt in its own code block with no language label. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply.
+A StoryEngine response gets the layout in `references/pass-pack.md`: status line, Your question read through StoryEngine, the pass card, the method lens, What StoryEngine structured, Evidence against the structure, Following the sign on the map (when the pass covers several cases), What changed, What this means for your question and How to continue, with everything after the card under about 600 words. Every part appears in every such reply, also when several passes ran (each with its own status line, card and tables) and when the next step is research: compress the sentences, never the structure, and never merge passes into a narrative summary. The client's style preferences shape the wording inside the parts, not which parts appear. A new question is not answered from this session's own research first: StoryEngine structures it, then this session brings the evidence. The reply speaks to the client about their own question: it uses StoryEngine's analysis to make the inquiry clearer and to show how to continue it. Follow a recurring sign across cases and time rather than reducing each case to one label. A new problem gets the working question, the recommended assistant and menu choice, and the prompt with the two-path handoff. Put each prompt in its own code block with no language label. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply.
 
 Avoid generic AI coaching language. Use StoryEngine and scenarioDNA vocabulary precisely when the input supports it.
