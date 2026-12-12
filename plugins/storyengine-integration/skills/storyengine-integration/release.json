@@ -1,28 +1,26 @@
 {
   "name": "storyengine-integration",
-  "version": "1.3.14",
+  "version": "1.3.15",
   "host_package": "claude",
-  "package_id": "storyengine-integration-1.3.14-claude",
-  "status": "approved",
+  "package_id": "storyengine-integration-1.3.15-claude",
+  "status": "approved-release",
   "published": true,
   "baseline_version": "1.3.13",
   "prepared": "2026-12-11",
   "changes": [
-    "Restore layered analysis and contextual pathways automatically for substantive inputs.",
-    "Make a designed Google Doc the default evolving workbook; retain interactive views as optional secondary outputs.",
-    "Preserve visual, evidence and workbook code improvements.",
-    "Maintain scoped context brief, working hypothesis and inspected supporting visuals without replacing rich chat analysis or the Google Doc workbook.",
-    "Compact natural-wrap map; descriptive evidence names; qualified interpretations; narrow workbook evidence records."
+    "Develop consequential StoryEngine hypotheses, knowns/unknowns and relationships with evidence in chat.",
+    "Use readable hypothesis records and source-complete return prompts.",
+    "Keep source scope and qualification consistent throughout chat and workbook.",
+    "Preserve inline visuals, Google Doc workbook, workshop A\u2013F navigation and project coaching."
   ],
   "validation": {
-    "status": "Approved after focused private review",
-    "scope": "Two attachment-based Workshop checks plus formatting correction; Integration shared instruction/package checks. No new research tests during release."
+    "scope": "Prior focused attachment-based Workshop checks in ChatGPT and Claude; shared instructions inspected across four packages. Final editorial refinements reviewed by user. No new research/model tests during release."
   },
   "files": {
-    "SKILL.md": "811d66ce35c88836c15351a473e11b3bb7b00228fd9d4900d0e57d25d885c59c",
+    "SKILL.md": "953cdb98ae7cf03421933611c4e7500a4f8382faeb41010bea960815e20c67da",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "assets/living-workbook.html": "e214332b1d7f1ec29ff4d5060a4674ee997dc4e30df672947e4741cf60b0daf4",
-    "references/analysis-first-workflow.md": "4848d637dcc248e0126330277ff559d72f7832cf43c98420144bbe3748d67e60",
+    "references/analysis-first-workflow.md": "5a67486df8275ad7ba47c2b649e9e7212e889ccb929e00a101dd42048636cae2",
     "references/assistant-capability-map.md": "8d86939d40a850c2305b1817c3af24e9172414220762a7e4e955417510ddcdfe",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
     "references/assistant-menus.md": "13ab650e76a77f3b2230c14a973c25743375c1720e783fd395fbba6a9cdbf38d",
@@ -69,6 +67,7 @@
     "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
     "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85"
   },
-  "approved": "2026-12-11",
-  "tested_candidate": "1.3.14-rc.2"
+  "approved": "2026-12-12",
+  "tested_candidate": "focused-fix; final editorial refinements reviewed without another model test",
+  "review_source": "da55711b41c11f1a164161e7663321b3c93dce76"
 }

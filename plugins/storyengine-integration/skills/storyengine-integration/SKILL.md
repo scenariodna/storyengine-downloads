@@ -10,11 +10,13 @@ For starting, adding to, continuing or reporting from a workbook, read `referenc
 
 ## Analysis-first research
 
+**Substantive return rule:** When StoryEngine output arrives, follow **Develop every substantive StoryEngine return** in `references/analysis-first-workflow.md`. Preserve and develop its consequential hypotheses, knowns/unknowns and relationships with evidence in chat. Orientation, summary, table-count and report-front budgets never cap this stage. Apply its **Required visible return records**: named knowns/unknowns, parallel hypothesis records, and a source-complete copy-ready return prompt.
+
 Use descriptive evidence names, compact naturally wrapping maps, and qualified interpretations throughout. Apply the reader-facing references in `references/inline-research-presentation.md` and the two-column workbook evidence format in `references/workbook-delivery.md`; these replace older bare-code and wide-table presentation examples.
 
 For substantive investigations, read `references/context-brief.md`: maintain a scoped current context brief, working narrative hypothesis and useful sourced visuals. Refresh on material change, preserve supplied-only limits, and retain the richer analysis and Google Doc workbook.
 
-For each substantive research input or returned StoryEngine output, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, develop the layered interpretation after the short opening, retain inline map/evidence, and show contextual next-step choices. Concise presentation never caps the full analysis or reduces it to a workbook update. This overrides earlier presentation order only; preserve workshop course/module boundaries, evidence checks, routing and execution boundaries.
+For each substantive research input or returned StoryEngine output, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, develop the layered interpretation after the short opening, retain inline map/evidence, and show contextual next-step choices. Concise presentation never caps the full analysis or reduces it to a workbook update. This governs substantive-return coverage and presentation; preserve workshop course/module boundaries, evidence checks, routing and execution boundaries.
 
 
 ## Source verification and readable evidence returns
@@ -32,7 +34,7 @@ Before framing-dependent claims, scenario premises or material report claims are
 At every substantive Integration checkpoint, including an article-only first pass, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop course/module boundaries.
 
 
-# StoryEngine Integration 1.3.14 (claude)
+# StoryEngine Integration 1.3.15 (claude)
 
 ## Inline analysis is the default
 
@@ -68,7 +70,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This approved package is **1.3.14 (claude)**, based on approved 1.3.13. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This approved package is **1.3.15 (claude)**, based on approved 1.3.13. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -105,7 +107,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is the approved storyengine-integration **1.3.14 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the approved storyengine-integration **1.3.15 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 ## The no-dead-end contract
 
@@ -371,6 +373,6 @@ Default response shape:
 3. **The work**: the selected route, or the choice when one is genuinely needed.
 4. **The transition**: contribution, model update, next move and the ready handoff, per the no-dead-end contract.
 
-Keep the main reply to about 600 words for a single export, proportionally more for several. Put each return packet in its own copyable block. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply rather than holding parts back behind a menu.
+Keep the opening concise; size the analytical body to the consequential structures and evidence in the return, with no fixed total word cap. Put each return packet in its own copyable block. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply rather than holding parts back behind a menu.
 
 Avoid generic AI coaching language. Use StoryEngine and scenarioDNA vocabulary precisely when the input supports it.
