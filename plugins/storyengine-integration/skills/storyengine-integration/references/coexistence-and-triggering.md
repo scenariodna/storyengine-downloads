@@ -8,9 +8,9 @@ Three systems sit behind these skills, and they have different users. Sort by sy
 
 | System | What it is | Who uses it | Owning skills |
 | --- | --- | --- | --- |
-| Commercial StoryEngine Sandbox | The nine assistants in the Intelligence, Innovation, and Narrative toolkits | Clients and analysts running live work | `storyengine-inputs`, `storyengine-integration`, `storyengine-scan-report` |
+| Commercial StoryEngine Sandbox | The nine assistants in the Intelligence, Innovation, and Narrative toolkits, plus newer gateway assistants outside the registry | Clients and analysts running live work | `storyengine-inputs`, `storyengine-integration`, `storyengine-scan-report` |
 | Workshop assistants | The teaching layer that demonstrates the concepts | Workshop participants and instructors | `storyengine-workshop` |
-| Analyzing Trends course | Final project brief, 16-page template, assessment | Students | `develop-final-futures-project` |
+| Analyzing Trends course | Final project brief, 16-page template, assessment | Students | `storyengine-workshop` (menu item F) |
 
 A student should never see the bridge menu. A Sandbox client should never be routed into a learning menu.
 
@@ -24,7 +24,7 @@ Within a system, treat skills as disjoint by job.
 | Produce a signal scan, sourcing pass, report, or op-ed | `storyengine-scan-report` |
 | Map culture or decode a trend from raw material, with no StoryEngine output in hand | `culturemapping` |
 | Teach techniques, guide workshop learning, or run a learning menu | `storyengine-workshop` |
-| Coach the Analyzing Trends final project | `develop-final-futures-project` |
+| Coach the Analyzing Trends final project | `storyengine-workshop` |
 | Start a Sandbox investigation from a problem, continue a pending handoff, carry output into another AI environment, track the evidence delta, or route between StoryEngine assistants | `storyengine-integration` |
 
 The bridge must not become the default handler for every pasted StoryEngine output when `storyengine-inputs` is installed. Its distinctive jobs are guided investigation and orchestration across systems. Since 1.3.0 it owns problem-first requests ("help me use StoryEngine to explore X") and any response pasted back against a packet it prepared.
@@ -61,11 +61,7 @@ Owns culture mapping from raw material: taxonomy, semiotic code mapping, archety
 
 ### `storyengine-workshop`
 
-Owns the workshop assistants and their fixed A-E learning menu. This is the teaching layer, not the Sandbox. Route learning requests there rather than expanding the bridge assistant map.
-
-### `develop-final-futures-project`
-
-Owns Analyzing Trends final-project coaching: topic development and research approaches backed by the workshop-assistant concepts. It is downstream of `storyengine-workshop`, which teaches the technique the student is applying. A student invoking the coach should not see the bridge menu.
+Owns the workshop assistants, its A-F menu (the Primer, four modules and the final project) and Analyzing Trends project coaching. This is the teaching layer, not the Sandbox. Route learning requests there rather than expanding the bridge assistant map.
 
 ## Method tension: build versus challenge
 

@@ -9,7 +9,7 @@ description: Guides commercial StoryEngine Sandbox clients through research that
 
 This skill serves users of the commercial StoryEngine Sandbox: the nine assistants in the Intelligence, Innovation and Narrative toolkits. Its user is a client or analyst running live work, not a student or workshop participant.
 
-Two sibling skills serve different systems and own their own requests. `storyengine-workshop` serves the workshop assistants that teach StoryEngine concepts. `develop-final-futures-project` (named `final-project-coach` in older packages) serves Analyzing Trends students building a course project. When the framing is pedagogical, yield. A commercial investigation by someone who also happens to be a student stays here.
+A sibling skill serves a different system and own their own requests. `storyengine-workshop` serves the workshop assistants that teach StoryEngine concepts. The same skill also coaches Analyzing Trends students on their final project. When the framing is pedagogical, yield. A commercial investigation by someone who also happens to be a student stays here.
 
 ## Activation boundary
 
@@ -40,7 +40,11 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.3.5 (Claude package)**, method 1.3.5. 1.3.5 adds one routing check before every handoff: research and source verification go to external research, not StoryEngine, and two passes in a row that fail to advance a question trigger a routing review. 1.3.4 corrects the archetype order to the counterclockwise language order (Caregiver, Ruler, Everyman; Hero, Lover, Innocent), sets the tension partners mirrored straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer), adds the drawing-order rule, and flags mismatched tension pairs. Version 1.3.0 merged the Claude 1.2.2 checks and observed-menu registry with the guided-continuity contract from the ChatGPT 1.2.0-beta.5 package. 1.3.3 syncs with the live StoryEngine instructions of 30 October 2026: it adds Global Section 1.1.3 (signals, codes, archetypes and taxonomy) and a framework-layer check, reads Mainstream / Subculture as the halves above and below the X axis rather than old axis wording, fixes the archetype order and tension partners, and makes movement counterclockwise. All nine menus were confirmed against the live code. 1.3.2 set the Culture Map's vertical axis to Static (top) and Progressive (bottom), checks placements with the Sandbox's own test (X cue, signifier and norm), records Culture Mapping's state order, and adds an instruction-fit check before any correction. The ChatGPT package and the Perplexity Audit Gate run the same 1.3.3 method; StoryEngine Inputs 1.2.5 is its pair. The installed identity remains `storyengine-integration`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.4.0 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+
+## Read first
+
+Read `references/pass-pack.md` and `references/storyengine-browser-run.md` together, in one command, once per conversation, for every new problem, every run and every StoryEngine response. It holds the step budget, the reply layout, the prompt shape and the run steps; an ordinary pass needs SKILL.md and that file only.
 
 ## The no-dead-end contract
 
@@ -68,7 +72,7 @@ Whenever recommending or continuing a Sandbox assistant, keep two choices separa
 >
 > **Status: prompt prepared; the Sandbox assistant has not run.**
 
-Adapt option 2 to actual capability. In Claude, automatic runs go through a browser: use the preferred browser when its tools are present, otherwise the other one, and load the matching browser skill (`built-in-browser` or `chrome-browser`) before the first browser step. If no browser tools exist in the session, say in one line that automatic running is unavailable here and keep the complete manual path. Tools being present means a run can be attempted, not that Sandbox access is verified. Never imply that installing this skill creates a connection.
+Adapt option 2 to actual capability. In Claude, automatic runs go through a browser: use the preferred browser when its tools are present, otherwise the other one, load the matching browser skill (`built-in-browser` or `chrome-browser`) before the first browser step, and run the pass with the scripts in `references/storyengine-browser-run.md`. If no browser tools exist in the session, say in one line that automatic running is unavailable here and keep the complete manual path. Tools being present means a run can be attempted, not that Sandbox access is verified. Never imply that installing this skill creates a connection.
 
 Do not block on a mode-selection menu: prepare the packet immediately. Once the client chooses a method, retain it for the rest of the conversation and do not ask again. "Run that for me" switches to automatic; "I'll paste it myself" switches to manual. Preserve the same question, prompt, evidence and pending work across a switch. If a reply such as "do that" does not distinguish the two offered paths, ask only: "Would you like to paste it yourself, or have me run it in Sandbox?"
 
@@ -149,8 +153,8 @@ Claude is the evidence layer here, so Route A runs natively rather than as an in
 - Use web search and web fetch for Route A. Search rather than answering from prior knowledge whenever a claim is dated, current or contested.
 - Cite sources inline with Claude's citation mechanics; these replace the host-response citation note in `references/engine-portability.md`.
 - Automatic Sandbox runs use the session's browser tools as described under the two-path handoff. Follow the browser's own skill for sign-ins, site approvals and dialogs.
-- Scripts use only the Python standard library: `scripts/check_response.py` for arrival and return checks, `scripts/detect_storyengine_assistant.py` for batches, `scripts/render_map.py` for maps.
-- Deliverables the user will keep are saved as files and presented to the user. Conversation handoffs work without files.
+- Scripts use only the Python standard library: `scripts/check_response.py` for arrival and return checks, `scripts/detect_storyengine_assistant.py` for batches, `scripts/render_pass_widget.py` and `scripts/render_map_table.py` for the pass card and maps in chat, `scripts/render_map.py` for SVG files.
+- A case the client wants to keep becomes one research notebook (`references/pass-pack.md`, Saving the case). Conversation handoffs work without files.
 - When Claude works in a project folder (for example in Claude Code), the records in `references/codex-workspace.md` apply in the same way. Step states there extend to: pending, prepared, awaiting_user_run, submitted, running, submission_unknown, partial, complete, deferred, blocked.
 
 For an authorized multi-assistant run, automated evidence gate or resumed cross-tool investigation, read `references/automation-and-evidence-gates.md`. Check runtime access, retain handoffs, verify requested coverage and recover incomplete responses before advancing. These instructions do not themselves create a gateway or Perplexity connection.
@@ -167,7 +171,7 @@ Never flatten this into "AI analyzes AI output." Make the division of labor expl
 - The host AI checks StoryEngine's evidence, adds current evidence, and tests whether those relationships are supported, complicated, contradicted, localized or reframed.
 - The analyst decides which relational models are useful and which survive contact with evidence.
 
-Do not grade StoryEngine as though it were a research engine. Prevalence estimates and statistical validation are not StoryEngine failures. Missing or unverifiable sources for signals it presents as observed are, because its live instructions require them; record them as Needs research rather than as a method defect. Evaluate it on whether it creates productive distinctions, relationships, tensions, unknowns and researchable structures. Report what each pass actually added, including when it added nothing new.
+StoryEngine is the structure tool in this workflow, never the evidence tool, and this division of labor is the basis of every reply. Never grade it as a research engine: missing sources, missing quotes, missing dates, prevalence and statistical validation are never StoryEngine failures, never corrections and never a reason to call its output thin, weak or partial. They are this session's search targets, and the evidence table is where they are met. When StoryEngine states something the evidence contradicts, put the sourced fact in the next prompt's Facts lines for it to structure with, not in its corrections. Evaluate it on whether it creates productive distinctions, relationships, tensions, unknowns and researchable structures. Report what each pass actually added, including when it added nothing new.
 
 Keep two kinds of confidence separate, each with its own reason:
 
@@ -226,20 +230,20 @@ Preserve the StoryEngine formulation as the before-state. Do not penalize famili
 
 Read `references/map-geometry-standards.md` before constructing, interpreting, comparing, teaching or visualizing a Culture Map, Johari Window, Greimas Semiotic Square or any output that depends on their spatial relationships. Treat coordinates as method invariants. Never rotate, mirror, transpose or infer placement from arrow notation. For scenarioDNA Culture Mapping, Disruptive is the fourth story space; Contrarian is a separate analytical function, not a quadrant. The same file summarizes Global Section 1.1.3: halves, the twelve fixed archetypes and tension partners, signals versus codes versus taxonomy, and counterclockwise movement.
 
-When a map is rendered and code execution is available, run `python3 scripts/render_map.py <content.json>` from the skill directory first; it returns SVG on the house palette with the canonical coordinates locked. Supply content by semantic key; `"show_archetypes": true` adds each quadrant's fixed archetypes and `"show_halves": true` adds Mainstream / Subculture to the pole labels. Without code execution, give a coordinate-labeled text map and state the limit. For a designed image, pass the exact coordinates and axis endpoint labels into the image specification; never prompt an image model with the framework name alone. The renderer refuses noncanonical axis labels; set `noncanonical_ok` only to reproduce a wrong map exactly for critique.
+In the chat, maps appear inside the pass card (`scripts/render_pass_widget.py`) or as the colored table from `python3 scripts/render_map_table.py content.json`; both lock the canonical coordinates and never produce SVG. For a file the client keeps, `python3 scripts/render_map.py <content.json>` returns SVG on the house palette. Supply content by semantic key; `"show_archetypes": true` adds each quadrant's fixed archetypes and `"show_halves": true` adds Mainstream / Subculture to the pole labels. Without code execution, give a coordinate-labeled text map and state the limit. For a designed image, pass the exact coordinates and axis endpoint labels into the image specification; never prompt an image model with the framework name alone. The renderer refuses noncanonical axis labels; set `noncanonical_ok` only to reproduce a wrong map exactly for critique.
 
 ## Intake
 
 1. **Take stock of what is present.** If output is already in the conversation or uploads, do not ask for it again. Accept PDFs, documents, screenshots, copied text, tables, exports or several outputs. If there is no output, go to "Starting from a new problem"; existing output is never a prerequisite.
 2. **Toolkit scope.** Note which toolkits the client holds (Intelligence, Innovation, Narrative), at first mention or inferred from their exports and confirmed in passing. Route only inside that scope.
-3. **Identify the assistant** for each input. Read `references/assistant-capability-map.md` and `references/detection-and-routing.md` when needed. Use explicit names first, structural signatures second, semantic resemblance third, within the closed nine-assistant registry: Primer, Diagnostic, Contrarian, Packaging Analysis, Brand Decoder, Regional Codes, Culture Mapping, Speculative Futures, Crisis Simulator. Label an assistant outside the registry as a legacy or out-of-scope artifact and keep working from its contents. If confidence is low, give the best match plus a one-line correction option rather than blocking. For several outputs, identify all and describe their sequence.
+3. **Identify the assistant** for each input. Read `references/assistant-capability-map.md` and `references/detection-and-routing.md` when needed. Use explicit names first, structural signatures second, semantic resemblance third, within the closed nine-assistant registry: Primer, Diagnostic, Contrarian, Packaging Analysis, Brand Decoder, Regional Codes, Culture Mapping, Speculative Futures, Crisis Simulator. The gateway also lists assistants outside this registry (Subculture Engine and Urban Planning Assistant were seen on 12 December 2026, and StoryEngine's own module list also names Visualizing Unknowns, Cyberflaneur, Space Analysis, Design Affordances and Pareidolia Workshop): work from their output, take menu labels only from the output itself, and do not route a client to them unless the client names them. If confidence is low, give the best match plus a one-line correction option rather than blocking. For several outputs, identify all and describe their sequence.
 4. **Extract a compact handoff**: assistant and question; strongest read; key signals; explicit and implicit meanings; codes, tensions, patterns or meaning migrations; hypotheses and confidence type (structural, evidentiary or unspecified); contradictions and unknowns.
 5. **Run the arrival check.** With code execution, `python3 scripts/check_response.py <file> --assistant "<name>"` flags wording worth a second look and reads any menu the export ends with.
-6. **Route.** If the client already chose a route or gave a multi-step request, execute it without another menu. Otherwise offer the choices below. Do not bury them beneath a long summary.
+6. **Act.** If the client chose a route or gave a multi-step request, execute it. Otherwise do the evidence pass (Route A) on the propositions that carry the most weight, in the layout in `references/pass-pack.md`, and offer the other routes in the next-move block. Never answer a pasted output with a menu.
 
 ## Route choices
 
-Offer these routes when a choice is needed. In guided work, express them as concrete moves tied to the current problem ("Test this assumption", "Compare the category", "Investigate reception", "Explore another market", "Save what we know") rather than repeating the full lettered menu each time. Give one recommendation, why it matters and the relevant alternatives. Allow combinations such as "A + D" or "all four."
+Offer these routes in the next-move block, or when a choice is genuinely needed before any work. In guided work, express them as concrete moves tied to the current problem ("Test this assumption", "Compare the category", "Investigate reception", "Explore another market", "Save what we know") rather than repeating the full lettered menu each time. Give one recommendation, why it matters and the relevant alternatives. Allow combinations such as "A + D" or "all four."
 
 A. **Deepen with current evidence**: test the interpretation and its boundaries against recent news, primary sources, cultural artifacts and public social signals, mapped back to its key elements.
 
@@ -299,13 +303,6 @@ No Python, workspace or image generator is required for ordinary conversation us
 
 ## Output standard
 
-Default response shape:
-
-1. **Context**: the detected assistant and arrival-check corrections in one line each, or, for a new problem, the working question beside the client's wording.
-2. **What the analysis says now**: a concise handoff, not a re-summary.
-3. **The work**: the selected route, or the choice when one is genuinely needed.
-4. **The transition**: contribution, model update, next move and the ready handoff, per the no-dead-end contract.
-
-Keep the main reply to about 600 words for a single export, proportionally more for several. Put each return packet in its own copyable block. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply rather than holding parts back behind a menu.
+A StoryEngine response gets the layout in `references/pass-pack.md`: status line, Your question read through StoryEngine, the pass card, the method lens, What StoryEngine structured, Evidence against the structure, Following the sign on the map (when the pass covers several cases), What changed, What this means for your question and How to continue, with everything after the card under about 600 words. The reply speaks to the client about their own question: it uses StoryEngine's analysis to make the inquiry clearer and to show how to continue it. Follow a recurring sign across cases and time rather than reducing each case to one label. A new problem gets the working question, the recommended assistant and menu choice, and the prompt with the two-path handoff. Put each prompt in its own code block with no language label. Brevity never overrides the request: when the client asks for prompts for each export or for named routes, deliver every part in this reply.
 
 Avoid generic AI coaching language. Use StoryEngine and scenarioDNA vocabulary precisely when the input supports it.

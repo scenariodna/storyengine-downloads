@@ -1,7 +1,7 @@
 {
   "name": "storyengine-inputs",
-  "version": "1.2.6",
-  "released": "2026-10-31",
+  "version": "1.3.0",
+  "released": "2026-12-12",
   "shared_files": [
     "references/assistant-menus.json",
     "references/assistant-menus.md",
@@ -10,10 +10,16 @@
     "scripts/check_response.py",
     "scripts/test_check_response.py",
     "scripts/test_observed_menus.py",
-    "scripts/fixtures/assistant-menus.json"
+    "scripts/fixtures/assistant-menus.json",
+    "scripts/render_map.py",
+    "scripts/render_map_table.py",
+    "scripts/render_pass_widget.py",
+    "scripts/test_render_map.py",
+    "scripts/test_render_map_table.py",
+    "scripts/test_render_pass_widget.py"
   ],
   "works_with": {
-    "storyengine-integration": "1.3.4",
+    "storyengine-integration": "1.4.0",
     "storyengine-audit-gate": "1.3.4"
   },
   "changes": [
@@ -38,15 +44,21 @@
     "1.2.0: Checks before building, fitted to correct-the-step-not-the-reading; menu-choice prompts with the shared header; stop as a next move; return checks; handoff with storyengine-integration; shared files."
   ],
   "files": {
-    "SKILL.md": "3320cddd14452c44a416757cecb0e95a105e785c6fdf7102663b125358938278",
+    "SKILL.md": "0d583bbf5de6393c1d13296ae7eafe9c3fd2a05bcdcd6d44ae9dd8bf8c253de3",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
-    "references/assistant-menus.md": "66d352c1ac685e7c8add95a33ca2db996e2f1ec2963373caffa7d666ed8e6212",
+    "references/assistant-menus.md": "d171cb248a0f52dc750d2adadc18d08db5bc52e5a482f82ed2bc66265a363d74",
     "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
     "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
     "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+    "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
+    "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+    "scripts/render_pass_widget.py": "71cda068bc5011f98d40e09029653596a578113672fde9266cca4e3930edad60",
     "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
-    "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483"
+    "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
+    "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
+    "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
+    "scripts/test_render_pass_widget.py": "e6b8910ec5e02d321cb1cb590c8ce52646b2b1bc565977ad619c39a2efac7469"
   },
   "upgrade_baselines": [
     {
@@ -118,5 +130,6 @@
       }
     }
   ],
-  "method_version": "1.3.4"
+  "method_version": "1.4.0",
+  "status": "release"
 }

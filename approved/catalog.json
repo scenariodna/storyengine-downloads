@@ -4,22 +4,22 @@
       "label": "ChatGPT Integration",
       "file": "storyengine-integration-chatgpt.zip",
       "skill": "storyengine-integration",
-      "version": "1.3.5",
-      "sha256": "6ea4adadfac81337952ce0c5b4f3099596b297c7200d507147780b38784f8db5"
+      "version": "1.4.0",
+      "sha256": "bacae5262eae951e7d5400fd713c71f23eb2b91b365310a881cd63cd2fdd952d"
     },
     {
       "label": "Claude Integration",
       "file": "storyengine-integration-claude.zip",
       "skill": "storyengine-integration",
-      "version": "1.3.5",
-      "sha256": "1df9156ebf4f60e5bc436c2521b6af6dc554943c0d9737ee9d548368cf9a998d"
+      "version": "1.4.0",
+      "sha256": "48c60e949b1ddd21124a9019e19336ad3369308e0aa51ace5bfda8f3dda18ce3"
     },
     {
       "label": "Claude Inputs",
       "file": "storyengine-inputs-claude.zip",
       "skill": "storyengine-inputs",
-      "version": "1.2.6",
-      "sha256": "5b69635921f6c0fee3880c2b0bc96a921a8d02ece0218dd9d268b866d842f8ad"
+      "version": "1.3.0",
+      "sha256": "15ed9c9735c62531caba73c5df087c5b92ad1c6b712bba24f2af26a3cc8d047b"
     },
     {
       "label": "Perplexity Audit Gate",

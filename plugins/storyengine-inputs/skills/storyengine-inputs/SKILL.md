@@ -5,7 +5,7 @@ description: Analyze scenarioDNA StoryEngine or Culture Mapping outputs. Use whe
 
 # StoryEngine Inputs
 
-Version 1.2.6, paired with `storyengine-integration` 1.3.4 (method 1.3.4). 1.2.6 corrects the archetype order to the counterclockwise language order, sets the tension partners mirrored straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer), adds the drawing-order rule, and flags mismatched tension pairs. 1.2.5 syncs with the live StoryEngine instructions of 30 October 2026: Global Section 1.1.3 (signals, codes, archetypes and taxonomy) and a framework-layer check, Mainstream / Subculture as the halves above and below the X axis, the fixed archetype order and tension partners, counterclockwise movement, and story spaces that name their code as a behavior and take the archetype from its quadrant. 1.2.4 set the Culture Map's vertical axis to Static (top) and Progressive (bottom), checks placements with the Sandbox's own test (X cue, signifier and norm), records Culture Mapping's state order, and adds an instruction-fit check before any correction. This skill shares these files with `storyengine-integration` and they are identical in both: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and captured menu fixtures. Change them in both skills together or not at all.
+Version 1.3.0, paired with `storyengine-integration` 1.4.0. Version history is in `release.json`. These files are identical in both skills and change together or not at all: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and fixtures, and the renderers `scripts/render_map.py`, `scripts/render_map_table.py` and `scripts/render_pass_widget.py` with their tests.
 
 ## When this runs
 
@@ -20,6 +20,8 @@ StoryEngine is narrative intelligence. It reads signals as semiotic truths, patt
 This skill takes that lens and looks through it. The patterns the output names are the starting structure, and the work is filling them out: adding the specificity, the actors, the dates, the mechanisms, and the retrievable material the assistant could not reach on its own. The taxonomy the output established is kept and extended rather than replaced.
 
 Three commitments follow, and they govern everything below.
+
+**StoryEngine structures; this session evidences.** Never call an output thin, weak or partial because it carries few sources, quotes or dates: those are this session's search targets, never corrections.
 
 **Build, do not contradict.** A pattern the output names is the thing to develop. Where the wider record adds nuance, that nuance goes in as extension, phrased in the output's own terms. Never grade a reading and never write a table column that reports what failed. This governs readings. Upstream material is different: a number copied wrong from the packet, the user's thesis quoted in a stronger form, a map drawn on the wrong axes, or something presented as observed that the packet does not contain. Those are fixed plainly before building, as set out in "Checks before building" below.
 
@@ -52,7 +54,7 @@ A single-toolkit user should never see less capability, only different routing.
 Inputs arrive one at a time, often days apart. Treat the conversation as a case file that accumulates.
 
 1. A user pastes output. Register it, run the checks before building, name the lens it establishes, and say what it opens.
-2. Offer the moves below. Do the ones the user picks. Do not run all five unasked. When the input is a return to a prompt written earlier, do not ask which move is wanted: register it, run the return checks, and carry on with the work that prompt promised.
+2. Do the work in the same reply. With no move named, extend and source the three or four patterns that carry the most weight (the Extend and Source moves together). When the input is a return to a prompt written earlier, carry on with the work that prompt promised. Offer the other moves in Next moves. Never answer a paste with a question about which move is wanted.
 3. When another input arrives, register it and read it alongside what is already in the file.
 
 The five moves:
@@ -63,7 +65,7 @@ The five moves:
 - **Block.** Sort what the case file holds into story spaces against their innovation platforms.
 - **Next moves.** Prompts to run back through StoryEngine, and explorations to run here.
 
-Ask which move is wanted using a short question. Where the user has no preference, extend first, since it is the move that most obviously builds on what they brought.
+The user can name any move at any time; until they do, extend and source first, since that builds most directly on what they brought.
 
 ## Registering an input
 
@@ -115,27 +117,41 @@ Use this heading, verbatim:
 ### What the StoryEngine scan surfaces
 ```
 
-Open it with a contrast sentence built on the specifics of this pass, not on a general claim. The shape is: a standard read of this signal stops at X, and the scan holds Y. Both halves have to be concrete, drawn from the material in front of you.
+One or two sentences naming the structural move this assistant made and what it opened, in the method's own terms and with this pass's specifics (the actual code, criterion, competing readings or hypothesis it produced). Do not write it as a contrast with a "standard read"; name what the pass did.
 
-> A standard read of a labeling policy stops at transparency against creative freedom. The scan holds the operative criterion apart from the stated purpose, which is where the compliant response lives.
+Name what is specific to the assistant that ran. The Primer separates surface description from cultural logic and indexes hypotheses with confidence attached. The Contrarian writes the consensus down before it attacks it. Speculative Futures locks threads and carries them across lenses. Packaging Analysis reads an object as signifiers and assigns code positions. Regional Codes sets each cue against two local readings and the observation that would tell them apart. Culture Mapping runs the taxonomy chain from signal through to strategic implication.
 
-> A standard read of a watch revival stops at nostalgia. The scan separates the object from what it refuses, which is what makes inheritance and anti-notification two different stories rather than one mood.
+Then the table of what the pass produced, four to eight rows, carried in StoryEngine's own structure: each signal's verbatim language and the axis words that place it, the code (a behavior) and where most of its signals land, the archetype from that quadrant with its tension partner, and movement.
 
-Then name the structural move that produced it, in the method's own terms, and say what it opened.
+| # | Signal or code (StoryEngine's words) | Placement, and the words that place it | Code, archetype and movement | Where it stands |
+| --- | --- | --- | --- | --- |
 
-Name what is specific to the assistant that ran. The Primer separates surface description from cultural logic and indexes hypotheses with confidence attached, which is what makes a reading testable rather than merely stated. The Contrarian requires a consensus written down before it attacks, which is what turns disagreement into method. Speculative Futures locks threads and carries them across lenses, so a position can be traced rather than reinvented per table. Packaging Analysis reads an object as signifiers and assigns code positions, which is what lets a design choice carry an argument. Culture Mapping runs the taxonomy chain from signal through to strategic implication, so a theme cannot float free of its evidence.
+Where it stands is never empty or "unspecified": the output's own confidence when given, else its structural basis ("rests on 2 signals", "single signal"), then what the record adds once checked. A search that found nothing is written as what was searched and what the absence suggests; absence is a finding about visibility, not proof that something is not happening. Competing readings, tensions, hypotheses or scenario threads go in the same table, named in the third column. Under the table, one line each: the output's own falsifier, its closing scenarioDNA Analysis in one sentence, and its "Recommended:" next option. A sentence or row that would fit any output has failed. Vary the wording across sessions.
 
-Then say what it opened. A hypothesis index with confidence ratings is an instruction for what to scan next. Knowns held apart from unknowns is a work list. A code position is a claim about where a meaning sits and where it is heading. An unresolved question with positions inside it is territory, and territory is what a platform can be built on.
+## The reply layout
 
-Four rules keep this from turning into marketing copy.
+The reply speaks to the user about their own question: it uses StoryEngine's analysis to help them see their inquiry more clearly and to know how to continue it. Plain English in their words; a method term is explained the first time it carries the point.
 
-**Specifics only.** Name the actual code, hypothesis, criterion, or exclusion this pass produced. A sentence that would fit any output has failed.
+1. The registration block (above), then **Your question, read through StoryEngine**: two or three sentences to the user on what the output now shows about their question, the distinction it makes clearer, and what is still uncertain.
+2. One sentence saying the card follows, the map's key line when there is a map, then one inline visual: write `pass.json` and run `python3 scripts/render_pass_widget.py pass.json`, passing its printed output to the Visualizer exactly as printed. The card slots are listed in the script's header; `step` is 2 while extending, and `result` is Preserved, Sharpened, Split, Localized or Unchanged (this skill never grades a reading). Show a map when the output places items in story spaces or quadrant types; StoryEngine's own placements start with `StoryEngine:` and need `"storyengine_material": true`. Without the Visualizer, give the card as a two-column markdown table and the map from `python3 scripts/render_map_table.py content.json`. Never produce SVG in the chat.
+3. **What the StoryEngine scan surfaces**, with its table. It names the technique the assistant ran and the Culture Mapping terms the rest of the reply uses (signal language on the axes, code as behavior, story space, movement); every later part works in those terms.
+4. The work: for Extend and Source, a table with the same row numbers. Key line directly above it: *Key: 🟢 supports · 🟡 adds nuance or localizes · 🔵 opens a question · ● sourced · ◐ inference · Open: search target.*
 
-**Vary it.** A client reading three sessions should see three different contrasts. Repetition trains them to skip the section, which defeats its purpose.
+   | # | What the record adds (source, date) | Role | Status |
+   | --- | --- | --- | --- |
 
-**Do not disparage other tools.** The contrast is with a standard read of the signal, not with a named product. What makes the point is the specificity of what the scan held, and a general chat answer to the same prompt returning a fluent paragraph with no evidence chain is a fact the client can verify themselves.
+   Then two or three sentences on what the additions do to the pattern, in the output's own terms.
+5. **Following the sign on the map**, when the input covers several cases, markets or brands: choose one or two concrete signs that recur across them (an object, a phrase, a surface, a ritual) and follow each across places and time as a Culture Mapping movement.
 
-**Keep it short.** Three or four sentences. It sits in front of the work rather than in place of it.
+   | Sign, where, who places it | Earlier: words and story space (date) | Now: words and story space (date) | Movement | Code (the behavior) |
+   | --- | --- | --- | --- | --- |
+
+   Place each state by its own words and its axis cues, with the story-space squares; movement runs counterclockwise, and a move against that direction is named as a reclaimed or contested sign.
+
+   Then two or three sentences on what the movement shows that no single case shows, what travels and who can adapt it. Never reduce the cases to one label each.
+6. Next moves, opening with the next question worth asking about their inquiry and why, in plain words, then **What you could add**: one to three specific outside materials (their own data, field photos or notes, posts in the participants' own words, outside research) tied to an open row, with what each would test and how to bring it in. Then the closing read. Problems in the output's own method go into the next prompt as corrections, not into the analysis.
+
+Keep everything after the card under about 800 words, not counting prompt blocks. Several inputs at once: one card and one pair of tables per input.
 
 ## Teaching the process
 
@@ -292,7 +308,7 @@ Why: [what this develops, one line]
 
 Leave out header lines with nothing in them.
 
-Every prompt back into StoryEngine comes with plain instructions for running it: open the Sandbox at **https://storyengine.scenariodna.com/**, select the assistant, choose the menu option, paste the block, then paste the full response (including any menu it ends with) back here. Say what will happen when it comes back, for example "I will register it as Input 3, check it against Input 2, and extend what it adds." Mark it as prepared and not yet run. Never ask the user for the gateway URL. If the user would rather Claude ran it in the Sandbox and `storyengine-integration` is installed, Integration takes over that step.
+Put each prompt in its own code block with no language label, under about 2,000 characters, naming the concrete artifacts to read in each case and asking for their earlier and later uses. Every prompt back into StoryEngine comes with plain instructions for running it: open the Sandbox at **https://storyengine.scenariodna.com/**, select the assistant, choose the menu option, paste the block, then paste the full response (including any menu it ends with) back here. Say what will happen when it comes back, for example "I will register it as Input 3, check it against Input 2, and extend what it adds." Mark it as prepared and not yet run. Never ask the user for the gateway URL. If the user would rather Claude ran it in the Sandbox and `storyengine-integration` is installed, Integration takes over that step.
 
 When an open question needs evidence rather than another StoryEngine pass, say so and name the evidence instead of writing a prompt. Stopping is a valid next move.
 
@@ -311,7 +327,7 @@ Offer the standing instruction where an output asserted behavior without naming 
 
 ## The closing read
 
-Every substantive response ends with a short analysis of where the research now stands. Two or three paragraphs drawing on the whole case file rather than the input just handled. This is what the user takes into their own work.
+Every substantive response ends with a short analysis of where the research now stands: one paragraph, two once three or more inputs are registered, drawing on the whole case file rather than the input just handled. This is what the user takes into their own work.
 
 Head it with the attribution line, verbatim:
 
@@ -374,4 +390,5 @@ When Integration is not installed, offer only the work this skill does, and do n
 - `references/assistant-menus.json`: menu choices and warning lines for the nine assistants (shared)
 - `references/map-geometry-standards.md`: canonical coordinates for Culture Map, Johari Window, and Greimas Semiotic Square (shared)
 - `scripts/check_response.py`: optional checking script (shared)
+- `scripts/render_pass_widget.py`, `scripts/render_map_table.py`, `scripts/render_map.py`: the card and map in one inline visual, the colored map table, and SVG for files (shared)
 - `scripts/test_check_response.py`, `scripts/test_observed_menus.py`, `scripts/fixtures/assistant-menus.json`: tests for the checking script and the captured menus they run against (shared)

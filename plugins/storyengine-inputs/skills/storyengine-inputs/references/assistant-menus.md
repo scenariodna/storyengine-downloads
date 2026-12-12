@@ -44,6 +44,7 @@ Some assistants run one state per response and refuse a state whose prerequisite
 - In a continuing conversation, select only the next state.
 - Never ask one response to do the work of several states. Split the work into passes and send each after the previous one returns.
 - A job that no state of this assistant performs goes to the assistant that does it.
+- New material enters a stateful assistant only at its first state. In Culture Mapping, the cue table (X cue, signifier, norm) is built in the Contextual Signal Scan, and Build Culture Map may use only the signals that scan tagged: it is told not to add new examples. To place new artifacts, or to fix missing cues, run the scan again (in a new conversation, or with "Add source material" then the scan), then build the map. Never send new artifacts or cue corrections to Build Culture Map or "Refine or re-run current step"; it cannot use them, and the corrections will come back unresolved. (Checked against the live instructions of 12 December 2026.)
 
 The `live_rules` list records, with a date, what the assistant's live instructions require. Use it in the instruction-fit check in `checks.md` before writing a correction. Only Culture Mapping has its own `live_rules` so far; add them to another assistant only after checking its live instructions.
 
