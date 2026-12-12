@@ -4,13 +4,17 @@ description: Guides commercial StoryEngine Sandbox clients through research that
 ---
 
 
-## Portable living workbook
+## Living workbook: Google Doc first
 
-For “Start a workbook for this investigation,” “Add this to my workbook,” “Continue this workbook,” or “Create a report from my workbook,” read `references/interactive-workbook.md`. Use the shared portable record and `scripts/interactive_workbook.py` for the interactive view and continuation ZIP. Keep the approved substantive summary, inline maps, source-linked evidence and next-step choices in chat. The workbook supplements them. Preserve all notes, research history, evidence status and the current client/learner context. This is the approved release.
+For starting, adding to, continuing or reporting from a workbook, read `references/workbook-delivery.md`. Default to a clean, designed Google Doc that evolves with the investigation; retain the user's existing chosen medium. Give the full substantive analysis and inline visuals in chat, then preserve the developed work in the Doc when requested. Read `references/interactive-workbook.md` only for an explicitly requested interactive view or continuation of an existing portable workbook. The dynamic view is secondary; do not require it or a ZIP to begin.
 
 ## Analysis-first research
 
-Before a substantive selected analysis or lesson, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, retain inline map/evidence, and show distinct next-step choices. This overrides earlier presentation order only; preserve workshop entry gates, evidence checks, routing and execution boundaries.
+Use descriptive evidence names, compact naturally wrapping maps, and qualified interpretations throughout. Apply the reader-facing references in `references/inline-research-presentation.md` and the two-column workbook evidence format in `references/workbook-delivery.md`; these replace older bare-code and wide-table presentation examples.
+
+For substantive investigations, read `references/context-brief.md`: maintain a scoped current context brief, working narrative hypothesis and useful sourced visuals. Refresh on material change, preserve supplied-only limits, and retain the richer analysis and Google Doc workbook.
+
+For each substantive research input or returned StoryEngine output, read `references/analysis-first-workflow.md`. Lead with the scenarioDNA cultural reading, make StoryEngine’s actual or proposed contribution concrete, develop the layered interpretation after the short opening, retain inline map/evidence, and show contextual next-step choices. Concise presentation never caps the full analysis or reduces it to a workbook update. This overrides earlier presentation order only; preserve workshop course/module boundaries, evidence checks, routing and execution boundaries.
 
 
 ## Source verification and readable evidence returns
@@ -25,14 +29,14 @@ Before framing-dependent claims, scenario premises or material report claims are
 
 ## Consistent workflow guidance
 
-At every substantive Integration checkpoint, including an article-only first pass, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop entry menu gate.
+At every substantive Integration checkpoint, including an article-only first pass, read `references/workflow-handoff.md`. Its closing block and capability checks override older transfer instructions, manual-only restrictions, unconditional browser promises and fixed-menu-only endings. Recommend the analytical job, prepare one prompt, offer manual and available assisted routes, and name the next check on the returned output. Preserve client/student scope and the workshop course/module boundaries.
 
 
-# StoryEngine Integration 1.3.13 (claude)
+# StoryEngine Integration 1.3.14 (claude)
 
 ## Inline analysis is the default
 
-Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering and appendix-only instructions for chat output. Preserve method, provenance, routing and the Workshop menu gate; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
+Before substantive analysis, read `references/inline-research-presentation.md`. Deliver the map, hypotheses, data summary and evidence in the conversation when relevant, without a formatting request. This takes precedence over artifact-first rendering and appendix-only instructions for chat output. Preserve method, provenance, routing and workshop course/module boundaries; apply this standard when the selected analysis runs. Export renderers apply to requested files, not to ordinary inline Markdown maps.
 
 ## Concise illustrated summaries
 
@@ -40,7 +44,7 @@ When creating or revising a report, read `references/concise-report-front.md`. L
 
 ## Living workbooks and research reports
 
-When a client wants to retain research, add to an investigation over time, resume from a workbook, or produce a report from it, read `references/living-research-workbook.md`. Use the portable helper in `scripts/research_workbook.py` when execution is available. Preserve research history, keep StoryEngine analysis distinct from checked evidence, and export reports as dated selections from a specific revision. This route includes reports derived from an Integration investigation; standalone scans, op-eds and teaching remain outside Integration scope.
+When a client wants to retain research, add to an investigation over time, resume from a workbook, or produce a report from it, read `references/workbook-delivery.md` for the default Google Doc and `references/living-research-workbook.md` for research-record and report checks. Use the portable helper in `scripts/research_workbook.py` only for the selected portable/dynamic route. Preserve research history, keep StoryEngine analysis distinct from checked evidence, and export reports as dated selections from a specific revision. This route includes reports derived from an Integration investigation; standalone scans, op-eds and teaching remain outside Integration scope.
 
 ## Source image access and recovery
 
@@ -64,7 +68,7 @@ Before delivering any research output, check that you have not assumed interview
 
 ## Research presentation update
 
-This approved package is **1.3.13 (claude)**, based on approved 1.3.12. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
+This approved package is **1.3.14 (claude)**, based on approved 1.3.13. Report this identity for this package; historical version descriptions below describe its baseline. Before a substantive summary, map, evidence pass, or lesson, read `references/research-output-standard.md`. Its baseline presentation order and spacing supersede older fixed visual templates, prose-only output defaults, and optional Culture Map archetype-label rules. Preserve existing methodological, routing, student/client and authorization boundaries. Use the native host visual capability when available and show the evidence table directly below the map.
 
 ## Who this serves
 
@@ -101,7 +105,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is the approved storyengine-integration **1.3.13 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
+This is the approved storyengine-integration **1.3.14 (claude)** release. Report this version when asked. Baseline history is retained in `references/baseline-release.json`; it does not identify the active release.
 
 ## The no-dead-end contract
 

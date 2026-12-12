@@ -1,26 +1,28 @@
 {
   "name": "storyengine-integration",
-  "version": "1.3.13",
+  "version": "1.3.14",
   "host_package": "claude",
-  "package_id": "storyengine-integration-1.3.13-claude",
-  "status": "approved-release",
+  "package_id": "storyengine-integration-1.3.14-claude",
+  "status": "approved",
   "published": true,
-  "baseline_version": "1.3.12",
+  "baseline_version": "1.3.13",
   "prepared": "2026-12-11",
   "changes": [
-    "Require two local-language public-community searches before audience reception claims or missing-evidence map cells, with access, scope and reuse safeguards.",
-    "Map exports reject overflow rather than silently omit items; shared renderer and companion synchronized.",
-    "Approved inline layout, palette, evidence records and workflow choices preserved."
+    "Restore layered analysis and contextual pathways automatically for substantive inputs.",
+    "Make a designed Google Doc the default evolving workbook; retain interactive views as optional secondary outputs.",
+    "Preserve visual, evidence and workbook code improvements.",
+    "Maintain scoped context brief, working hypothesis and inspected supporting visuals without replacing rich chat analysis or the Google Doc workbook.",
+    "Compact natural-wrap map; descriptive evidence names; qualified interpretations; narrow workbook evidence records."
   ],
   "validation": {
-    "status": "Passed focused local checks",
-    "scope": "Release checker; shared renderer checks across all four packages; existing ChatGPT tests; overflow regression; existing workshop layout fixtures. No live research or installed-model tests."
+    "status": "Approved after focused private review",
+    "scope": "Two attachment-based Workshop checks plus formatting correction; Integration shared instruction/package checks. No new research tests during release."
   },
   "files": {
-    "SKILL.md": "9db272d949b1654fb402da59ac7e8a8862caa3717dec7c5bdf5deb5539edfef4",
+    "SKILL.md": "811d66ce35c88836c15351a473e11b3bb7b00228fd9d4900d0e57d25d885c59c",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
-    "assets/living-workbook.html": "326ec853019dc1e54e114ee0004676a91bdd8f746ff3bcdbbdd9a3c386842072",
-    "references/analysis-first-workflow.md": "345622bcc3e41971c5ec1b585adf8a69bf9a09682f02f8226dae9cb5cd888cfd",
+    "assets/living-workbook.html": "e214332b1d7f1ec29ff4d5060a4674ee997dc4e30df672947e4741cf60b0daf4",
+    "references/analysis-first-workflow.md": "4848d637dcc248e0126330277ff559d72f7832cf43c98420144bbe3748d67e60",
     "references/assistant-capability-map.md": "8d86939d40a850c2305b1817c3af24e9172414220762a7e4e955417510ddcdfe",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
     "references/assistant-menus.md": "13ab650e76a77f3b2230c14a973c25743375c1720e783fd395fbba6a9cdbf38d",
@@ -31,12 +33,13 @@
     "references/codex-workspace.md": "f739e71a0398904022b03cfa4f481d4f9305eb5c333b88ef1ab3a397faf2aea0",
     "references/coexistence-and-triggering.md": "777df86d1cf11b576094cd418d89256982abd75c641dcd4aa223ac7a51ab3380",
     "references/concise-report-front.md": "bd6e76d38b88d1d133a40484844b3f28a2bc51afcdda50b54db7722b61260a5e",
+    "references/context-brief.md": "7274144050b27ee3d6faebd23fb7581e5964edaa5628f1eef8e933dbb44c4393",
     "references/detection-and-routing.md": "b308165a31ce92aaba37453669ee9910bdcf5809481b15f1672f6f734b24248d",
     "references/engine-portability.md": "d446941137ea7b64779eefe13cc9014704d1d233e9a988d6955494812e382564",
     "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
-    "references/inline-research-presentation.md": "6023811ded9abbc7936c264e5831ec07812fbce832dfc2e9acc0fd069e595c0e",
-    "references/interactive-workbook.md": "8934870c905d1558ca38546e4459fadeafbfc823cdd94d4c50731c5d2152b0a2",
-    "references/living-research-workbook.md": "0cf9144081af597d45687c4fecba57d121e23011abeb6b045750ff91bc368181",
+    "references/inline-research-presentation.md": "0763a6af97db29aa5d7cd273e1cef4eda1ceedcab203e3b13d3061f71409bfa9",
+    "references/interactive-workbook.md": "fd4a9df0bf564f85ab72dd9b0dba24e87a7bcbb98fe8b7ba829271274ada0e72",
+    "references/living-research-workbook.md": "07990e5147c85bd3f81bcf1c3628ce19a76013322ef621c8ee2ba4dddd96309b",
     "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
     "references/map-geometry-standards.md": "4b2877673d97e9c8590a5ebedd5d1a338f4f65fcfc8abc957d3a6e54f05de713",
     "references/perplexity-gate-handoff.md": "e6a9af36ab5999a087465b387049ef5650b5dbe6bdb51a89677780c801881612",
@@ -50,7 +53,8 @@
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
     "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",
-    "references/workflow-handoff.md": "b08fe9cd57cfcd59ea9fb90dae74795bf38e9d42e2f7c2f1ce43201f71ed3d39",
+    "references/workbook-delivery.md": "43d61055ceb8c141d60b2c21ad220da4a6d5b276521fc0751e9c59a0a6b295d0",
+    "references/workflow-handoff.md": "cbd9bf78a1227ec04567d7701d0f163f3101961b8811fd82244487924c28f290",
     "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
     "scripts/detect_storyengine_assistant.py": "917fb3a1e18f4b1f546b0b4f2a36214d00e6562c05e17c4f1a2ede0bbf5c38aa",
     "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
@@ -66,5 +70,5 @@
     "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85"
   },
   "approved": "2026-12-11",
-  "tested_candidate": "1.3.13-rc.1"
+  "tested_candidate": "1.3.14-rc.2"
 }

@@ -2,18 +2,18 @@
 
 For the opening synthesis and visible next-step choices, apply `analysis-first-workflow.md` first. Preserve the methodological and evidence requirements below.
 
-Apply this at every substantive Integration response, including an article-only first pass where execution is prohibited. It supersedes older manual-only, never-offer-assisted, unconditional browser promises, and fixed-menu-only endings. Preserve the package's client/student scope, workshop entry menu gate, analytical method, evidence standards and canonical maps. A local learning menu may precede this closing block; it must not replace the next StoryEngine action.
+Apply this at every substantive Integration response, including an article-only first pass where execution is prohibited. It supersedes older manual-only, never-offer-assisted, unconditional browser promises, and fixed-menu-only endings. Preserve the package's client/student scope, workshop course/module boundaries, analytical method, evidence standards and canonical maps. A local learning menu may precede this closing block; it must not replace the next StoryEngine action.
 
 ## Choose the analytical job first
 
-Recommend one next assistant from this package's allowed registry/capability map, based on the unresolved research or learning question. Name the assistant and the technique/menu label when known, explain in one plain sentence what it will add, and state what result would move the investigation forward. Do not march through a fixed chain or list every assistant. Name one alternative only if it serves a materially different need. Never invent an assistant, menu label or destination. Respect the user's chosen assistant; explain a mismatch instead of silently switching. If a source check or learner judgment should come first, say so and make that step concrete; do not manufacture a gateway run merely to fill the handoff.
+Recommend one next assistant from this package's allowed registry/capability map, based on the unresolved research or learning question. Name the assistant and the technique/menu label when known, explain in one plain sentence what it will add, and state what result would move the investigation forward. Do not march through a fixed chain or list every assistant. Where the question benefits from expansion, show one or two contextual alternatives and the different uncertainty each would investigate. Keep one clear recommendation; do not list the whole assistant catalog or duplicate full prompts for all options. Never invent an assistant, menu label or destination. Respect the user's chosen assistant; explain a mismatch instead of silently switching. If a source check or learner judgment should come first, say so and make that step concrete; do not manufacture a gateway run merely to fill the handoff.
 
 ## One clear closing block
 
 Use **Next StoryEngine step** (Integration) or **Your turn** (Workshop). Keep this order:
 
 1. **Next:** [assistant] — [technique/menu choice when known]. **Why:** [the specific question this step resolves].
-2. One ready-to-copy prompt, carrying the current question, relevant evidence IDs and uncertainty. Use the package's existing prompt schema. Do not make the user assemble context or answer a formatting question.
+2. One ready-to-copy prompt, carrying the current question, descriptively named evidence (explain any retained identifiers) and uncertainty. Use the package's existing prompt schema. Do not make the user assemble context or answer a formatting question.
 3. **Run it yourself:** Open [StoryEngine](https://storyengine.scenariodna.com/), choose [assistant], [select known technique/menu label or paste the technique-selecting prompt as the registry directs], and paste this prompt. Bring the full response back here, including any ending menu.
 4. **Have me run it:** Only when this conversation exposes browser/agent or a supported execution tool able to submit to StoryEngine: “Reply **run** and I can attempt this one step for you. You’ll handle sign-in if needed.” Available tools are not proof of a signed-in account, assistant access or successful execution. Do not require the user to choose a separate product or organization setup.
 5. **When it comes back:** [specific comparison, evidence check, hypothesis revision or learning exercise we will do with the returned structure]. **Status:** prompt prepared; not run.

@@ -6,7 +6,7 @@ For the interactive view and save controls, also read `interactive-workbook.md`.
 
 ## Client experience
 
-Offer a readable workbook plus one portable ZIP. The client can say “add this research,” “what changed?”, “continue from this workbook,” or “make a report for [audience].” Do the file handling for them when execution and file tools are available. Never ask them to run Python. Explain only: keep the newest workbook ZIP and upload it next time. A chat's memory is not the durable record. If files cannot be created, provide a structured continuation record and state the limitation; do not claim a workbook was saved.
+For the default Google Doc, follow `workbook-delivery.md`. The helper/ZIP instructions below apply to an explicitly selected portable workbook or secondary interactive view. For that route, offer a readable workbook plus one portable ZIP. The client can say “add this research,” “what changed?”, “continue from this workbook,” or “make a report for [audience].” Do the file handling for them when execution and file tools are available. Never ask them to run Python. Explain only: keep the newest workbook ZIP and upload it next time. A chat's memory is not the durable record. If files cannot be created, provide a structured continuation record and state the limitation; do not claim a workbook was saved.
 
 ## Research continuity
 
@@ -61,7 +61,7 @@ A report is a dated selection from a workbook revision. Ask about audience or pu
 
 The selection file contains `title`, `date`, `audience`, and `finding_ids`. The helper creates HTML plus a snapshot containing selected research only. It refuses selected findings or supporting evidence/sources awaiting review, and all linked sources/evidence without a complete checked verification record. Unchecked material stays in the living workbook as research leads; it cannot substantiate a selected report finding. A report may discuss open hypotheses and limits explicitly, without presenting them as established conclusions. Check that the selected links include the necessary hypotheses, passes and next actions. The report snapshot omits unrelated workbook records, but review selected source text and raw pass outputs for material inappropriate for the audience before sharing. Full workbook ZIPs contain the investigation history and are for continuation, not automatic client distribution.
 
-Keep the report's original revision and date when later evidence arrives. Create a new edition with a clear change note. HTML is the portable default; use available document or presentation tools for PDF, Word or slides when requested, preserving the same checked content. Never promise an export format unavailable in the current host.
+Keep the report's original revision and date when later evidence arrives. Create a new edition with a clear change note. For a report from the default Google Doc workbook, use an available document output unless the user requests another format. HTML is the portable-route default; use available document or presentation tools for PDF, Word or slides when requested, preserving the same checked content. Never promise an export format unavailable in the current host.
 
 ### Missing earlier reports
 
