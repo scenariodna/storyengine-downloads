@@ -1,6 +1,6 @@
 {
   "name": "storyengine-integration",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "released": "2026-12-12",
   "shared_files": [
     "references/assistant-menus.json",
@@ -19,7 +19,7 @@
     "scripts/test_render_pass_widget.py"
   ],
   "host_package": "claude",
-  "method_version": "1.4.0",
+  "method_version": "1.4.1",
   "record_schema_version": 1,
   "interaction_default": "manual_transfer_with_two_path_handoff",
   "storage_modes": [
@@ -32,6 +32,8 @@
     "storyengine-audit-gate": "1.3.5"
   },
   "changes": [
+    "Sends wait until a new StoryEngine chat has settled (3 seconds without change) and answer any automatic menu first; never require the menu; \"session not ready\" reloads once (nothing sent) and resends.",
+    "Evidence rows link the original publisher, never a syndicated or aggregator copy.",
     "1.3.5: One routing check before every handoff (SKILL.md, Supervision section; portable-system-prompt.md): confirm the task fits the assistant's analytical function, split or reroute tasks that cross StoryEngine analysis and external evidence research, judge StoryEngine only on its analytical contribution, and reconsider routing after two consecutive passes that fail to advance the same question. StoryEngine keeps working from incomplete evidence, hypotheses and speculative futures. No shared method files or scripts changed.",
     "1.3.4: Archetype order corrected to the counterclockwise language order in the live StoryEngine instructions of 31 October 2026: Rebel, Sage, Magician; Explorer, Creator, Jester; Hero, Lover, Innocent; Caregiver, Ruler, Everyman. Replaces the 1.3.3 order (Everyman first, Innocent first).",
     "1.3.4: Tension partners corrected: each archetype mirrors its partner straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer).",
@@ -448,7 +450,7 @@
     }
   ],
   "files": {
-    "SKILL.md": "1b93052e8bb7738f82dac89aa803227e1760077b6b72a1117087edac6a948870",
+    "SKILL.md": "26137b06a7748441ec6ae251c8880a3e100af557c332df49bec681ae0e53541b",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "references/assistant-capability-map.md": "8d86939d40a850c2305b1817c3af24e9172414220762a7e4e955417510ddcdfe",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
@@ -463,11 +465,11 @@
     "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
     "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
-    "references/pass-pack.md": "686e7f7c87a307fb013b753b49a1ff8982979ac741437cb5a4d1ee0cdfb06161",
+    "references/pass-pack.md": "ab98b8d0ae05bcb55c55ee103336d0fd5bada6fcb94fd94a4cccbdc808013c7c",
     "references/portable-system-prompt.md": "78889a93570b4e290f8827f08047609abc9b2e0d37d483f955741355d20cda46",
     "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
     "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
-    "references/storyengine-browser-run.md": "ea3bd87422ca9719f2f373e7a8bd01fa6ca61c9723759272503eb64697ab8712",
+    "references/storyengine-browser-run.md": "197463577cec49daf0f4838ed83e7ec8b2f03ab47bffd45ec3ce0212f5e68dee",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
     "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",

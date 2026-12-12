@@ -18,15 +18,18 @@ await (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (document.querySelector('input[type=password]')) return { ok: false, step: 'sign-in page' };
   if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, step: 'signed out' };
-  const begin = [...document.querySelectorAll('button')].find(b => /begin chat/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')));
+  const begin = [...document.querySelectorAll('button')].find(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || b.getAttribute('aria-label') || ''));
   if (begin) begin.click();
   for (let i = 0; i < 40 && !location.pathname.includes('/chat/'); i++) await sleep(250);
   await sleep(1500);
   for (let i = 0; i < 40 && /Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); i++) await sleep(500);
-  // A new chat sends "menu" by itself. Let the assistant answer it first, so its menu is not read as the reply to the prompt.
   const isMenuOnly = () => { const l = document.querySelector('[role=log]'); const u = l ? [...l.querySelectorAll('.is-user')] : []; return u.length > 0 && u.every(e => /^\s*menu\s*$/i.test(e.innerText)); };
-  const fresh = !(document.querySelector('[role=log]')?.querySelectorAll('.is-user').length);
-  if (fresh) for (let i = 0; i < 16 && !document.querySelector('[role=log]')?.querySelectorAll('.is-user').length; i++) await sleep(500);
+  // Let a new chat settle: the message box is there and the conversation has stopped changing for 3 seconds.
+  // Some StoryEngine versions also send "menu" by themselves; if one appears, wait for its answer so it is not read as the reply to the prompt.
+  const counts = () => { const l = document.querySelector('[role=log]'); return l ? l.querySelectorAll('.is-user').length + ':' + l.querySelectorAll('.is-assistant').length : 'none'; };
+  let prev = counts(), still = 0;
+  for (let i = 0; i < 40 && still < 6; i++) { await sleep(500); const c = counts(); still = (c === prev && document.querySelector('textarea')) ? still + 1 : 0; prev = c; }
+  if (!document.querySelector('textarea')) return { ok: false, step: 'session not ready' };
   if (isMenuOnly()) {
     const done = () => { const a = [...(document.querySelector('[role=log]')?.querySelectorAll('.is-assistant') || [])].pop(); return a && [...a.querySelectorAll('button')].some(b => /copy|retry/i.test(b.textContent + (b.getAttribute('aria-label') || ''))) && !/Generating response|Composing answer/i.test(document.querySelector('[role=log]')?.innerText || ''); };
     for (let i = 0; i < 120 && !done(); i++) await sleep(500);
@@ -101,6 +104,7 @@ Read the reply once with the page-text tool. Leave the tab open.
 ## When a script reports a problem
 
 - **signed out** or **sign-in page:** open the gateway in the same browser and ask the person to sign in themselves, then try again. The desktop app's built-in browser keeps its own sign-ins, separate from Chrome, so a first run there usually needs this once. When the built-in browser's pane is hidden, ask the person to bring it back in the Claude desktop app (Cmd+Shift+B on Mac, Ctrl+Shift+B on Windows) first. Never type a password or code.
+- **session not ready:** the new chat never showed its message box within 20 seconds, so the page has not reached StoryEngine yet (often a sign-in that needs refreshing after the tab sat idle). Nothing was sent, so reloading is safe here: reload the assistant page once and run the send script again. If it reports this a second time, check sign-in (open https://storyengine.scenariodna.com/ and ask the person to sign out and back in themselves), then try once more.
 - **assistant not responding:** a new chat sends "menu" by itself, and the assistant did not answer it within a minute. The prompt was not sent. Tell the person StoryEngine is not responding right now, keep the prompt, and offer to try again in a few minutes or the manual path. Do not open more chats.
 - **already sent:** run the wait script, then read. Do not send again.
 - **still generating after five waits, or no reply yet:** leave the tab as it is. Tell the person StoryEngine is still working in their StoryEngine tab and that the chat gets a title in the sidebar once the reply is saved, and offer to read it when they say "read it". Do not reload, resend or offer a shortened prompt: a slow reply is not a failed one.
@@ -120,7 +124,7 @@ At most two automatic sends per pass. If a late reply later appears in the first
 
 ## What StoryEngine's page does by itself
 
-A new chat sends the message "menu" on its own a moment after it opens, and a prompt sent before the assistant has finished answering it has been followed by no reply at all (three times on 12 December 2026); the send script therefore waits for that "menu" and its finished answer before sending. The page also shows a pasted multi-line prompt as a code block (it may label it "ts") and can show a user message twice. These are the page's own display, not extra sends: check the count of `.is-user` elements before and after a send, never the text on screen.
+The start button shows "Begin" with the hidden label "Begin chat". The first seconds of a new chat are unpredictable: a user message and an assistant placeholder can flash and disappear, and on 12 December some chats received a "menu" message nobody typed (once after the prompt). A prompt sent in that window got no reply three times that morning. The send script therefore waits until the conversation has stopped changing for 3 seconds, and if a "menu" did appear it waits for that answer before sending. The page also shows a pasted multi-line prompt as a code block (it may label it "ts") and can show a user message twice. These are the page's own display, not extra sends: check the count of `.is-user` elements before and after a send, never the text on screen.
 
 ## Selectors this depends on
 
