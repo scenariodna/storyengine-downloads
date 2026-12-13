@@ -40,7 +40,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.4.3 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.4.4 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
@@ -133,7 +133,7 @@ When the requested scope is complete, say what the model can now support and off
 | Condition | Recovery |
 | --- | --- |
 | No dedicated connector | Check the session's browser tools for an authorized run. A missing connector never justifies pretending the pass ran locally. |
-| Browser unavailable | Say so in one line; give the gateway link and the complete manual packet in the same response. |
+| Browser unavailable | Say so in one line; give the gateway link and the complete manual packet in the same response. Do not fill the wait with this session's own research, cultural model or futures: the packet and the run-or-paste paths are the next action, and evidence work starts after StoryEngine responds. When the StoryEngine page was never reached, name signing in at the gateway as a likely cause. |
 | Login, access restriction or human verification | Name the observed blocker and the specific action the client needs to take. Preserve the pending prompt and conversation; offer the same manual packet. Never bypass access controls. |
 | Gateway unavailable or assistant absent | Report the observed failure. Keep the intended assistant, job and packet; ask only for a working alternate destination if needed. Do not guess URLs or silently switch analytical jobs. |
 | Submitted but outcome uncertain | Reconcile the conversation before resubmitting. A manual fallback tells the client to check that conversation first to avoid a duplicate run. |
