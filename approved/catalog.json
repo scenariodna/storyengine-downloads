@@ -4,8 +4,8 @@
       "label": "ChatGPT Integration",
       "file": "storyengine-integration-chatgpt.zip",
       "skill": "storyengine-integration",
-      "version": "1.5.2",
-      "sha256": "f2aa1fc69d21ac9ce54a89810238fb8822338ccd837cbc073a9c3c616264bced"
+      "version": "1.5.3",
+      "sha256": "7495738f11a97f0032f0f05aae80d83eef0794bfc76787e3fc00a56d342c27ac"
     },
     {
       "label": "Claude Integration",

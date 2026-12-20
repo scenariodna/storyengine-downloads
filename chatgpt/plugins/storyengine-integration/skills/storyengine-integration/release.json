@@ -1,16 +1,17 @@
 {
   "name": "storyengine-integration",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "host_package": "chatgpt",
-  "package_id": "storyengine-integration-1.5.2-chatgpt",
-  "archive_name": "storyengine-integration-1.5.2-chatgpt.zip",
+  "package_id": "storyengine-integration-1.5.3-chatgpt",
+  "archive_name": "storyengine-integration-1.5.3-chatgpt.zip",
   "status": "released 20 December 2026",
   "released": "2026-12-20",
-  "method_version": "1.5.2",
+  "method_version": "1.5.3",
   "replaces": {
-    "package_id": "storyengine-integration-1.5.1-chatgpt",
-    "version": "1.5.1",
+    "package_id": "storyengine-integration-1.5.2-chatgpt",
+    "version": "1.5.2",
     "also_replaces": [
+      "storyengine-integration-1.5.1-chatgpt",
       "storyengine-integration-1.5.0-chatgpt",
       "storyengine-integration-1.4.3-chatgpt",
       "storyengine-integration-1.4.2-chatgpt",
@@ -61,6 +62,7 @@
   "guided_default": "one_selected_move_then_checkpoint",
   "gateway_url": "https://storyengine.scenariodna.com/",
   "changes": [
+    "1.5.3 (20 December 2026, ChatGPT and Codex): from Tim's Codex test of 1.5.2 (McDonald's global hospitality code book, Regional Codes): Codex read fast-path.md with head -25 and pass-pack.md in fragments, so it never saw the five checks, the card slots or the table columns, and it wrote its own layout (a title heading, its own card rows, four-column structure table, evidence by market, no research record, no Pathways, no manual path). SKILL.md now carries the reply skeleton (headings, exact table columns, card rows, record, Pathways, both paths), says style preferences and memories never change the parts, and tells shell-reading hosts to read fast-path.md and pass-pack.md whole. Method and references unchanged.",
     "1.5.2 (20 December 2026, ChatGPT edition): label fix only. release.json status read \"test build 14 December 2026\" with a 14 December release date, so Codex and ChatGPT reported a test build; it now reads released 20 December 2026. The version example in SKILL.md now shows the current number. Instructions unchanged from 1.5.1.",
     "1.5.1 (20 December 2026, ChatGPT edition): a five-point check before sending each reply, at the end of fast-path.md, from the 19 December live test of 1.5.0: the next prompt keeps the template header, the Evidence line on later passes and the assistant's own Warnings line; StoryEngine's falsifier, scenarioDNA Analysis and Recommended lines sit under the structure table; What this means stays on the client's question; utm tracking tags are removed from links. Analysis, layout and speed unchanged.",
     "1.5.1: rc.7 (19 December 2026, speed only, target 2 to 2.5 minutes for an automatic pass in Claude): new references/fast-path.md (ChatGPT agent-mode version: same page addresses, menu labels, warnings and prompt template; steps by hand, about 3-minute target) holds only what is needed to send (order of work, assistant page addresses, exact main-menu labels, warnings lines, prompt template), so Claude sends after one short read and reads pass-pack.md while StoryEngine writes (rc.6 test: about 1.5 minutes of instruction reading and menu lookups before the send). Second search batch only for propositions the first did not touch. Facts lines in prompts carry no web addresses, and reprint copies such as aol.com are named, not linked (rc.6 test: an invented Gallup address and an aol chip). Reply layout, analysis and division of labor unchanged.",
@@ -860,8 +862,8 @@
     }
   ],
   "files": {
-    "SKILL.md": "5be1420038fdf7445014bee60ab332597431f3376bdea5f7bf99666b6276173e",
-    "agents/openai.yaml": "39a924fef440336aa5aa19cb9f1a2853e442d4614c8c557bbf7531f7c334fd40",
+    "SKILL.md": "3174e4af5f83aca80436612ee8f462f816e2c7e36b41993c17cbf27854c9c795",
+    "agents/openai.yaml": "1205383540a80d2623054bc67e32e83688654a069f9c636e1d3ff358215fb97d",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",

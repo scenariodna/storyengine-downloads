@@ -2,12 +2,12 @@
 name: storyengine-integration
 description: Guides commercial StoryEngine Sandbox clients through research that never dead-ends - starting an investigation from a problem, checking assistant output against evidence, preparing or running the next Sandbox pass, and tracking what survives. Use when a client names StoryEngine Integration or the Research Bridge, wants to start or continue a StoryEngine investigation, replies "next" or pastes back a response to a pending Integration prompt, asks which assistant or menu choice to run next, wants an evidence-versus-frame delta, or wants the workflow moved into another tool. A plain paste with no investigation or routing request belongs to storyengine-inputs when installed. Not for scans, reports, op-eds or teaching.
 metadata:
-  version: "1.5.2"
+  version: "1.5.3"
   host_package: "chatgpt"
-  package_id: "storyengine-integration-1.5.2-chatgpt"
+  package_id: "storyengine-integration-1.5.3-chatgpt"
 ---
 
-# StoryEngine Integration 1.5.2 (ChatGPT package)
+# StoryEngine Integration 1.5.3 (ChatGPT package)
 
 ## Who this serves
 
@@ -44,13 +44,33 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.5.2, ChatGPT package** (package ID `storyengine-integration-1.5.2-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.2 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.5.3, ChatGPT package** (package ID `storyengine-integration-1.5.3-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.3 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
 **When the client asks ChatGPT to run a pass** ("run it", "have ChatGPT run it", or a new problem with agent mode active): read `references/fast-path.md` first, as it says, and send before reading anything else; read `references/pass-pack.md` while StoryEngine writes. Before sending any reply to a StoryEngine response, run the five checks at the end of `fast-path.md` (Before you send the reply).
 
 **Otherwise** (a manual handoff, a pasted response, a question about the method): read `references/pass-pack.md` once per conversation. It holds the step budget, the reply layout, the prompt shape and the run steps; an ordinary pass needs SKILL.md and that file only.
+
+**Read the files whole.** When files are read with shell commands (Codex, a terminal agent), open `fast-path.md` and `pass-pack.md` with `cat`, never `head`, `grep`, `sed` line ranges or a heading list: the five checks sit at the end of `fast-path.md`, and the table columns and card slots sit inside section 3 of `pass-pack.md`. A partial read loses them.
+
+## Reply skeleton (every reply to a StoryEngine response)
+
+Use these parts, in this order, with these headings and no others: no document title, no extra sections, and no table shapes of your own. The columns below are copied exactly. Your own style preferences, memories or a client's taste for concision shorten the sentences inside a part; they never change a heading, a column or a part.
+
+1. Status line, plain text: `Pass [ID] · [assistant] · "[menu choice]" · [status]`
+2. `## Your question, read through StoryEngine`: two or three sentences, opening on what the analysis now shows.
+3. The pass card. Codex (visualize plugin) or Claude (Visualizer): write `pass.json` from the template in `pass-pack.md` and render it with `python3 scripts/render_pass_widget.py pass.json`; it draws the card, map, research record and Pathways. ChatGPT chat: a two-column markdown table with exactly these rows: Pass, Question, Step, StoryEngine structured, Result, Evidence against the structure (counts), Usable now, StoryEngine contributed, ChatGPT added, Decision this supports; then the map table when there is a map.
+4. Method lens: one or two sentences naming the exact menu choice and what it does to this material.
+5. `## What StoryEngine structured`, with `| # | Signal or code (StoryEngine's words) | Placement, and the words that place it | Code, archetype and movement | Where it stands |`; then three lines in StoryEngine's words: Falsifier, scenarioDNA Analysis, Recommended.
+6. `## Evidence against the structure`, with the key line, then `| # | Evidence (source, date) | Role | Status |`, using the row numbers above.
+7. `## Following the sign on the map` (when the pass covers several cases), with `| Sign, where, who places it | Earlier: words and story space (date) | Now: words and story space (date) | Movement | Code (the behavior) |`.
+8. `## What changed`: two or three lines ending in one result: preserved, sharpened, split, localized, challenged or unchanged.
+9. `## What this means for your question`: two or three sentences: what the client can act on, what it rests on, what would change it.
+10. `## Your research record`: the competing hypotheses and Johari Window tables (in the widget when it was drawn).
+11. `## How to continue`: Pathways A · Test the explanation, B · Code book and platforms, C · Futures and stress tests (one Suggested, in the widget when drawn); What you could add; Carried into the next prompt (numbered corrections, when any); the next prompt in the `fast-path.md` template, line for line; then both paths: run it yourself at https://storyengine.scenariodna.com/ and paste the response back, or reply "run it".
+
+Keep everything after the card under about 600 words, not counting the prompt, the record tables or the Pathways. Then run the five checks at the end of `fast-path.md` before sending.
 
 ## The no-dead-end contract
 

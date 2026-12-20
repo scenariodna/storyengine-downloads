@@ -1,6 +1,6 @@
 interface:
   display_name: "StoryEngine Integration"
-  short_description: "StoryEngine Integration 1.5.2 (ChatGPT): guided Sandbox research and evidence checks"
+  short_description: "StoryEngine Integration 1.5.3 (ChatGPT): guided Sandbox research and evidence checks"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 policy:
