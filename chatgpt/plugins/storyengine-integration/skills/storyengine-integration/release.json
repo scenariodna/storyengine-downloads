@@ -1,16 +1,18 @@
 {
   "name": "storyengine-integration",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "host_package": "chatgpt",
-  "package_id": "storyengine-integration-1.5.1-chatgpt",
-  "archive_name": "storyengine-integration-1.5.1-chatgpt.zip",
-  "status": "test build 14 December 2026",
-  "released": "2026-12-14",
-  "method_version": "1.5.1",
+  "package_id": "storyengine-integration-1.5.2-chatgpt",
+  "archive_name": "storyengine-integration-1.5.2-chatgpt.zip",
+  "status": "released 20 December 2026",
+  "released": "2026-12-20",
+  "method_version": "1.5.2",
   "replaces": {
-    "package_id": "storyengine-integration-1.4.3-chatgpt",
-    "version": "1.4.3",
+    "package_id": "storyengine-integration-1.5.1-chatgpt",
+    "version": "1.5.1",
     "also_replaces": [
+      "storyengine-integration-1.5.0-chatgpt",
+      "storyengine-integration-1.4.3-chatgpt",
       "storyengine-integration-1.4.2-chatgpt",
       "storyengine-integration-1.4.1-chatgpt",
       "storyengine-integration-1.4.0-chatgpt",
@@ -59,6 +61,7 @@
   "guided_default": "one_selected_move_then_checkpoint",
   "gateway_url": "https://storyengine.scenariodna.com/",
   "changes": [
+    "1.5.2 (20 December 2026, ChatGPT edition): label fix only. release.json status read \"test build 14 December 2026\" with a 14 December release date, so Codex and ChatGPT reported a test build; it now reads released 20 December 2026. The version example in SKILL.md now shows the current number. Instructions unchanged from 1.5.1.",
     "1.5.1 (20 December 2026, ChatGPT edition): a five-point check before sending each reply, at the end of fast-path.md, from the 19 December live test of 1.5.0: the next prompt keeps the template header, the Evidence line on later passes and the assistant's own Warnings line; StoryEngine's falsifier, scenarioDNA Analysis and Recommended lines sit under the structure table; What this means stays on the client's question; utm tracking tags are removed from links. Analysis, layout and speed unchanged.",
     "1.5.1: rc.7 (19 December 2026, speed only, target 2 to 2.5 minutes for an automatic pass in Claude): new references/fast-path.md (ChatGPT agent-mode version: same page addresses, menu labels, warnings and prompt template; steps by hand, about 3-minute target) holds only what is needed to send (order of work, assistant page addresses, exact main-menu labels, warnings lines, prompt template), so Claude sends after one short read and reads pass-pack.md while StoryEngine writes (rc.6 test: about 1.5 minutes of instruction reading and menu lookups before the send). Second search batch only for propositions the first did not touch. Facts lines in prompts carry no web addresses, and reprint copies such as aol.com are named, not linked (rc.6 test: an invented Gallup address and an aol chip). Reply layout, analysis and division of labor unchanged.",
     "1.5.1: rc.6 (19 December 2026, speed only, for a run under 2 minutes): the evidence pass is at most two batches of up to four searches sent as parallel calls, with no pages opened (the rc.5 test ran eight searches one by one, about 3 minutes); the complete pass.json template sits in pass-pack.md so the card is built and rendered once without reading script docstrings (rc.5 test: about 1.5 minutes of docstring reads and a redraw); a cut-off StoryEngine reply is repaired during the second search batch; URLs are copied exactly as found (rc.5 test shortened a Gallup link); stale three-minute timing overridden in pass-pack.md (storyengine-browser-run.md is shared with Workshop and left unchanged). Analysis, layout and division of labor unchanged.",
@@ -857,8 +860,8 @@
     }
   ],
   "files": {
-    "SKILL.md": "aa76e6d67fb4835f67525319c65acdce06b99754d608ed0aa520874a1c664db1",
-    "agents/openai.yaml": "4445a05ce286f4e50fa299d002c94cd0833f010ae1e40a42f377bfd57dcf9a15",
+    "SKILL.md": "5be1420038fdf7445014bee60ab332597431f3376bdea5f7bf99666b6276173e",
+    "agents/openai.yaml": "39a924fef440336aa5aa19cb9f1a2853e442d4614c8c557bbf7531f7c334fd40",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
@@ -874,7 +877,7 @@
     "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
     "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
-    "references/pass-pack.md": "53de84cc9f9012d9d991cffb2ded9fc5c0fd6bc51967defb58cf51e0d1112f71",
+    "references/pass-pack.md": "00008d802abdf7bd4fe4fd508d8d7c05b6440e6fd9d0078572e332a8078bb245",
     "references/portable-system-prompt.md": "3252df54666bae43c43d608cce1018eca639ec6cf1569d3d333e14e69d800758",
     "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
     "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
@@ -896,7 +899,7 @@
     "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04",
     "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
     "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85",
-    "references/research-record.md": "cbbb697a862582aa15e66abfc0f5a251773c7adfade615471d3583187a74fbc6",
+    "references/research-record.md": "ff03069bc9b21cc76d2bf743cb58e9c580872db5ca3659192201e9ea745e5212",
     "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
     "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
     "scripts/render_record.py": "d5b5949f7659039bc92d3d7d83327f3b492a92944950a406434028c9de6ca6b5"
