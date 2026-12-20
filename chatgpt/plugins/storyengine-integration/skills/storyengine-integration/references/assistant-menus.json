@@ -1,0 +1,757 @@
+{
+  "schema_version": 2,
+  "about": "Observed menus for the nine commercial StoryEngine assistants, captured from authenticated Sandbox responses on 2026-10-23 and checked against the live instructions supplied by scenarioDNA on 2026-10-30 (all nine main menus match). Exact labels are observations; routing guidance is analyst-authored. Runtime menus override these snapshots. Submenu coverage is partial.",
+  "run_now_line": "Run it now. Do not offer another menu or ask setup questions.",
+  "option_fields": {
+    "label": "exact text the assistant shows",
+    "aliases": "other wording the assistant uses for the same choice",
+    "produces": "what the option returns",
+    "needs": "inputs it requires before it will run",
+    "choose_when": "the open question it answers",
+    "leads_to": "the usual next assistant and menu choice",
+    "warning": "extra warning line for this option only, if any"
+  },
+  "framework_rules": {
+    "checked_at": "2026-10-30",
+    "source": "Global Method Layer Section 1.1.3 (Signals, Codes and Archetypes) of the live StoryEngine instructions supplied by scenarioDNA; every assistant carries a framework anchor that points to it and overrides conflicting local wording.",
+    "applies_to": "all nine assistants",
+    "rules": [
+      "Axes read language. Poles: top Static, bottom Progressive, left Analytic, right Expressive. Poles are never archetypes or codes.",
+      "Above the X axis (Static) is Mainstream; below (Progressive) is Subculture. Mainstream and Subculture name halves, not poles.",
+      "Archetypes are fixed: Residual Caregiver, Ruler, Everyman; Dominant Hero, Lover, Innocent; Emergent Explorer, Creator, Jester; Disruptive Rebel, Sage, Magician. Language moves counterclockwise through them: Rebel, Sage, Magician, Explorer, Creator, Jester, Hero, Lover, Innocent, Caregiver, Ruler, Everyman.",
+      "Tension partners, mirrored straight across the X axis: Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer.",
+      "Drawing order, left to right: top row Everyman, Ruler, Caregiver | Innocent, Lover, Hero; bottom row Rebel, Sage, Magician | Explorer, Creator, Jester. Each archetype sits directly above or below its tension partner.",
+      "A signal holds verbatim language and is read on the axes. A code is the behavior behind a cluster of signals, named as a behavior, never with an archetype or a quadrant name.",
+      "Taxonomy is an archetype's vocabulary, built fresh per project from its signals; terms seen in earlier projects are flagged as crossover, which is not evidence.",
+      "Time runs counterclockwise: Disruptive, Emergent, Dominant, Residual. A claimed migration needs earlier and later evidence."
+    ]
+  },
+  "assistants": {
+    "Primer": {
+      "toolkit": "Intelligence",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Search for news and social signals",
+              "produces": "Identify external evidence to test the current frame."
+            },
+            {
+              "label": "Generate a Cultural Research Framework",
+              "produces": "Turn the initial read into a research agenda."
+            },
+            {
+              "label": "Return to input menu",
+              "produces": "Return to input menu"
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        }
+      ],
+      "warnings": [
+        "Keep the observed local act, its possible meaning and any wider pattern separate, each with its scope.",
+        "A wider pattern from one case is a hypothesis. Missing data is unknown, not evidence of the opposite.",
+        "Why an organization acted and why people respond are separate questions."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/cultural-intel-primer",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Diagnostic": {
+      "toolkit": "Intelligence",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "PESTELE Signal Collection",
+              "produces": "Organize supplied or retrieved signals by external driver; leave unsupported categories unknown."
+            },
+            {
+              "label": "Signal Clustering",
+              "produces": "Group related signals and identify competing patterns."
+            },
+            {
+              "label": "Subculture Identification",
+              "produces": "Distinguish communities and their practices."
+            },
+            {
+              "label": "Culture Mapping",
+              "produces": "Organize code relationships using canonical axes."
+            },
+            {
+              "label": "Diagnostic Techniques",
+              "produces": "Develop and test competing explanations."
+            },
+            {
+              "label": "Insight Synthesis",
+              "produces": "Synthesize accepted findings and unresolved tensions."
+            },
+            {
+              "label": "Action Plan + Innovation Strategy",
+              "produces": "Translate accepted findings into possible strategic actions."
+            },
+            {
+              "label": "Speculative Futures / Bayesian Layer",
+              "produces": "Explore conditional futures and evidence that would change the assessment."
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Continue to next state",
+              "produces": "Continue to next state",
+              "runtime_only": true
+            },
+            {
+              "label": "Re-run current state",
+              "produces": "Re-run current state",
+              "runtime_only": false
+            },
+            {
+              "label": "Add more evidence",
+              "produces": "Add more evidence",
+              "runtime_only": false
+            },
+            {
+              "label": "Restart",
+              "produces": "Restart",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Copy facts exactly; put calculations on their own lines with the formula.",
+        "Mark any PESTELE category without evidence as unknown.",
+        "Do not invent priors or numerical confidence."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/diagnostic-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Contrarian": {
+      "toolkit": "Intelligence",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Contrarian Setup",
+              "produces": "Contrarian Setup"
+            },
+            {
+              "label": "PESTELE Signal Collection",
+              "produces": "Organize supplied or retrieved signals by external driver; leave unsupported categories unknown."
+            },
+            {
+              "label": "Cognitive Dissonance Mapping",
+              "produces": "Inspect conflicts among claims, beliefs and practices."
+            },
+            {
+              "label": "Subculture Analysis (Live Sociolinguistic Signal Search)",
+              "produces": "Inspect community language and scoped cultural differences."
+            },
+            {
+              "label": "Outside-In Thinking",
+              "produces": "Test the interpretation from less powerful or excluded perspectives."
+            },
+            {
+              "label": "Red Teaming + Semiotic Inversion",
+              "produces": "Challenge the exact thesis and invert its assumed meanings."
+            },
+            {
+              "label": "Decolonization Framework",
+              "produces": "Examine whose categories and authority structure the analysis."
+            },
+            {
+              "label": "Afrofuturism Lens + Counterfactual Simulation",
+              "produces": "Explore alternative agency and counterfactual possibilities through this lens."
+            },
+            {
+              "label": "Queer Futurism Lens + Minority Report Analysis",
+              "produces": "Explore alternative norms and minority perspectives through this lens."
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Continue to next state",
+              "produces": "Continue to next state",
+              "runtime_only": true
+            },
+            {
+              "label": "Re-run current state",
+              "produces": "Re-run current state",
+              "runtime_only": false
+            },
+            {
+              "label": "Add more evidence",
+              "produces": "Add more evidence",
+              "runtime_only": false
+            },
+            {
+              "label": "Restart",
+              "produces": "Restart",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Quote the thesis exactly and keep its quantifier, mechanism, time frame and scope.",
+        "Label each counter-reading as contradicts, compatible or boundary condition.",
+        "Do not rank causes without evidence of their size; missing records do not show concealment."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/contrarian-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Packaging Analysis": {
+      "toolkit": "Innovation",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Generate a Code Book",
+              "produces": "Organize packaging signifiers, codes and competing readings."
+            },
+            {
+              "label": "Scan for news and social signals",
+              "produces": "Find evidence relevant to the packaging interpretation."
+            },
+            {
+              "label": "Generate an Innovation Render",
+              "produces": "Visualize a packaging concept grounded in accepted analysis."
+            },
+            {
+              "label": "Generate Innovation Platforms",
+              "produces": "Develop distinct innovation directions from packaging tensions."
+            },
+            {
+              "label": "Start over",
+              "produces": "Start over"
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Continue analysis",
+              "produces": "Continue analysis",
+              "runtime_only": true
+            },
+            {
+              "label": "Start over",
+              "produces": "Start over",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "State whether you inspected an image, a text description or both.",
+        "Not visible is not absent; a cue does not show buyer response.",
+        "Use a Greimas square only when the terms are true opposites."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/packaging-analysis-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "dynamic_options": [
+        {
+          "template": "Render: {Platform name}",
+          "requires": "An actual named platform from the current output; never submit the placeholder."
+        }
+      ],
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Brand Decoder": {
+      "toolkit": "Innovation",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Brand Signal Collection",
+              "produces": "Identify brand artifacts and separate claims from reception."
+            },
+            {
+              "label": "Meaning System Extraction",
+              "produces": "Relate explicit signs to implicit cultural meanings."
+            },
+            {
+              "label": "Code Classification",
+              "produces": "Classify cultural codes without assuming audience uptake."
+            },
+            {
+              "label": "Tension & Contradiction Analysis",
+              "produces": "Inspect contradictions among brand claims, practices and interpretations."
+            },
+            {
+              "label": "Strategic Readout",
+              "produces": "Translate accepted meanings and tensions into strategic implications."
+            },
+            {
+              "label": "Brand Scene Render",
+              "produces": "Develop a scene expressing the accepted brand interpretation."
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Continue to Step 2: Meaning System Extraction",
+              "produces": "Continue to Step 2: Meaning System Extraction",
+              "runtime_only": true
+            },
+            {
+              "label": "Return to Main Menu",
+              "produces": "Return to Main Menu",
+              "runtime_only": false
+            },
+            {
+              "label": "Stress-test current interpretation",
+              "produces": "Test the current reading against alternatives and weakening evidence.",
+              "runtime_only": false
+            },
+            {
+              "label": "Compare brand against competitor or category",
+              "produces": "Identify relational differences using supplied comparison evidence.",
+              "runtime_only": false
+            },
+            {
+              "label": "Search recent brand signals",
+              "produces": "Find recent artifacts relevant to the current brand question.",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Keep the brand claim, production, product behavior and reception separate.",
+        "Missing reception data is unknown. Possible reactions go in a section labeled hypotheses.",
+        "Do not fill a signal count with invented examples."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/brand-decoder",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "dynamic_options": [
+        {
+          "template": "Continue to Step [next number]: [next step name]",
+          "requires": "Read the exact next-state label in the current response; never submit placeholders."
+        }
+      ],
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Regional Codes": {
+      "toolkit": "Innovation",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Contextual Signals",
+              "produces": "Establish place-specific context and evidence limits."
+            },
+            {
+              "label": "Hofstede Analysis",
+              "produces": "Use this national framework only where the geographic unit and evidence warrant it."
+            },
+            {
+              "label": "Semiotic Code Analysis",
+              "produces": "Compare signifiers and meanings in their local context."
+            },
+            {
+              "label": "Regional Codebook",
+              "produces": "Organize verified local codes and interpretation limits."
+            },
+            {
+              "label": "Political and Social Influencers",
+              "produces": "Identify actors shaping local meaning and authority."
+            },
+            {
+              "label": "scenarioDNA Culture Mapping Analysis",
+              "produces": "Map regional meaning relationships on canonical axes."
+            },
+            {
+              "label": "Start Over",
+              "produces": "Start Over"
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Return to Main Menu",
+              "produces": "Return to Main Menu",
+              "runtime_only": false
+            },
+            {
+              "label": "Regenerate current state",
+              "produces": "Regenerate current state",
+              "runtime_only": false,
+              "aliases": [
+                "Regenerate this state"
+              ]
+            },
+            {
+              "label": "Start Over",
+              "produces": "Start Over",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Describe the sample exactly; some stays some.",
+        "Check recruitment, tenure, occupation and practice before crediting place.",
+        "No national frameworks such as Hofstede for fictional or sub-national units."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/regional-code-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "dynamic_options": [
+        {
+          "template": "Continue to [Next State Number]. [Next State Name]",
+          "requires": "Read the exact next-state label from the live response; never submit the placeholder."
+        }
+      ],
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Culture Mapping": {
+      "toolkit": "Narrative",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "startup_inputs": {
+        "required": [
+          "Topic or Brand",
+          "Theme",
+          "Location"
+        ],
+        "optional": [
+          "Audience",
+          "Timeframe",
+          "Source material"
+        ]
+      },
+      "one_state_per_response": true,
+      "live_rules": {
+        "checked_at": "2026-10-30",
+        "source": "Live Culture Mapping instructions supplied by scenarioDNA, with the Global Section 1.1.3 framework anchor",
+        "rules": [
+          "Placement uses an X cue plus a signifier and norm; no behavioral data needed; provisional by default.",
+          "Candidate quadrants, Unplaced and signal gaps are valid outputs.",
+          "One state per response; states run in order; startup inputs required.",
+          "Live-research mode requires sourced, dated signals; unverified claims are marked Needs research.",
+          "Evidence Signals are quoted verbatim; the Codes column names the behavior behind a cluster of at least two signals as a candidate reading with the nearest contrasting reading, or stays blank.",
+          "Each quadrant's archetypes are its fixed three; signals and codes decide which is closest and supply the taxonomy.",
+          "Movement runs counterclockwise and names start quadrant, end quadrant and axis crossed; a backward or skipped step needs evidence."
+        ]
+      },
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Run Contextual Signal Scan",
+              "produces": "Establish contextual signals before spatial interpretation.",
+              "requires_state": null
+            },
+            {
+              "label": "Build Culture Map",
+              "produces": "Place codes using explicit axis cues and reference communities.",
+              "requires_state": "Run Contextual Signal Scan"
+            },
+            {
+              "label": "Run Archetype Analysis",
+              "produces": "Explore archetypal meaning relationships.",
+              "requires_state": "Build Culture Map"
+            },
+            {
+              "label": "Generate Speculative Design Futures",
+              "produces": "Develop conditional design possibilities from the map.",
+              "requires_state": "Run Archetype Analysis"
+            },
+            {
+              "label": "Ground with Real-World Examples",
+              "produces": "Connect proposed relationships to sourced examples.",
+              "requires_state": "Generate Speculative Design Futures"
+            },
+            {
+              "label": "Activate Interactive Archetypes",
+              "produces": "Develop interactions using the chosen archetypal frame.",
+              "requires_state": "Ground with Real-World Examples"
+            }
+          ],
+          "needs": [
+            "Startup inputs (Topic or Brand, Theme, Location) and the state named in requires_state"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Return to Main Menu",
+              "produces": "Return to Main Menu",
+              "runtime_only": false
+            },
+            {
+              "label": "Refine or re-run current step",
+              "produces": "Refine or re-run current step",
+              "runtime_only": false
+            },
+            {
+              "label": "Add source material",
+              "produces": "Add source material",
+              "runtime_only": false
+            },
+            {
+              "label": "Change topic / inputs",
+              "produces": "Change topic / inputs",
+              "runtime_only": false
+            },
+            {
+              "label": "Restart",
+              "produces": "Restart",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Axes: left Analytic, right Expressive; top Static, bottom Progressive.",
+        "For each placement give the X cue and the signifier and norm; list candidate quadrants, or Unplaced, when the cue is unclear.",
+        "Novelty, commerce, popularity or a product attribute is not a cue. Empty quadrants are fine."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/culture-mapping-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Speculative Futures": {
+      "toolkit": "Narrative",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Utopia vs. Dystopia Mapping",
+              "produces": "Explore contrasting desirable and undesirable mechanisms."
+            },
+            {
+              "label": "Speculative Histories",
+              "produces": "Explore alternative histories and their cultural consequences."
+            },
+            {
+              "label": "Scan-to-Horizons",
+              "produces": "Develop conditional trajectories across specified time horizons."
+            },
+            {
+              "label": "Science Fiction Narrative Scan",
+              "produces": "Examine fictional narratives as future imaginaries, not observed evidence."
+            },
+            {
+              "label": "Futures Cone Builder",
+              "produces": "Distinguish possible future ranges and their assumptions."
+            },
+            {
+              "label": "Design Fiction & Speculative Prototyping",
+              "produces": "Make future assumptions testable through fictional artifacts."
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        }
+      ],
+      "warnings": [
+        "List assumptions before scenarios: fact, inference, unknown or introduced.",
+        "Make branches differ by mechanism, each with a sign to watch and a disconfirming observation.",
+        "No probable or most likely label without a stated basis; outcomes stay conditional."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/speculative-futures-toolkit",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    },
+    "Crisis Simulator": {
+      "toolkit": "Narrative",
+      "menu_recorded": true,
+      "instructions_version": "live instructions supplied by scenarioDNA, 2026-10-30 (version label not exposed)",
+      "stages": [
+        {
+          "id": "main",
+          "shown_when": "Main procedure menu; select by analytical job after intake.",
+          "options": [
+            {
+              "label": "Initial Contextual Scan",
+              "produces": "Establish the crisis context and evidence gaps."
+            },
+            {
+              "label": "Meaning Structure",
+              "produces": "Organize contested meanings and stakeholder positions."
+            },
+            {
+              "label": "Crisis Simulation",
+              "produces": "Develop conditional stakeholder responses without inventing observed events."
+            },
+            {
+              "label": "Current System Condition",
+              "produces": "Assess the current system and its vulnerabilities."
+            },
+            {
+              "label": "Interpretation & Stress Test",
+              "produces": "Challenge the crisis interpretation and its assumptions."
+            },
+            {
+              "label": "Trajectory & Action",
+              "produces": "Develop conditional trajectories and possible responses."
+            }
+          ],
+          "needs": [
+            "Current question and supplied evidence or artifacts"
+          ]
+        },
+        {
+          "id": "observed-navigation",
+          "shown_when": "Only when this action is shown for the current state.",
+          "options": [
+            {
+              "label": "Continue to Current System Condition",
+              "produces": "Continue to Current System Condition",
+              "runtime_only": true
+            },
+            {
+              "label": "Return to Main Menu",
+              "produces": "Return to Main Menu",
+              "runtime_only": false
+            }
+          ],
+          "needs": [
+            "Current state and its displayed navigation actions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Keep what each stakeholder knows, is reported to believe, is inferred to care about and might do separate.",
+        "An unverified allegation stays unresolved. Label every invented action simulated, including in summaries.",
+        "Do not claim a signal count is met without listing each signal."
+      ],
+      "observed_at": "2026-10-23",
+      "source_url": "https://storyengine.scenariodna.com/gpt5/crisis-simulator",
+      "source_kind": "authenticated_sandbox_response",
+      "coverage": "observed main menu and available navigation; not exhaustive submenus",
+      "observation_fixture": "scripts/fixtures/assistant-menus.json",
+      "guidance_status": "Routing descriptions are analyst-authored; exact option labels are observed.",
+      "live_code_checked_at": "2026-10-30",
+      "live_code_menu_match": true
+    }
+  }
+}

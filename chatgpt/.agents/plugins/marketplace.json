@@ -1,0 +1,20 @@
+{
+  "name": "storyengine-chatgpt",
+  "interface": {
+    "displayName": "StoryEngine for ChatGPT (scenarioDNA)"
+  },
+  "plugins": [
+    {
+      "name": "storyengine-integration",
+      "source": {
+        "source": "local",
+        "path": "./plugins/storyengine-integration"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    }
+  ]
+}
