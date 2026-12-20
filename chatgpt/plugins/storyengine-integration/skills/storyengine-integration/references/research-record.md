@@ -20,10 +20,12 @@ The first row is always the user's own prior, in their words, marked "your prior
 
 "Self" is the subject of inquiry: the institution, brand, technology, policy, scene or category the question is about, never the researcher, learner or client. Name it above the window ("Self: museums. Others: visitors and the public."). Arena: what the subject and the public both know. Façade: what the subject knows and keeps from the public. Blind spot: what the public or others see that the subject does not. Unknown: what neither knows yet. Each entry cites an evidence row, or reads Open with a search target. A public search cannot establish anyone's knowledge state, so each entry is sourced, a hypothesis about knowledge, or open. Façade and Blind spot are where the inquiry's questions sit: aim the next evidence searches there first.
 
-| | Known to others | Not known to others |
+| | Known to the subject (self) | Not known to the subject (self) |
 | --- | --- | --- |
-| **Known to the subject** | Arena: … | Façade: … |
-| **Not known to the subject** | Blind spot: … | Unknown: … |
+| **Known to others** | Arena: … | Blind spot: … |
+| **Not known to others** | Façade: … | Unknown: … |
+
+Keep this geometry exactly: Arena top left, Blind spot top right, Façade bottom left, Unknown bottom right (`references/map-geometry-standards.md`). Self is the subject of inquiry (the brand or institution, such as McDonald's), never a team inside it or the researcher.
 
 ## Culture Map
 

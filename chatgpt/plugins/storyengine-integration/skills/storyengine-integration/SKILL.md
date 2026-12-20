@@ -2,12 +2,12 @@
 name: storyengine-integration
 description: Guides commercial StoryEngine Sandbox clients through research that never dead-ends - starting an investigation from a problem, checking assistant output against evidence, preparing or running the next Sandbox pass, and tracking what survives. Use when a client names StoryEngine Integration or the Research Bridge, wants to start or continue a StoryEngine investigation, replies "next" or pastes back a response to a pending Integration prompt, asks which assistant or menu choice to run next, wants an evidence-versus-frame delta, or wants the workflow moved into another tool. A plain paste with no investigation or routing request belongs to storyengine-inputs when installed. Not for scans, reports, op-eds or teaching.
 metadata:
-  version: "1.5.4"
+  version: "1.5.5"
   host_package: "chatgpt"
-  package_id: "storyengine-integration-1.5.4-chatgpt"
+  package_id: "storyengine-integration-1.5.5-chatgpt"
 ---
 
-# StoryEngine Integration 1.5.4 (ChatGPT package)
+# StoryEngine Integration 1.5.5 (ChatGPT package)
 
 ## Who this serves
 
@@ -44,7 +44,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.5.4, ChatGPT package** (package ID `storyengine-integration-1.5.4-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.4 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.5.5, ChatGPT package** (package ID `storyengine-integration-1.5.5-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.5 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
@@ -60,7 +60,9 @@ Use these parts, in this order, with these headings and no others: no document t
 
 1. Status line, plain text: `Pass [ID] · [assistant] · "[menu choice]" · [status]`
 2. `## Your question, read through StoryEngine`: two or three sentences, opening on what the analysis now shows.
-3. The pass card. Codex (visualize plugin) or Claude (Visualizer): write `pass.json` from the template in `pass-pack.md` and render it with `python3 scripts/render_pass_widget.py pass.json`; it draws the card, map, research record and Pathways. ChatGPT chat: a two-column markdown table with exactly these rows: Pass, Question, Step, StoryEngine structured, Result, Evidence against the structure (counts), Usable now, StoryEngine contributed, ChatGPT added, Decision this supports; then the map table when there is a map.
+3. The pass card. Codex (visualize plugin) or Claude (Visualizer): write `pass.json` from the template in `pass-pack.md` and render it with `python3 scripts/render_pass_widget.py pass.json`; it draws the card, map, research record and Pathways. ChatGPT chat: a two-column markdown table with exactly these rows: Pass, Question, Step, StoryEngine structured, Result, Evidence against the structure (counts), Usable now, StoryEngine contributed, ChatGPT added, Decision this supports; then the map table.
+   **Always include a preliminary Culture Map** (`"map": {"map": "culture", "cells": {...}}`), on every pass, with the concrete examples mapped. StoryEngine's own placements start with `StoryEngine:` and quote its placing words. When StoryEngine placed nothing, place the evidence examples yourself as provisional readings: each item is `◐ [example, place, date]: "[the words that place it]"`, put in the quadrant its X cue (Analytic or Expressive) and Y cue (Static or Progressive) point to, and labeled in the map's key as this session's provisional placements to test. An empty quadrant reads Open with a search target. Never skip the map because placements are weak.
+   **Johari Window in the record:** self is the subject of inquiry (the brand or institution, such as McDonald's), never a team inside it; others are the public it faces. The script draws the canonical geometry (Arena top left, Blind spot top right, Façade bottom left, Unknown bottom right); in markdown, copy the table in `references/research-record.md` exactly.
 4. Method lens: one or two sentences naming the exact menu choice and what it does to this material.
 5. `## What StoryEngine structured`, with `| # | Signal or code (StoryEngine's words) | Placement, and the words that place it | Code, archetype and movement | Where it stands |`; then three lines in StoryEngine's words: Falsifier, scenarioDNA Analysis, Recommended.
 6. `## Evidence against the structure`, with the key line, then `| # | Evidence (source, date) | Role | Status |`, using the row numbers above.
@@ -72,7 +74,7 @@ Use these parts, in this order, with these headings and no others: no document t
 
 Keep everything after the card under about 600 words, not counting the prompt, the record tables or the Pathways. Then run the five checks at the end of `fast-path.md` before sending.
 
-**Check the layout with code before sending.** Wherever code runs (Codex, Claude, ChatGPT with code execution), write the finished reply to `reply.md` and run `python3 scripts/check_reply_layout.py reply.md`, adding `--widget` when the card was drawn with `render_pass_widget.py` and `--several-cases` when the pass covers several cases, markets or brands. Fix every FAIL line and run it again; send only after it prints PASS. The checker tests the shape, not the analysis: a PASS does not replace the five checks.
+**Check the layout with code before sending.** Wherever code runs (Codex, Claude, ChatGPT with code execution), write the finished reply to `reply.md` and run `python3 scripts/check_reply_layout.py reply.md`, adding `--widget pass.json` when the card was drawn with `render_pass_widget.py` (the checker then also checks the map and the Johari self in `pass.json`) and `--several-cases` when the pass covers several cases, markets or brands. Fix every FAIL line and run it again; send only after it prints PASS. The checker tests the shape, not the analysis: a PASS does not replace the five checks.
 
 ## The no-dead-end contract
 

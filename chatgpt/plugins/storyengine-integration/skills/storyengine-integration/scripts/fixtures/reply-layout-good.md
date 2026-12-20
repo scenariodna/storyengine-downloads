@@ -19,6 +19,15 @@ The card follows.
 | ChatGPT added | Dated local sources |
 | Decision this supports | Which markets to read next |
 
+**scenarioDNA Culture Map**
+
+*◐ this session's provisional placements, to test*
+
+|  | ◀ Analytic | Expressive ▶ |
+| --- | --- | --- |
+| **▲ Static (Mainstream)** | 🟦 **RESIDUAL**<br>• ◐ Night Classroom, Manila, 2023: "stay and study" | 🟥 **DOMINANT**<br>• Open: search menu-board and counter language |
+| **▼ Progressive (Subculture)** | 🟩 **DISRUPTIVE**<br>• Open: search guest workarounds | 🟪 **EMERGENT**<br>• ◐ Voice-guided kiosks, Seoul, 2023: "order on your own" |
+
 Regional Codes, "Contextual Signals", reads each cue against two local readings. This reply reads signal language on the axes, the code as a behavior, and movement.
 
 ## What StoryEngine structured

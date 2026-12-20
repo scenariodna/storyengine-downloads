@@ -36,7 +36,8 @@ CSS = (
     ".rr td.m{text-align:center;width:1%;white-space:nowrap;font-size:15px}.rr tr.l td{background:color-mix(in srgb,#1D9E75 10%,transparent)}"
     ".rr .pr{color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))}"
     ".rr .rd{font-size:13px;line-height:1.5;margin:8px 0 0;color:var(--text-primary,currentColor)}"
-    ".rr .jw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:12.5px;line-height:1.45}"
+    ".rr .jw{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;font-size:12.5px;line-height:1.45}"
+    ".rr .jw .ax{background:none;padding:4px 2px;font-size:11.5px;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))}"
     ".rr .jw div{border-radius:8px;padding:8px 10px;background:color-mix(in srgb,currentColor 6%,transparent)}"
     ".rr .jw b{display:block;font-weight:500;color:var(--text-primary,currentColor)}"
     ".rr .st{font-size:12.5px;margin:8px 0 0;color:var(--text-secondary,color-mix(in srgb,currentColor 72%,transparent))}"
@@ -100,10 +101,15 @@ def render(rec: dict) -> str:
         j = rec["johari"]
         others = esc(j.get("others") or "the public")
         out.append(f'<p class="k2" style="margin-top:12px">Johari Window · Self: {esc(j["self"])} · Others: {others}</p>')
+        # Canonical geometry (map-geometry-standards.md): columns Known to self | Not known to self;
+        # rows Known to others | Not known to others. TL Arena, TR Blind spot, BL Facade, BR Unknown.
         out.append('<div class="jw">'
+                   '<div class="ax"></div><div class="ax">Known to self</div><div class="ax">Not known to self</div>'
+                   '<div class="ax">Known to others</div>'
                    f'<div><b>Arena</b>{esc(j["arena"])}</div>'
-                   f'<div><b>Façade</b>{esc(j["facade"])}</div>'
                    f'<div><b>Blind spot</b>{esc(j["blind"])}</div>'
+                   '<div class="ax">Not known to others</div>'
+                   f'<div><b>Façade</b>{esc(j["facade"])}</div>'
                    f'<div><b>Unknown</b>{esc(j["unknown"])}</div></div>')
     for line in rec.get("status") or []:
         out.append(f'<p class="st">{esc(line)}</p>')

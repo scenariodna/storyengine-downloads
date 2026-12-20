@@ -2,10 +2,11 @@
 """Check a finished reply to a StoryEngine response against the reply skeleton in SKILL.md.
 
 Usage:
-  python3 scripts/check_reply_layout.py reply.md [--widget] [--several-cases]
+  python3 scripts/check_reply_layout.py reply.md [--widget pass.json] [--several-cases]
 
-  --widget         the card, record and Pathways were drawn with render_pass_widget.py,
-                   so their markdown tables are not expected in the text
+  --widget pass.json  the card, map, record and Pathways were drawn with render_pass_widget.py
+                   from pass.json, so their markdown tables are not expected in the text; the
+                   checker reads pass.json for the Culture Map and the Johari self
   --several-cases  the pass covers several cases, markets or brands, so
                    Following the sign on the map is required
 
@@ -14,6 +15,7 @@ run it again before sending. Standard library only.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 
@@ -59,6 +61,20 @@ def section(text: str, heading: str) -> str:
     return rest[: n.start()] if n else rest
 
 
+def check_pass_json(spec: dict) -> list[str]:
+    fails = []
+    m = spec.get("map") or {}
+    cells = m.get("cells") or {}
+    placed = [i for v in cells.values() for i in (v if isinstance(v, list) else [v]) if not str(i).startswith("Open")]
+    if m.get("map") != "culture" or len(placed) < 2:
+        fails.append('pass.json: add the preliminary Culture Map ("map": {"map": "culture", "cells": ...}) with at least two examples placed (◐ provisional when StoryEngine placed none).')
+    j = (spec.get("record") or {}).get("johari") or {}
+    selfv = str(j.get("self", "")).lower()
+    if any(w in selfv for w in ["team", "staff", "researcher", "client", "analyst", "we "]):
+        fails.append("pass.json: Johari self is the subject of inquiry (the brand or institution), not a team inside it or the researcher.")
+    return fails
+
+
 def check(text: str, widget: bool, several: bool) -> list[str]:
     fails = []
     t = text.replace("\u2019", "'")
@@ -96,6 +112,8 @@ def check(text: str, widget: bool, several: bool) -> list[str]:
         fails.append("Following the sign on the map: use | " + " | ".join(SIGN_COLS) + " |")
 
     if not widget:
+        if not re.search(r"\|\s*(?:🟦|🟥|🟩|🟪)?\s*\**(?:residual|static)", t, re.I):
+            fails.append("Pass card: add the preliminary Culture Map table after the card, with examples placed.")
         card_text = norm(t)
         missing = [r for r in CARD_ROWS if not re.search(r"\|\s*" + re.escape(norm(r)) + r"\s*\|", card_text)]
         if missing:
@@ -140,7 +158,15 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     text = open(argv[1], encoding="utf-8").read()
-    fails = check(text, "--widget" in argv, "--several-cases" in argv)
+    widget = "--widget" in argv
+    fails = check(text, widget, "--several-cases" in argv)
+    if widget:
+        i = argv.index("--widget")
+        nxt = argv[i + 1] if i + 1 < len(argv) else ""
+        if nxt.endswith(".json"):
+            fails += check_pass_json(json.load(open(nxt, encoding="utf-8")))
+        else:
+            fails.append("--widget needs the pass.json path, so the map and Johari self can be checked.")
     if fails:
         print("FAIL")
         for f in fails:
