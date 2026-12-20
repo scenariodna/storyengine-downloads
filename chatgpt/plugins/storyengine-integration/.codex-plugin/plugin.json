@@ -1,6 +1,6 @@
 {
   "name": "storyengine-integration",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Guided StoryEngine Sandbox research with evidence checks, for scenarioDNA clients",
   "skills": "./skills/",
   "interface": {
