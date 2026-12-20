@@ -10,5 +10,11 @@
     "category": "Research",
     "websiteURL": "https://www.scenariodna.com",
     "logo": "./assets/icon.svg"
-  }
+  },
+  "author": {
+    "name": "scenarioDNA",
+    "email": "timstock@scenariodna.com",
+    "url": "https://www.scenariodna.com"
+  },
+  "homepage": "https://www.scenariodna.com"
 }
