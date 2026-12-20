@@ -1,16 +1,17 @@
 {
   "name": "storyengine-integration",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "host_package": "chatgpt",
-  "package_id": "storyengine-integration-1.5.3-chatgpt",
-  "archive_name": "storyengine-integration-1.5.3-chatgpt.zip",
+  "package_id": "storyengine-integration-1.5.4-chatgpt",
+  "archive_name": "storyengine-integration-1.5.4-chatgpt.zip",
   "status": "released 20 December 2026",
   "released": "2026-12-20",
-  "method_version": "1.5.3",
+  "method_version": "1.5.4",
   "replaces": {
-    "package_id": "storyengine-integration-1.5.2-chatgpt",
-    "version": "1.5.2",
+    "package_id": "storyengine-integration-1.5.3-chatgpt",
+    "version": "1.5.3",
     "also_replaces": [
+      "storyengine-integration-1.5.2-chatgpt",
       "storyengine-integration-1.5.1-chatgpt",
       "storyengine-integration-1.5.0-chatgpt",
       "storyengine-integration-1.4.3-chatgpt",
@@ -32,7 +33,11 @@
   "host_files": [
     "SKILL.md",
     "agents/openai.yaml",
-    "references/chatgpt-delivery-and-lineage.md"
+    "references/chatgpt-delivery-and-lineage.md",
+    "scripts/check_reply_layout.py",
+    "scripts/test_check_reply_layout.py",
+    "scripts/fixtures/reply-layout-good.md",
+    "references/fast-path.md"
   ],
   "shared_files": [
     "references/assistant-menus.json",
@@ -62,6 +67,7 @@
   "guided_default": "one_selected_move_then_checkpoint",
   "gateway_url": "https://storyengine.scenariodna.com/",
   "changes": [
+    "1.5.4 (20 December 2026, ChatGPT and Codex): new scripts/check_reply_layout.py checks a finished reply against the reply skeleton (status line, headings and order, no title, the exact columns of the structure, evidence and sign tables, card rows, StoryEngine's three closing lines, a named result, Pathways, What you could add, the prompt template lines, both paths, no utm tags). SKILL.md and fast-path.md check 5: where code runs, the reply must print PASS before sending. Tested on Tim's three Codex replies of 20 December (all FAIL, 12-13 lines each, matching the drift seen by eye) and on a laid-out fixture (PASS). 1.5.3 also reached the workspace only after a repair: its plugin.json was emptied during publishing (fixed, and the public repository now checks chatgpt/ plugin files).",
     "1.5.3 (20 December 2026, ChatGPT and Codex): from Tim's Codex test of 1.5.2 (McDonald's global hospitality code book, Regional Codes): Codex read fast-path.md with head -25 and pass-pack.md in fragments, so it never saw the five checks, the card slots or the table columns, and it wrote its own layout (a title heading, its own card rows, four-column structure table, evidence by market, no research record, no Pathways, no manual path). SKILL.md now carries the reply skeleton (headings, exact table columns, card rows, record, Pathways, both paths), says style preferences and memories never change the parts, and tells shell-reading hosts to read fast-path.md and pass-pack.md whole. Method and references unchanged.",
     "1.5.2 (20 December 2026, ChatGPT edition): label fix only. release.json status read \"test build 14 December 2026\" with a 14 December release date, so Codex and ChatGPT reported a test build; it now reads released 20 December 2026. The version example in SKILL.md now shows the current number. Instructions unchanged from 1.5.1.",
     "1.5.1 (20 December 2026, ChatGPT edition): a five-point check before sending each reply, at the end of fast-path.md, from the 19 December live test of 1.5.0: the next prompt keeps the template header, the Evidence line on later passes and the assistant's own Warnings line; StoryEngine's falsifier, scenarioDNA Analysis and Recommended lines sit under the structure table; What this means stays on the client's question; utm tracking tags are removed from links. Analysis, layout and speed unchanged.",
@@ -862,8 +868,8 @@
     }
   ],
   "files": {
-    "SKILL.md": "3174e4af5f83aca80436612ee8f462f816e2c7e36b41993c17cbf27854c9c795",
-    "agents/openai.yaml": "1205383540a80d2623054bc67e32e83688654a069f9c636e1d3ff358215fb97d",
+    "SKILL.md": "1b3963a180abfc628464cf18bd8504d276edcd1ebb1704b5095fe0fa3cf8415f",
+    "agents/openai.yaml": "02fbb51b19efbf171af2752c6d1b37edd6889185441f435fed4bcf2a2910af1c",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
@@ -904,7 +910,10 @@
     "references/research-record.md": "ff03069bc9b21cc76d2bf743cb58e9c580872db5ca3659192201e9ea745e5212",
     "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
     "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
-    "scripts/render_record.py": "d5b5949f7659039bc92d3d7d83327f3b492a92944950a406434028c9de6ca6b5"
+    "scripts/render_record.py": "d5b5949f7659039bc92d3d7d83327f3b492a92944950a406434028c9de6ca6b5",
+    "scripts/check_reply_layout.py": "f7d6deb7253b2440910a5c943aba2022c34a3bb412d4b243127d85f47f5e270a",
+    "scripts/test_check_reply_layout.py": "230ff28a67edff39f19663909621220d5fdb988e234291fad272c6878787fb61",
+    "scripts/fixtures/reply-layout-good.md": "32633cfcf00ec5b85217570bdcf0c6d9977be32aeeeffa4339e939a48abce541"
   },
   "identical_to_claude": "1.5.1 except host_files"
 }

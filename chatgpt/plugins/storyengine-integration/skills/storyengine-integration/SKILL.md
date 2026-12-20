@@ -2,12 +2,12 @@
 name: storyengine-integration
 description: Guides commercial StoryEngine Sandbox clients through research that never dead-ends - starting an investigation from a problem, checking assistant output against evidence, preparing or running the next Sandbox pass, and tracking what survives. Use when a client names StoryEngine Integration or the Research Bridge, wants to start or continue a StoryEngine investigation, replies "next" or pastes back a response to a pending Integration prompt, asks which assistant or menu choice to run next, wants an evidence-versus-frame delta, or wants the workflow moved into another tool. A plain paste with no investigation or routing request belongs to storyengine-inputs when installed. Not for scans, reports, op-eds or teaching.
 metadata:
-  version: "1.5.3"
+  version: "1.5.4"
   host_package: "chatgpt"
-  package_id: "storyengine-integration-1.5.3-chatgpt"
+  package_id: "storyengine-integration-1.5.4-chatgpt"
 ---
 
-# StoryEngine Integration 1.5.3 (ChatGPT package)
+# StoryEngine Integration 1.5.4 (ChatGPT package)
 
 ## Who this serves
 
@@ -44,7 +44,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.5.3, ChatGPT package** (package ID `storyengine-integration-1.5.3-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.3 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.5.4, ChatGPT package** (package ID `storyengine-integration-1.5.4-chatgpt`). It runs the same method, references and scripts as the Claude package; only the host files listed in `release.json` under `host_files` differ. When reporting the version, give both the number and the host package, for example "1.5.4 (ChatGPT)". Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
@@ -71,6 +71,8 @@ Use these parts, in this order, with these headings and no others: no document t
 11. `## How to continue`: Pathways A · Test the explanation, B · Code book and platforms, C · Futures and stress tests (one Suggested, in the widget when drawn); What you could add; Carried into the next prompt (numbered corrections, when any); the next prompt in the `fast-path.md` template, line for line; then both paths: run it yourself at https://storyengine.scenariodna.com/ and paste the response back, or reply "run it".
 
 Keep everything after the card under about 600 words, not counting the prompt, the record tables or the Pathways. Then run the five checks at the end of `fast-path.md` before sending.
+
+**Check the layout with code before sending.** Wherever code runs (Codex, Claude, ChatGPT with code execution), write the finished reply to `reply.md` and run `python3 scripts/check_reply_layout.py reply.md`, adding `--widget` when the card was drawn with `render_pass_widget.py` and `--several-cases` when the pass covers several cases, markets or brands. Fix every FAIL line and run it again; send only after it prints PASS. The checker tests the shape, not the analysis: a PASS does not replace the five checks.
 
 ## The no-dead-end contract
 
