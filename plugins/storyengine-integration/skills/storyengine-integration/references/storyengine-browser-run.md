@@ -16,6 +16,8 @@ Send the prompt text only: no code-fence label (such as `ts` or `text`) and no l
 await (async () => {
   const PROMPT = `PASTE THE APPROVED PROMPT HERE`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Wait up to 10 seconds for the page to finish loading (a message box or a Begin chat button).
+  for (let i = 0; i < 40 && !document.querySelector('textarea') && ![...document.querySelectorAll('button')].some(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || '')); i++) await sleep(250);
   if (document.querySelector('input[type=password]')) return { ok: false, step: 'sign-in page' };
   if (/(^|; )__client_uat=0(;|$)/.test(document.cookie)) return { ok: false, step: 'signed out' };
   const begin = [...document.querySelectorAll('button')].find(b => /^\s*begin( chat)?\s*$/i.test(b.textContent || b.getAttribute('aria-label') || ''));
@@ -107,14 +109,14 @@ Read the reply once with the page-text tool. Leave the tab open.
 - **session not ready:** the new chat never showed its message box within 20 seconds, so the page has not reached StoryEngine yet (often a sign-in that needs refreshing after the tab sat idle). Nothing was sent, so reloading is safe here: reload the assistant page once and run the send script again. If it reports this a second time, check sign-in (open https://storyengine.scenariodna.com/ and ask the person to sign out and back in themselves), then try once more.
 - **assistant not responding:** a new chat sends "menu" by itself, and the assistant did not answer it within a minute. The prompt was not sent. Tell the person StoryEngine is not responding right now, keep the prompt, and offer to try again in a few minutes or the manual path. Do not open more chats.
 - **already sent:** run the wait script, then read. Do not send again.
-- **still generating after five waits, or no reply yet:** leave the tab as it is. Tell the person StoryEngine is still working in their StoryEngine tab and that the chat gets a title in the sidebar once the reply is saved, and offer to read it when they say "read it". Do not reload, resend or offer a shortened prompt: a slow reply is not a failed one.
+- **still generating after eight waits, or no reply yet:** leave the tab as it is. Tell the person StoryEngine is still working in their StoryEngine tab and that the chat gets a title in the sidebar once the reply is saved, and offer to read it when they say "read it". Do not reload, resend or offer a shortened prompt: a slow reply is not a failed one.
 - **empty chat after a reload:** the pass was lost before it was saved. Send once into a new chat (open the assistant's page and let the send script click Begin chat), not into the empty one.
 - **prompt not confirmed:** read the conversation with the page-text tool before anything else (without telling the person about this step). If the prompt is there, run the wait script; if it is not, send once more by the same script, then stop and give the manual path if it still does not confirm.
 - **anything else after one retry:** stop, say what the page showed, keep the prepared prompt, and give the manual path.
 
 ## The null-reply gate
 
-A null reply is a pass that was sent and confirmed but got nothing back: the wait script reports `writing: false` and `busy: false` on two waits in a row (about 80 seconds with no reply started and nothing generating), a new chat's automatic "menu" got no answer, or the chat came back empty. Run this gate instead of waiting out five more checks:
+A null reply is a pass that was sent and confirmed but got nothing back: the wait script reports `writing: false` and `busy: false` on six waits in a row (about four minutes with no reply started and nothing generating), a new chat's automatic "menu" got no answer, or the chat came back empty. Run this gate instead of waiting out five more checks:
 
 1. **Check sign-in.** If the wait reports `signedOut: true`, or the page shows a sign-in screen, stop and ask the person to sign in again in that browser (signing out and back in clears a stale session). Never type a password or code. Retry once after they say they are signed in.
 2. **Retry once in a new chat.** If signed in, say in one line that StoryEngine did not start a reply and you are sending once more in a new chat. Open the assistant's page, let the send script click Begin chat, send the same prompt, and wait as usual. Never retry in the chat that stalled, and never reload it.
@@ -125,6 +127,8 @@ At most two automatic sends per pass. If a late reply later appears in the first
 ## What StoryEngine's page does by itself
 
 The start button shows "Begin" with the hidden label "Begin chat". The first seconds of a new chat are unpredictable: a user message and an assistant placeholder can flash and disappear, and on 12 December some chats received a "menu" message nobody typed (once after the prompt). A prompt sent in that window got no reply three times that morning. The send script therefore waits until the conversation has stopped changing for 3 seconds, and if a "menu" did appear it waits for that answer before sending. The page also shows a pasted multi-line prompt as a code block (it may label it "ts") and can show a user message twice. These are the page's own display, not extra sends: check the count of `.is-user` elements before and after a send, never the text on screen.
+
+Since 14 December 2026 the assistants run on GPT-6.2: a reply often starts only after about two minutes of silence, with no generating sign, then takes about another minute to write. That silence is normal. Keep waiting, never resend into it, and tell the person once, after the first minute, that StoryEngine takes about three minutes per pass.
 
 ## Selectors this depends on
 

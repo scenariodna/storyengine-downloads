@@ -4,7 +4,7 @@ Use this file to identify current StoryEngine assistants, explain their analytic
 
 ## Closed assistant registry
 
-The StoryEngine Integration recognizes and routes only the nine current assistants in the three current toolkits below. Treat this list as closed unless scenarioDNA explicitly updates it.
+The StoryEngine Integration recognizes and routes the nine current assistants below, grouped as Intelligence, Innovation and Narrative; every client has all nine. Treat this list as closed unless scenarioDNA explicitly updates it.
 
 ### Intelligence Toolkit
 
@@ -51,7 +51,7 @@ Choose the next assistant based on the missing analytical function:
 - **The user needs alternative future trajectories** -> Speculative Futures.
 - **Disruption, controversy, instability, or differentiated response is central** -> Crisis Simulator.
 
-Default to one or two strong next moves rather than dumping all nine assistants. Recommend only assistants in the toolkits the client holds (see `assistant-menus.md`). Name the menu choice for each (see `assistant-menus.md`). When the open question needs new evidence, or the host has already answered it, recommend no further assistant.
+Default to one or two strong next moves rather than dumping all nine assistants. Name the menu choice for each (see `assistant-menus.md`). When the open question needs new evidence, or the host has already answered it, recommend no further assistant.
 
 ## Do not confuse analytical jobs
 

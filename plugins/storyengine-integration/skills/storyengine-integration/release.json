@@ -1,7 +1,7 @@
 {
   "name": "storyengine-integration",
-  "version": "1.4.4",
-  "released": "2026-12-12",
+  "version": "1.6.0",
+  "released": "2026-12-23",
   "shared_files": [
     "references/assistant-menus.json",
     "references/assistant-menus.md",
@@ -19,7 +19,7 @@
     "scripts/test_render_pass_widget.py"
   ],
   "host_package": "claude",
-  "method_version": "1.4.4",
+  "method_version": "1.6.0",
   "record_schema_version": 1,
   "interaction_default": "manual_transfer_with_two_path_handoff",
   "storage_modes": [
@@ -28,10 +28,23 @@
   ],
   "requires_live_sandbox_connection": false,
   "works_with": {
-    "storyengine-inputs": "1.3.1",
+    "storyengine-inputs": "1.3.2-rc.3",
     "storyengine-audit-gate": "1.3.5"
   },
   "changes": [
+    "1.6.0 Claude package (23 December 2026): approved client release (Tim Stock, 23 December 2026) of the tested 1.6.0-rc.5 build, contents unchanged apart from the version and status. Locked as the Claude baseline: Opus run 3:11 to the drawn card (StoryEngine done 1:48); layout PASS, no tracking links, card, Culture Map and Pathways drawn. Known items for the next update: link the original publisher (no regional, syndicated or reprint copies); the second search batch is the slowest step after StoryEngine.",
+    "1.6.0-rc.5 (23 December 2026, Claude test build, diagnostic only): Tim's rc.4 run in Sonnet 5.6 (medium) took about 4:00, with StoryEngine done at 1:53, so about 2:07 went after StoryEngine finished. The optional timing line now has nine clock marks taken with date +%T (instructions read, sent, first searches back, StoryEngine done, reply read, second searches back, card command done, card drawn, reply finished) so the next run shows which step to cut. Nothing else changes.",
+    "1.6.0-rc.4 (23 December 2026, Claude test build): from Tim's rc.3 run (about 3:55, parity score 2/6: drawn card ✓, but 1,693 words plus a 197-word interim message with a table, and a paraphrased falsifier) and that run's own account of where time went (three rounds of loading before the send; two waits and the page read queued in one batch; two search batches). fast-path.md: one parallel round before the send (instructions, browser skill, browser tools); one wait at a time and an immediate read; one search batch by default; a one- or two-sentence interim message with no table; an optional timing line when the client asks. SKILL.md: a hard 1,300-word ceiling with a per-part budget, and StoryEngine's three closing lines quoted.",
+    "1.6.0-rc.3 (23 December 2026, Claude test build): parity round against the locked ChatGPT output (tools/compare_runs.py; Tim's rc.1 3:30 and rc.2 3:55 scored 2/6 and 1/6: too slow, about 1,750 to 2,000 words against ChatGPT's 1,260, long table cells, tables instead of ChatGPT's drawn card and map). The card, preliminary Culture Map and Pathways are one drawn widget again (about 6.4 KB) from a template inside fast-path.md, rendered once with the Visualizer guidance loaded during the wait; the reply runs about 1,300 words with row caps (six structure, six evidence, three sign rows); the research record stays as markdown tables.",
+    "1.6.0-rc.2 (23 December 2026, Claude test build): from Tim's live run of rc.1 (3:30, was about 5:00; layout check PASS): tables were hard to read in Claude because 17 cells ran over 15 words (up to 38) and Claude draws tables in large type with wide columns. SKILL.md: every cell one short line (about 12 words), a fixed form for Culture Map entries with no cue explanations after the quote, sources as name and year, caveats in the sentences under each table. fast-path.md: one interim message instead of three.",
+    "1.6.0-rc.1 (23 December 2026, Claude test build, speed round): card, Culture Map, research record and Pathways as markdown tables (as in ChatGPT) instead of the Visualizer widget, which cost a format lookup, a pass.json render and often a redraw; the widget only on request. One map command (render_map_table.py). Reply skeleton from ChatGPT 1.5.5 in SKILL.md (exact headings and columns, preliminary Culture Map on every pass, Johari self and geometry); the five pre-send checks added to fast-path.md; time budget about 2 minutes, about eight steps after the send. Shared render_record.py and research-record.md already carry the Johari geometry fix.",
+    "1.5.0-rc.7: rc.7 (19 December 2026, speed only, target 2 to 2.5 minutes for an automatic pass in Claude): new references/fast-path.md holds only what is needed to send (order of work, assistant page addresses, exact main-menu labels, warnings lines, prompt template), so Claude sends after one short read and reads pass-pack.md while StoryEngine writes (rc.6 test: about 1.5 minutes of instruction reading and menu lookups before the send). Second search batch only for propositions the first did not touch. Facts lines in prompts carry no web addresses, and reprint copies such as aol.com are named, not linked (rc.6 test: an invented Gallup address and an aol chip). Reply layout, analysis and division of labor unchanged.",
+    "1.5.0-rc.7: rc.6 (19 December 2026, speed only, for a run under 2 minutes): the evidence pass is at most two batches of up to four searches sent as parallel calls, with no pages opened (the rc.5 test ran eight searches one by one, about 3 minutes); the complete pass.json template sits in pass-pack.md so the card is built and rendered once without reading script docstrings (rc.5 test: about 1.5 minutes of docstring reads and a redraw); a cut-off StoryEngine reply is repaired during the second search batch; URLs are copied exactly as found (rc.5 test shortened a Gallup link); stale three-minute timing overridden in pass-pack.md (storyengine-browser-run.md is shared with Workshop and left unchanged). Analysis, layout and division of labor unchanged.",
+    "1.5.0-rc.7: rc.5 (19 December 2026, approved by Tim Stock 12:46): no web searches before a first StoryEngine pass on either path. StoryEngine's own search now works in under 30 seconds, so it runs its own first scan and this session's full evidence pass follows. The pre-send searches cost about 1.5 minutes in the 19 December test and passed a wrong date into the prompt (pass-pack.md sections 1 to 3).",
+    "1.5.0-rc.7: rc.4 (19 December 2026, restored): the shared research-record.md from Workshop 3.1.0-rc.4/rc.5, found in Tim's Claude account and not yet in the repository. The first-pass question now asks to keep the record that is already drawn: \"Keep this record as a notebook you can add to and share? Reply yes.\" No other change from rc.3.",
+    "1.5.0-rc.7: rc.3 (14 December 2026): StoryEngine moved to GPT-6.2 today; a reply now starts after about two minutes of silence and takes about three minutes in all. The stall rule waited only about 80 seconds and resent the prompt; it now waits about four minutes before treating a pass as unanswered, allows eight waits, and tells the user once that a pass takes about three minutes (storyengine-browser-run.md; Workshop lesson-pack.md).",
+    "1.5.0-rc.7: rc.2 (14 December 2026): after Tim's rc.1 test (6 minutes, no widget, record and cards reduced to prose), the record and option cards are drawn by code inside the one card widget from short slots (new shared scripts/render_record.py; render_lesson_widget.py and render_pass_widget.py take record and options). The skill never writes the record or cards as prose.",
+    "1.5.0-rc.7: research record and pathways (approved by Tim Stock on 14 December 2026). New shared references/research-record.md (competing hypotheses with the client's prior first, Johari Window with the subject of inquiry as self, the card map as the cumulative Culture Map; asked for once, then added to with a visible line) and scripts/render_options.py (option cards). pass-pack.md: new part 10, Your research record; How to continue opens with Pathways (A Test the explanation, B Code book and platforms, C Futures and stress tests; one suggested route with its reason; only that route gets a prompt); host slot names the app the client uses. All nine assistants: toolkit-scope limits removed (every client has all nine).",
     "1.4.4: When StoryEngine cannot be reached, no stand-in research, cultural model or futures from this session; the packet and run-or-paste paths are the next action, and signing in is named as a likely cause when the page was never reached. Every prompt uses the template in a code block, carries the numbered corrections, and marks ideas this session introduced as \"introduced by the host\". The card table uses the card's own values (Step stage, Result word, evidence counts). From the ChatGPT 1.4.3 WINE-01 test.",
     "1.4.3: Reply layout made consistent: section 3's row ranges and word limit replace the old six-row, four-row and 250-word caps; the early post is an interim message and the finished reply follows section 3, with the parts that repeat per pass and those that appear once for a set stated; old headings removed. Host-neutral wording in shared text (the prompt sent to StoryEngine no longer names Claude). Missing earlier or later states read Open with what was searched, never an invented state or cross-case movement; \"Not supplied by this pass\" for missing archetype, tension or movement, with a numbered correction when a mapping assistant should have given them. Research before the first pass only on the automatic path (three searches for Facts lines). Graphic pass card in Claude (Visualizer) and Codex (visualize plugin); ChatGPT chat keeps the full card table, now with Step and Result, plus the colored map. Card label and progress strip name the host from the new `host` slot; card style works outside Claude (hidden screen-reader heading, color fallbacks, shrinkable columns, balanced line breaks). Pre-send checklist ends with the next prompt and run-or-paste choice (or what to collect) and a cell check that never grades StoryEngine on evidence; placement column quotes StoryEngine's placing words; method lens names the exact menu choice and what it does; Bring back asks for StoryEngine's closing parts by name; Your question opens on the finding. Tested live in Codex on 12 December 2026 (Nike and kitchen passes).",
     "Every reply to a StoryEngine response carries all parts of the layout, also for several passes and research next steps; the method lens sits after the pass card; a new question is not answered from desk research before StoryEngine structures it (from a ChatGPT test where the reply was compressed into a narrative summary). Also: placement column says \"Not placed by this pass\" for assistants that do not map; Following the sign always uses the dated table; StoryEngine closing parts (falsifier, scenarioDNA Analysis, Recommended) and broken tables are checked and carried as numbered corrections.",
@@ -68,6 +81,48 @@
     "1.2.0: check_response.py; render_map.py refuses non-canonical axes; Route D can recommend stopping; shorter replies."
   ],
   "upgrade_baselines": [
+    {
+      "id": "claude-1.4.4",
+      "files": {
+        "SKILL.md": "db612d311d14938e03306599dc5bee13fb84fbd9f0b6a28f3b286957faadc851",
+        "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
+        "references/assistant-capability-map.md": "8d86939d40a850c2305b1817c3af24e9172414220762a7e4e955417510ddcdfe",
+        "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
+        "references/assistant-menus.md": "d171cb248a0f52dc750d2adadc18d08db5bc52e5a482f82ed2bc66265a363d74",
+        "references/assistant-signatures.json": "6ce09c28b4f90a5df7a01f97ee778baf68aac4c6579666cf7ffd21c548369e6a",
+        "references/automation-and-evidence-gates.md": "c0204b9d25c6bb63805a85c09393a81c84c204c589a35a050ecd7f216f284bbf",
+        "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
+        "references/codex-workspace.md": "f739e71a0398904022b03cfa4f481d4f9305eb5c333b88ef1ab3a397faf2aea0",
+        "references/coexistence-and-triggering.md": "4297262768f1d658ea04bb55c3b4ff0babece34dd26354aa657f117c9e8ff5ab",
+        "references/detection-and-routing.md": "b308165a31ce92aaba37453669ee9910bdcf5809481b15f1672f6f734b24248d",
+        "references/engine-portability.md": "d446941137ea7b64779eefe13cc9014704d1d233e9a988d6955494812e382564",
+        "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
+        "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
+        "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
+        "references/pass-pack.md": "69bf2a75353594fe83c9fc98ff2775aa9a567919830642a9fde10fad758575ea",
+        "references/portable-system-prompt.md": "78889a93570b4e290f8827f08047609abc9b2e0d37d483f955741355d20cda46",
+        "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
+        "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
+        "references/storyengine-browser-run.md": "197463577cec49daf0f4838ed83e7ec8b2f03ab47bffd45ec3ce0212f5e68dee",
+        "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
+        "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
+        "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",
+        "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
+        "scripts/detect_storyengine_assistant.py": "917fb3a1e18f4b1f546b0b4f2a36214d00e6562c05e17c4f1a2ede0bbf5c38aa",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
+        "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+        "scripts/render_pass_widget.py": "ff9f6d8b9809cf3e57dff2f73b200eae880cf328f45aa7f1d3400d27214dc2d6",
+        "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
+        "scripts/test_detect_storyengine_assistant.py": "5b99a5d3f2f33c45417986d53b322ad9871ee6617faa27070f4dca7ca6019b87",
+        "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
+        "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
+        "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
+        "scripts/test_render_pass_widget.py": "b7fc5a5852fa1990ae722217ad00a5fb970beebbc4139c780ac2499d6eb43c18",
+        "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
+        "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85"
+      }
+    },
     {
       "id": "claude-1.4.3",
       "files": {
@@ -537,11 +592,11 @@
     }
   ],
   "files": {
-    "SKILL.md": "db612d311d14938e03306599dc5bee13fb84fbd9f0b6a28f3b286957faadc851",
+    "SKILL.md": "b68e4a897a2bd769163d7721302844ccf6f53638e7d4e21cadb12bf3e525db3d",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
-    "references/assistant-capability-map.md": "8d86939d40a850c2305b1817c3af24e9172414220762a7e4e955417510ddcdfe",
+    "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
-    "references/assistant-menus.md": "d171cb248a0f52dc750d2adadc18d08db5bc52e5a482f82ed2bc66265a363d74",
+    "references/assistant-menus.md": "d352e4854e3775aebe4a3a241a38439e1270cb753885d173e74d1bc36a468f5a",
     "references/assistant-signatures.json": "6ce09c28b4f90a5df7a01f97ee778baf68aac4c6579666cf7ffd21c548369e6a",
     "references/automation-and-evidence-gates.md": "c0204b9d25c6bb63805a85c09393a81c84c204c589a35a050ecd7f216f284bbf",
     "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
@@ -552,11 +607,11 @@
     "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
     "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
-    "references/pass-pack.md": "69bf2a75353594fe83c9fc98ff2775aa9a567919830642a9fde10fad758575ea",
-    "references/portable-system-prompt.md": "78889a93570b4e290f8827f08047609abc9b2e0d37d483f955741355d20cda46",
+    "references/pass-pack.md": "00008d802abdf7bd4fe4fd508d8d7c05b6440e6fd9d0078572e332a8078bb245",
+    "references/portable-system-prompt.md": "3252df54666bae43c43d608cce1018eca639ec6cf1569d3d333e14e69d800758",
     "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
     "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
-    "references/storyengine-browser-run.md": "197463577cec49daf0f4838ed83e7ec8b2f03ab47bffd45ec3ce0212f5e68dee",
+    "references/storyengine-browser-run.md": "93a83876f62d2b366e5500cc84839cebcb756ad0004d2a281edf91b199103ae6",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
     "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",
@@ -565,15 +620,20 @@
     "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
     "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
     "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
-    "scripts/render_pass_widget.py": "ff9f6d8b9809cf3e57dff2f73b200eae880cf328f45aa7f1d3400d27214dc2d6",
+    "scripts/render_pass_widget.py": "045cd2d02b5dd3d6246f7f31fe7670f321ea0abb104292f1647f629184327135",
     "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
     "scripts/test_detect_storyengine_assistant.py": "5b99a5d3f2f33c45417986d53b322ad9871ee6617faa27070f4dca7ca6019b87",
     "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
     "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
     "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
-    "scripts/test_render_pass_widget.py": "b7fc5a5852fa1990ae722217ad00a5fb970beebbc4139c780ac2499d6eb43c18",
+    "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04",
     "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
-    "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85"
+    "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85",
+    "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
+    "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
+    "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
+    "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
+    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8"
   },
   "entry_paths": [
     "new_problem",
@@ -581,5 +641,5 @@
   ],
   "guided_default": "one_selected_move_then_checkpoint",
   "gateway_url": "https://storyengine.scenariodna.com/",
-  "status": "release"
+  "status": "released 23 December 2026"
 }

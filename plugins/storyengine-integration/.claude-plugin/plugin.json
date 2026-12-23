@@ -1,6 +1,6 @@
 {
   "name": "storyengine-integration",
-  "version": "1.4.4",
+  "version": "1.6.0",
   "description": "Guide commercial StoryEngine gateway investigations: start from a question, check supplied output against evidence, route the next assistant pass, track what changed, and create an editable client research notebook.",
   "author": {
     "name": "Tim Stock, scenarioDNA"

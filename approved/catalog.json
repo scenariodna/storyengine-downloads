@@ -1,32 +1,32 @@
 {
-  "packages": [
-    {
-      "label": "ChatGPT Integration",
-      "file": "storyengine-integration-chatgpt.zip",
-      "skill": "storyengine-integration",
-      "version": "1.5.5",
-      "sha256": "3ce1b76655d27d4fd89744c39a4b33691ccaae54af76dd33769b10ce66eda6be"
-    },
-    {
-      "label": "Claude Integration",
-      "file": "storyengine-integration-claude.zip",
-      "skill": "storyengine-integration",
-      "version": "1.4.4",
-      "sha256": "fea8a97b98bfed4b29f7322123a41ebda2d675d4e8e2c6ba582593c0d778106f"
-    },
-    {
-      "label": "Claude Inputs",
-      "file": "storyengine-inputs-claude.zip",
-      "skill": "storyengine-inputs",
-      "version": "1.3.1",
-      "sha256": "52a72c41c99578b442773a9412cf834cd6798300cb3307d2dbbfde2a1137e716"
-    },
-    {
-      "label": "Perplexity Audit Gate",
-      "file": "storyengine-audit-gate-perplexity.zip",
-      "skill": "storyengine-audit-gate",
-      "version": "1.3.5",
-      "sha256": "8f8038925b2d3fc10060c5aca6954f01c1535582294b0de4127dfa1f6881e451"
-    }
-  ]
+ "packages": [
+  {
+   "label": "ChatGPT Integration",
+   "file": "storyengine-integration-chatgpt.zip",
+   "skill": "storyengine-integration",
+   "version": "1.5.5",
+   "sha256": "3ce1b76655d27d4fd89744c39a4b33691ccaae54af76dd33769b10ce66eda6be"
+  },
+  {
+   "label": "Claude Integration",
+   "file": "storyengine-integration-claude.zip",
+   "skill": "storyengine-integration",
+   "version": "1.6.0",
+   "sha256": "bd5d5675d1493753fe445554c1259692199c08a757de535bb48e4525d32af34e"
+  },
+  {
+   "label": "Claude Inputs",
+   "file": "storyengine-inputs-claude.zip",
+   "skill": "storyengine-inputs",
+   "version": "1.3.1",
+   "sha256": "52a72c41c99578b442773a9412cf834cd6798300cb3307d2dbbfde2a1137e716"
+  },
+  {
+   "label": "Perplexity Audit Gate",
+   "file": "storyengine-audit-gate-perplexity.zip",
+   "skill": "storyengine-audit-gate",
+   "version": "1.3.5",
+   "sha256": "8f8038925b2d3fc10060c5aca6954f01c1535582294b0de4127dfa1f6881e451"
+  }
+ ]
 }

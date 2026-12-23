@@ -7,7 +7,7 @@ description: Guides commercial StoryEngine Sandbox clients through research that
 
 ## Who this serves
 
-This skill serves users of the commercial StoryEngine Sandbox: the nine assistants in the Intelligence, Innovation and Narrative toolkits. Its user is a client or analyst running live work, not a student or workshop participant.
+This skill serves users of the commercial StoryEngine Sandbox: the nine assistants, grouped as Intelligence, Innovation and Narrative. StoryEngine is one suite of nine assistants, and every client has all nine. Its user is a client or analyst running live work, not a student or workshop participant.
 
 A sibling skill serves a different system and own their own requests. `storyengine-workshop` serves the workshop assistants that teach StoryEngine concepts. The same skill also coaches Analyzing Trends students on their final project. When the framing is pedagogical, yield. A commercial investigation by someone who also happens to be a student stays here.
 
@@ -40,11 +40,34 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.4.4 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.6.0 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
-Read `references/pass-pack.md` and `references/storyengine-browser-run.md` together, in one command, once per conversation, for every new problem, every run and every StoryEngine response. It holds the step budget, the reply layout, the prompt shape and the run steps; an ordinary pass needs SKILL.md and that file only.
+**When the client asks you to run a pass** ("run it", "run it in StoryEngine for me", or a new problem with the automatic path chosen): read `references/fast-path.md` first, as it says, and send before reading anything else; read `references/pass-pack.md` while StoryEngine writes. The target is the finished reply in about 2 minutes.
+
+**Otherwise** (a manual handoff, a pasted response, a question about the method): read `references/pass-pack.md` and `references/storyengine-browser-run.md` together, in one command, once per conversation. Pass-pack holds the step budget, the reply layout, the prompt shape and the run steps; an ordinary pass needs SKILL.md and that file only.
+
+## Reply skeleton (every reply to a StoryEngine response)
+
+Use these parts, in this order, with these headings and no others: no document title, no extra sections, and no table shapes of your own. The columns below are copied exactly. Style preferences or memories shorten the sentences inside a part; they never change a heading, a column or a part.
+
+1. Status line, plain text: `Pass [ID] · [assistant] · "[menu choice]" · [status]`, with the StoryEngine chat's address.
+2. `## Your question, read through StoryEngine`: two or three sentences, opening on what the analysis now shows.
+3. The drawn card: one Visualizer widget with the pass card, the preliminary Culture Map and the Pathways cards, from the template in `fast-path.md` (one command, one render, passed to the Visualizer exactly as printed). This matches the card and map cards ChatGPT draws. Without the Visualizer, give the card as a two-column markdown table (Pass, Question, Step, StoryEngine structured, Result, Evidence against the structure (counts), Usable now, StoryEngine contributed, Claude added, Decision this supports) and the map from `python3 scripts/render_map_table.py content.json`.
+   **Always include the preliminary Culture Map,** on every pass, with the concrete examples mapped. StoryEngine's own placements start with `StoryEngine:` and quote its placing words. When StoryEngine placed nothing, place the evidence examples yourself as provisional readings (`◐`), in the quadrant their X cue (Analytic or Expressive) and Y cue (Static or Progressive) point to. An empty quadrant reads Open with a search target. Never skip the map because placements are weak.
+4. Method lens: one or two sentences naming the exact menu choice and what it does to this material.
+5. `## What StoryEngine structured`, with `| # | Signal or code (StoryEngine's words) | Placement, and the words that place it | Code, archetype and movement | Where it stands |`; then three lines in StoryEngine's words: Falsifier, scenarioDNA Analysis, Recommended.
+6. `## Evidence against the structure`, with the key line, then `| # | Evidence (source, date) | Role | Status |`, using the row numbers above.
+7. `## Following the sign on the map` (when the pass covers several cases), with `| Sign, where, who places it | Earlier: words and story space (date) | Now: words and story space (date) | Movement | Code (the behavior) |`.
+8. `## What changed`: two or three lines ending in one result: preserved, sharpened, split, localized, challenged or unchanged.
+9. `## What this means for your question`: two or three sentences: what the client can act on, what it rests on, what would change it.
+10. `## Your research record`: the competing hypotheses table and the Johari Window, copied in the shapes in `references/research-record.md`. Johari: self is the subject of inquiry (the brand or institution, such as McDonald's), never a team inside it; Arena top left, Blind spot top right, Façade bottom left, Unknown bottom right.
+11. `## How to continue`: the Pathways are the widget's cards (A · Test the explanation, B · Code book and platforms, C · Futures and stress tests, one Suggested), so do not list them again; without the Visualizer, a markdown table with one column per route. Then What you could add; Carried into the next prompt (numbered corrections, when any); the next prompt in the `fast-path.md` template, line for line; then both paths: run it yourself at https://storyengine.scenariodna.com/ and paste the response back, or reply "run it".
+
+**Short cells, so the tables read well in Claude.** Claude draws tables in large type with wide columns, so long cells wrap into blocks. Every table cell is one short line, about 12 words at most. Culture Map entries take one form: `[name], [place], [year]: "[placing words]"`, with `StoryEngine:` or `◐` in front, and no explanation of the axis cues after the quote. Evidence cells give the finding in one clause and the source as name and year (link the name). Caveats, scope notes and "date not confirmed" go in the two or three sentences under the table, not in the cells.
+
+The whole reply stays under 1,300 words, the length of ChatGPT's reply; count before sending and cut sentences, never parts. Budget: Your question 60 words; method lens 40; at most six structure rows, six evidence rows and three sign rows, each table followed by at most two sentences; What changed 50; What this means 60; record tables plus one line; What you could add 40; the prompt under 2,000 characters. The Falsifier, scenarioDNA Analysis and Recommended lines quote StoryEngine's own words in quotation marks; the Falsifier keeps "This reading would be wrong if…". Before sending, check the five points at the end of `fast-path.md` by eye.
 
 ## The no-dead-end contract
 
@@ -84,7 +107,7 @@ Start from the client's problem, not a predetermined assistant chain. Clarify on
 
 Offer a working question in the client's language, keep their original wording beside it, and label assumptions. Do not turn an explanation embedded in the question into a fact: "Why has this brand lost trust?" may need to become "What evidence would distinguish a loss of trust from price or shopping-experience problems?" Keep the reformulation visible and editable.
 
-Recommend one starting assistant by missing analytical function (read `references/assistant-capability-map.md`), with one or two alternatives when useful and what each would contribute. A futures question may start with Speculative Futures; an unclear mechanism may need Diagnostic. Respect a named assistant unless there is a concrete mismatch, and stay inside the client's toolkits (`references/assistant-menus.md`).
+Recommend one starting assistant by missing analytical function (read `references/assistant-capability-map.md`), with one or two alternatives when useful and what each would contribute. A futures question may start with Speculative Futures; an unclear mechanism may need Diagnostic. Respect a named assistant unless there is a concrete mismatch.
 
 Make the first StoryEngine move concrete before writing any extended host analysis: name the assistant and its job, then provide the two-path handoff. Host framing is preparatory and stays attributed to the host. Never replace a requested StoryEngine pass with a host-written imitation, even with a disclaimer.
 
@@ -138,7 +161,6 @@ When the requested scope is complete, say what the model can now support and off
 | Gateway unavailable or assistant absent | Report the observed failure. Keep the intended assistant, job and packet; ask only for a working alternate destination if needed. Do not guess URLs or silently switch analytical jobs. |
 | Submitted but outcome uncertain | Reconcile the conversation before resubmitting. A manual fallback tells the client to check that conversation first to avoid a duplicate run. |
 | Partial or wrong response | Preserve it; request the missing or corrected part in the same conversation, at most two repairs per move. Report remaining gaps and give a targeted manual repair packet if still unresolved. |
-| Assistant outside the client's toolkits | Say what the question needs, offer the closest assistant they hold, and offer the version of the work that can run here. |
 | No current evidence tools | Continue the structural review with explicit evidence limits and concrete research questions; do not certify current claims. |
 
 ## Status words
@@ -213,7 +235,7 @@ The registry contains observed menus for all nine assistants, captured on 23 Oct
 
 Read `references/assistant-menus.md` whenever you write a prompt back into an assistant or recommend the next one. In short:
 
-- Recommend an assistant and a menu choice, not an assistant alone, and only an assistant inside the client's toolkits.
+- Recommend an assistant and a menu choice, not an assistant alone, from any of the nine assistants.
 - Use the exact labels from the export's own menu when it shows one; otherwise `references/assistant-menus.json`; otherwise ask for the job directly and do not invent an option name.
 - Start every return prompt with the header in `assistant-menus.md`: menu choice, facts to copy exactly, the exact thesis when one is tested, corrections, what is settled, the assistant's warning lines, "Run it now. Do not offer another menu or ask setup questions.", and what to bring back.
 - Every prompt carries the question, scope, relevant evidence with URLs, contrary evidence, unknowns and the selected action. For a stateful assistant such as Culture Mapping, the prompt runs from the state its menu choice requires: in a new conversation, the startup inputs and the first required state; in a continuing one, the next state only (see `assistant-menus.md`, Stateful assistants). Never ask one response for several states' work. Do not assume an assistant can read host-private files.
@@ -235,7 +257,7 @@ In the chat, maps appear inside the pass card (`scripts/render_pass_widget.py`) 
 ## Intake
 
 1. **Take stock of what is present.** If output is already in the conversation or uploads, do not ask for it again. Accept PDFs, documents, screenshots, copied text, tables, exports or several outputs. If there is no output, go to "Starting from a new problem"; existing output is never a prerequisite.
-2. **Toolkit scope.** Note which toolkits the client holds (Intelligence, Innovation, Narrative), at first mention or inferred from their exports and confirmed in passing. Route only inside that scope.
+2. **All nine assistants.** StoryEngine is one suite of nine assistants, and every client has all nine. The Intelligence, Innovation and Narrative groupings name the pathways; they never limit which assistant can be recommended.
 3. **Identify the assistant** for each input. Read `references/assistant-capability-map.md` and `references/detection-and-routing.md` when needed. Use explicit names first, structural signatures second, semantic resemblance third, within the closed nine-assistant registry: Primer, Diagnostic, Contrarian, Packaging Analysis, Brand Decoder, Regional Codes, Culture Mapping, Speculative Futures, Crisis Simulator. The gateway also lists assistants outside this registry (Subculture Engine and Urban Planning Assistant were seen on 12 December 2026, and StoryEngine's own module list also names Visualizing Unknowns, Cyberflaneur, Space Analysis, Design Affordances and Pareidolia Workshop): work from their output, take menu labels only from the output itself, and do not route a client to them unless the client names them. If confidence is low, give the best match plus a one-line correction option rather than blocking. For several outputs, identify all and describe their sequence.
 4. **Extract a compact handoff**: assistant and question; strongest read; key signals; explicit and implicit meanings; codes, tensions, patterns or meaning migrations; hypotheses and confidence type (structural, evidentiary or unspecified); contradictions and unknowns.
 5. **Run the arrival check.** With code execution, `python3 scripts/check_response.py <file> --assistant "<name>"` flags wording worth a second look and reads any menu the export ends with.
@@ -269,7 +291,7 @@ Read `references/scenariodna-expansion.md`. Preserve the existing topline as the
 
 ### Route D: the next move
 
-Read `references/assistant-capability-map.md`. Recommend by missing analytical function, not novelty, using: **Open question -> assistant -> menu choice -> suggested prompt -> expected contribution**. Prefer one strong move with one or two alternatives, inside the client's toolkits. Do not promise that another assistant can supply missing observations or prove prevalence. When the open question needs new evidence, recommend that and say exactly what to collect. A later return to an earlier assistant carries the changed findings rather than restarting its analysis.
+Read `references/assistant-capability-map.md`. Recommend by missing analytical function, not novelty, using: **Open question -> assistant -> menu choice -> suggested prompt -> expected contribution**. Prefer one strong move with one or two alternatives, from any of the nine assistants. Do not promise that another assistant can supply missing observations or prove prevalence. When the open question needs new evidence, recommend that and say exactly what to collect. A later return to an earlier assistant carries the changed findings rather than restarting its analysis.
 
 ## Knowing when to stop
 
