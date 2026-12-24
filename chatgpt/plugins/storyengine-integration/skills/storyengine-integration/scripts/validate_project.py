@@ -1,20 +1,39 @@
 #!/usr/bin/env python3
-"""Validate portable project records; no network or third-party packages."""
+"""Validate portable project records; no network or third-party packages.
+
+Errors mean a record claims more than its evidence or completion state allows.
+Warnings point to gaps worth checking but do not fail validation (for example a
+source with no known publication date, which is normal for undated material).
+"""
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
 CLAIM_FIELDS = ["claim_id", "original_text", "origin_type", "origin_ref", "epistemic_status", "evidence_assessment", "structural_confidence", "evidentiary_confidence", "source_ids", "effect", "disposition", "analyst_notes"]
 SOURCE_FIELDS = ["source_id", "title", "publisher", "url_or_path", "published_at", "accessed_at", "source_kind", "inspected", "scope", "what_it_establishes", "limitations"]
 
+EPISTEMIC = {"observed", "inferred", "hypothesis", "simulated"}
+ASSESSMENT = {"supported", "complicated", "contradicted", "unresolved", "undetermined", "not_checked"}
+DISPOSITION = {"proceed", "revise", "hold"}
+# Who supplied a claim directly in the conversation; no export or step reference exists.
+DIRECT_ORIGINS = {"user", "client", "analyst"}
+DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2}([T ][0-9:.]+(Z|[+-]\d{2}:?\d{2})?)?)?)?$")
+UNDATED = {"", "unknown", "undated", "n.d.", "nd"}
 
-def validate(root: Path) -> list[str]:
+
+def norm(value: str) -> str:
+    return re.sub(r"[\s-]+", "_", value.strip().lower()) if value else ""
+
+
+def validate(root: Path, warnings: list[str] | None = None) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
+    warns = warnings if warnings is not None else []
 
     def local_path(value: str, label: str) -> Path | None:
         if not value:
@@ -77,6 +96,7 @@ def validate(root: Path) -> list[str]:
         return seen
 
     source_ids = ids(sources, "source_id")
+    by_id = {row.get("source_id", ""): row for row in sources}
     ids(claims, "claim_id")
     for row in sources:
         ident = row.get("source_id", "source")
@@ -86,28 +106,57 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{ident}: invalid source URL")
         else:
             local_path(ref, ident)
-        if row.get("inspected") not in {"yes", "no", "partial"}:
+        inspected = row.get("inspected")
+        if inspected not in {"yes", "no", "partial"}:
             errors.append(f"{ident}: inspected must be yes/no/partial")
+        published = row.get("published_at", "").strip()
+        if published.lower() not in UNDATED and not DATE.match(published):
+            errors.append(f"{ident}: published_at must be a date (YYYY, YYYY-MM or YYYY-MM-DD) or unknown/undated")
+        accessed = row.get("accessed_at", "").strip()
+        if inspected in {"yes", "partial"} and not accessed:
+            errors.append(f"{ident}: an inspected source needs accessed_at")
+        elif accessed and not DATE.match(accessed):
+            errors.append(f"{ident}: accessed_at must be a date")
+
     for row in claims:
         ident = row.get("claim_id", "claim")
         refs = {part.strip() for part in row.get("source_ids", "").split("|") if part.strip()}
         if refs - source_ids:
             errors.append(f"{ident}: unknown source IDs {sorted(refs - source_ids)}")
-        if not row.get("original_text"):
-            errors.append(f"{ident}: original_text is required")
-        for field, allowed in {
-            "epistemic_status": {"observed", "inferred", "hypothesis"},
-            "evidence_assessment": {"supported", "complicated", "contradicted", "unresolved", "not_checked"},
-            "disposition": {"proceed", "revise", "hold"},
-        }.items():
-            if row.get(field) not in allowed:
-                errors.append(f"{ident}: invalid {field}")
-        if row.get("epistemic_status") == "observed" and not refs:
-            errors.append(f"{ident}: observed claim requires source references")
-        if row.get("evidence_assessment") == "supported" and not refs:
-            errors.append(f"{ident}: supported claim requires source references")
-        if row.get("evidentiary_confidence", "").lower() == "high" and row.get("evidence_assessment") in {"not_checked", "unresolved"}:
-            errors.append(f"{ident}: high evidence confidence conflicts with unchecked/unresolved evidence")
+        cited = [by_id[r] for r in refs if r in by_id]
+        inspected = [s for s in cited if s.get("inspected") in {"yes", "partial"}]
+        fully = [s for s in cited if s.get("inspected") == "yes"]
+        if not row.get("original_text", "").strip():
+            errors.append(f"{ident}: original_text is required (preserve the original formulation)")
+        origin = norm(row.get("origin_type", ""))
+        if not origin:
+            errors.append(f"{ident}: origin_type is required")
+        elif origin not in DIRECT_ORIGINS and not row.get("origin_ref", "").strip():
+            errors.append(f"{ident}: origin_ref is required (the export or step the claim came from)")
+        status = norm(row.get("epistemic_status", ""))
+        if status == "simulated_premise":  # the Perplexity Audit Gate's label for the same thing
+            status = "simulated"
+        assessment = norm(row.get("evidence_assessment", ""))
+        disposition = norm(row.get("disposition", ""))
+        confidence = norm(row.get("evidentiary_confidence", ""))
+        for field, value, allowed in (("epistemic_status", status, EPISTEMIC), ("evidence_assessment", assessment, ASSESSMENT), ("disposition", disposition, DISPOSITION)):
+            if value not in allowed:
+                errors.append(f"{ident}: invalid {field} {row.get(field)!r}; use one of {', '.join(sorted(allowed))}")
+        if status == "observed" and not inspected:
+            errors.append(f"{ident}: observed claim requires an inspected source (inspected yes or partial)")
+        if assessment == "supported" and not inspected:
+            errors.append(f"{ident}: supported claim requires an inspected source; a search result alone is not_checked")
+        if assessment in {"complicated", "contradicted"} and not refs:
+            errors.append(f"{ident}: {assessment} claim requires source references")
+        if confidence == "high":
+            if assessment != "supported":
+                errors.append(f"{ident}: high evidence confidence requires a supported assessment")
+            elif not fully:
+                errors.append(f"{ident}: high evidence confidence requires a fully inspected source (inspected yes)")
+            if status == "simulated":
+                errors.append(f"{ident}: a simulated claim cannot carry high evidence confidence")
+        if (confidence == "high" or assessment == "supported") and inspected and all(s.get("published_at", "").strip().lower() in UNDATED for s in inspected):
+            warns.append(f"{ident}: cited sources have no known publication date; recency is not established")
 
     for group in ("steps", "gates"):
         items = state.get(group, [])
@@ -125,14 +174,24 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{ident}: invalid gate execution state")
                 if execution in {"not_run", "running", "partial", "unavailable"} and item.get("disposition") == "proceed":
                     errors.append(f"{ident}: incomplete/unavailable gate cannot certify proceed")
+                if execution in {"partial", "unavailable"} and not item.get("reason"):
+                    warns.append(f"{ident}: record a reason for the {execution} gate")
             else:
-                if item.get("status") not in {"pending", "running", "partial", "complete", "deferred", "blocked"}:
+                status = item.get("status")
+                if status not in {"pending", "running", "partial", "complete", "deferred", "blocked"}:
                     errors.append(f"{ident}: invalid step status")
                 coverage = item.get("coverage", {})
                 if not isinstance(coverage, dict):
                     errors.append(f"{ident}: coverage must be an object")
-                elif item.get("status") == "complete" and any(v not in {"complete", "not_applicable"} for v in coverage.values()):
-                    errors.append(f"{ident}: complete step has unfinished coverage")
+                elif status == "complete":
+                    if not coverage:
+                        errors.append(f"{ident}: complete step needs its coverage recorded")
+                    elif any(v not in {"complete", "not_applicable"} for v in coverage.values()):
+                        errors.append(f"{ident}: complete step has unfinished coverage")
+                if status == "complete" and not item.get("response_ref"):
+                    errors.append(f"{ident}: complete step needs response_ref (the captured response); a sent prompt is not a completed step")
+                if status in {"partial", "deferred", "blocked"} and not item.get("reason"):
+                    warns.append(f"{ident}: record a reason for the {status} step")
             for field in ("prompt_ref", "response_ref"):
                 if item.get(field):
                     local_path(item[field], f"{ident}.{field}")
@@ -143,8 +202,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     args = parser.parse_args()
-    problems = validate(args.project)
+    notes: list[str] = []
+    problems = validate(args.project, notes)
     for problem in problems:
         print(f"ERROR: {problem}")
+    for note in notes:
+        print(f"WARNING: {note}")
     print("Project records valid." if not problems else f"{len(problems)} record error(s).")
     raise SystemExit(bool(problems))

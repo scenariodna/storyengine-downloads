@@ -1,7 +1,7 @@
 {
   "name": "storyengine-integration",
-  "version": "1.6.0",
-  "released": "2026-12-23",
+  "version": "1.6.1",
+  "released": "2026-12-24",
   "shared_files": [
     "references/assistant-menus.json",
     "references/assistant-menus.md",
@@ -19,7 +19,7 @@
     "scripts/test_render_pass_widget.py"
   ],
   "host_package": "claude",
-  "method_version": "1.6.0",
+  "method_version": "1.6.1",
   "record_schema_version": 1,
   "interaction_default": "manual_transfer_with_two_path_handoff",
   "storage_modes": [
@@ -32,6 +32,7 @@
     "storyengine-audit-gate": "1.3.5"
   },
   "changes": [
+    "1.6.1 Claude package (24 December 2026), reliability patch on 1.6.0, no change to the reply, lesson, maps or method: (1) Send, wait and retry rule, one copy in every package (tools/sync_run_rule.py): once Submit may have been pressed there is no automatic resend, because silence, an empty chat after a reload, a sign-out, an error line or a missing prompt do not prove StoryEngine did not run it; a resend happens only when the send script reports dispatched: false or when the person chooses it after being told it may start a second run. The wait script reports a state (complete, partial, pending, no_text, short, error, signed_out) and a Copy or Retry button alone is no longer read as a finished reply. Waiting is bounded at eight waits (about five minutes), then the chat and its link are kept and the person chooses: wait, resend once in a new chat, or paste. New scripts/run_state.py holds the rule as code, with scripts/test_run_state.py. (2) Project-record validator (scripts/validate_project.py, used only in project folders): observed and supported claims now need an inspected source, high evidence confidence needs a supported assessment and a fully inspected source, claims need provenance (origin_type, and origin_ref unless supplied directly), a complete step needs recorded coverage and its captured response; 'simulated' and 'undetermined' are accepted; undated sources are a warning, not an error. New scripts/test_validate_project.py. (3) Package inventory (release.json files) regenerated so the bundled updater's preview and apply work from the downloaded ZIP; the previous release's shipped files added as an upgrade baseline.",
     "1.6.0 Claude package (23 December 2026): approved client release (Tim Stock, 23 December 2026) of the tested 1.6.0-rc.5 build, contents unchanged apart from the version and status. Locked as the Claude baseline: Opus run 3:11 to the drawn card (StoryEngine done 1:48); layout PASS, no tracking links, card, Culture Map and Pathways drawn. Known items for the next update: link the original publisher (no regional, syndicated or reprint copies); the second search batch is the slowest step after StoryEngine.",
     "1.6.0-rc.5 (23 December 2026, Claude test build, diagnostic only): Tim's rc.4 run in Sonnet 5.6 (medium) took about 4:00, with StoryEngine done at 1:53, so about 2:07 went after StoryEngine finished. The optional timing line now has nine clock marks taken with date +%T (instructions read, sent, first searches back, StoryEngine done, reply read, second searches back, card command done, card drawn, reply finished) so the next run shows which step to cut. Nothing else changes.",
     "1.6.0-rc.4 (23 December 2026, Claude test build): from Tim's rc.3 run (about 3:55, parity score 2/6: drawn card ✓, but 1,693 words plus a 197-word interim message with a table, and a paraphrased falsifier) and that run's own account of where time went (three rounds of loading before the send; two waits and the page read queued in one batch; two search batches). fast-path.md: one parallel round before the send (instructions, browser skill, browser tools); one wait at a time and an immediate read; one search batch by default; a one- or two-sentence interim message with no table; an optional timing line when the client asks. SKILL.md: a hard 1,300-word ceiling with a per-part budget, and StoryEngine's three closing lines quoted.",
@@ -81,6 +82,54 @@
     "1.2.0: check_response.py; render_map.py refuses non-canonical axes; Route D can recommend stopping; shorter replies."
   ],
   "upgrade_baselines": [
+    {
+      "id": "1.6.0-claude-shipped",
+      "files": {
+        "SKILL.md": "8218bd12aaedc2c2503c29056acb22c05a1b2987095e54d40b26040e1b789bdf",
+        "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
+        "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
+        "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
+        "references/assistant-menus.md": "d352e4854e3775aebe4a3a241a38439e1270cb753885d173e74d1bc36a468f5a",
+        "references/assistant-signatures.json": "6ce09c28b4f90a5df7a01f97ee778baf68aac4c6579666cf7ffd21c548369e6a",
+        "references/automation-and-evidence-gates.md": "c0204b9d25c6bb63805a85c09393a81c84c204c589a35a050ecd7f216f284bbf",
+        "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
+        "references/codex-workspace.md": "f739e71a0398904022b03cfa4f481d4f9305eb5c333b88ef1ab3a397faf2aea0",
+        "references/coexistence-and-triggering.md": "4297262768f1d658ea04bb55c3b4ff0babece34dd26354aa657f117c9e8ff5ab",
+        "references/detection-and-routing.md": "b308165a31ce92aaba37453669ee9910bdcf5809481b15f1672f6f734b24248d",
+        "references/engine-portability.md": "d446941137ea7b64779eefe13cc9014704d1d233e9a988d6955494812e382564",
+        "references/fast-path.md": "2eb968dda97989026da8e159ccbb0f85be4df49f8881ebc92fafd40789102587",
+        "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
+        "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
+        "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
+        "references/pass-pack.md": "00008d802abdf7bd4fe4fd508d8d7c05b6440e6fd9d0078572e332a8078bb245",
+        "references/portable-system-prompt.md": "3252df54666bae43c43d608cce1018eca639ec6cf1569d3d333e14e69d800758",
+        "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
+        "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
+        "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
+        "references/storyengine-browser-run.md": "93a83876f62d2b366e5500cc84839cebcb756ad0004d2a281edf91b199103ae6",
+        "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
+        "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
+        "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",
+        "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
+        "scripts/detect_storyengine_assistant.py": "917fb3a1e18f4b1f546b0b4f2a36214d00e6562c05e17c4f1a2ede0bbf5c38aa",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
+        "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+        "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
+        "scripts/render_pass_widget.py": "045cd2d02b5dd3d6246f7f31fe7670f321ea0abb104292f1647f629184327135",
+        "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
+        "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
+        "scripts/test_detect_storyengine_assistant.py": "5b99a5d3f2f33c45417986d53b322ad9871ee6617faa27070f4dca7ca6019b87",
+        "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
+        "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
+        "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
+        "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
+        "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04",
+        "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8",
+        "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
+        "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85"
+      }
+    },
     {
       "id": "claude-1.4.4",
       "files": {
@@ -592,7 +641,7 @@
     }
   ],
   "files": {
-    "SKILL.md": "b68e4a897a2bd769163d7721302844ccf6f53638e7d4e21cadb12bf3e525db3d",
+    "SKILL.md": "f1c527f33bcdb31f2ae94eed6b20b7c01d839eb6b6ef19b0877090e233a928ce",
     "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
     "references/assistant-capability-map.md": "e510e5b94378db3cc13285d4ae6fb81471a4f4652a5d83676a70d253eca27753",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
@@ -600,18 +649,20 @@
     "references/assistant-signatures.json": "6ce09c28b4f90a5df7a01f97ee778baf68aac4c6579666cf7ffd21c548369e6a",
     "references/automation-and-evidence-gates.md": "c0204b9d25c6bb63805a85c09393a81c84c204c589a35a050ecd7f216f284bbf",
     "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
-    "references/codex-workspace.md": "f739e71a0398904022b03cfa4f481d4f9305eb5c333b88ef1ab3a397faf2aea0",
+    "references/codex-workspace.md": "4351f85d22fd1124fa398c7364dee3126eeb44e11f21c229869488352612f7b8",
     "references/coexistence-and-triggering.md": "4297262768f1d658ea04bb55c3b4ff0babece34dd26354aa657f117c9e8ff5ab",
     "references/detection-and-routing.md": "b308165a31ce92aaba37453669ee9910bdcf5809481b15f1672f6f734b24248d",
     "references/engine-portability.md": "d446941137ea7b64779eefe13cc9014704d1d233e9a988d6955494812e382564",
+    "references/fast-path.md": "824f226142f46bc3de5c0394b98f5586e13e80e673dccd5e6845bdb5898642be",
     "references/follow-up-prompts.md": "2e818ca1e1fd9b41a39cf5670477a91fd3f2a18f033c52b713dd4ffdec5d54d9",
     "references/manual-round-trip.md": "93836abe0884ad1df3570fbe16c3693fc4c2110348aa07967390ddabf898fa05",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
-    "references/pass-pack.md": "00008d802abdf7bd4fe4fd508d8d7c05b6440e6fd9d0078572e332a8078bb245",
+    "references/pass-pack.md": "740524e0d0d3e2213188a52c790290d2201955c34f7d717d14ffd20919d6045e",
     "references/portable-system-prompt.md": "3252df54666bae43c43d608cce1018eca639ec6cf1569d3d333e14e69d800758",
     "references/research-protocol.md": "215a02ef2752214313e914c60afa2a0ad3529fb8bf793aa25509b8f22ed5144f",
+    "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
     "references/scenariodna-expansion.md": "24243ac48f178f52968c49e91c9f46ffdfb482f2ee5aa6400f4c8fd3d0e33dd9",
-    "references/storyengine-browser-run.md": "93a83876f62d2b366e5500cc84839cebcb756ad0004d2a281edf91b199103ae6",
+    "references/storyengine-browser-run.md": "eb1aa7daa099d4b21c67ee68fa12ef19261df1af57e5359769b7a16d6e6b2fc7",
     "references/structural-pressure-test.md": "535b94046ccf79b5fc1ee3afab2b6bfb5458658f84d4efde2ec631150a72801b",
     "references/unified-menu.md": "d5330ce5c24d8f58ad8176893d472320b506b9bb52d6036769984cbee13397c7",
     "references/updating.md": "2270a3a8dda6aa42b5241a14b83bd98603bd0151735825056bd00bcbfb88ca48",
@@ -620,20 +671,22 @@
     "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
     "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
     "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+    "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
     "scripts/render_pass_widget.py": "045cd2d02b5dd3d6246f7f31fe7670f321ea0abb104292f1647f629184327135",
+    "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
+    "scripts/run_state.py": "fdb084b4324e458ba358f76143c7a6dbbd62e1c63c7afec63ec8e1481d973ac6",
     "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
     "scripts/test_detect_storyengine_assistant.py": "5b99a5d3f2f33c45417986d53b322ad9871ee6617faa27070f4dca7ca6019b87",
     "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
     "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
     "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
-    "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04",
-    "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
-    "scripts/validate_project.py": "aac64d2e7bc081b2bb58de21b9d10df613b48943fe4fde0dc383406962344a85",
-    "references/research-record.md": "67cbc1a1aba13bdd773ab2c244a9faba5ff73149c4df2a6f1685d306418f18c3",
-    "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
     "scripts/test_render_options.py": "a61bb82bf536da9db75b424fb4e2f84e1ddfe8aecb0fe69931389b3587ad3a4f",
-    "scripts/render_record.py": "c8d1bff2a6c8258bd6e41bf9503171622eccc07382ded4bf7fcab023a3712c35",
-    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8"
+    "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04",
+    "scripts/test_render_record.py": "291be6d373365583940990a84a33ae04b0188c6bec18b998422f937538bfdff8",
+    "scripts/test_run_state.py": "404e2445e3e307dadec21a0b5a916459a0716c035102692acb13573069c5247d",
+    "scripts/test_validate_project.py": "400fd074fc350c107a3451e165ab347846432398ef50f33889b8e5286cd66a39",
+    "scripts/update_skill.py": "09a2314c8909660f4210532618cbb3d18b29075b7dc1838b0719a0f8461af250",
+    "scripts/validate_project.py": "646a02149043035893a131305d2cbbc6549c9f4e4088495400423ca21d1d4b83"
   },
   "entry_paths": [
     "new_problem",
@@ -641,5 +694,5 @@
   ],
   "guided_default": "one_selected_move_then_checkpoint",
   "gateway_url": "https://storyengine.scenariodna.com/",
-  "status": "released 23 December 2026"
+  "status": "reliability patch 1.6.1 (24 December 2026)"
 }

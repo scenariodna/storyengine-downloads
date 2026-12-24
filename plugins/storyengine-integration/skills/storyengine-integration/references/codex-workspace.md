@@ -23,13 +23,13 @@ Maintain the CSV headers supplied by the workspace. Use stable claim IDs such as
 Claim fields:
 
 - `original_text`: the preserved source formulation; revised wording belongs in notes or a linked delta.
-- `origin_type` and `origin_ref`: who supplied the claim and the actual export/step it came from. Origin is provenance, not verification.
-- `epistemic_status`: observed, inferred, or hypothesis.
-- `evidence_assessment`: supported, complicated, contradicted, unresolved, or not_checked.
+- `origin_type` and `origin_ref`: who supplied the claim and the actual export/step it came from. Origin is provenance, not verification. `origin_ref` may be blank only when the user, client or analyst supplied the claim directly.
+- `epistemic_status`: observed, inferred, hypothesis, or simulated (also written "simulated premise"; an invented trigger or outcome from a simulation; never high evidence confidence).
+- `evidence_assessment`: supported, complicated, contradicted, unresolved, undetermined, or not_checked. Observed and supported claims need at least one source whose original was inspected (yes or partial); high evidence confidence needs a supported assessment and a fully inspected source. Until then, use not_checked and hold or revise.
 - `structural_confidence` and `evidentiary_confidence`: separate ratings, with rationale in notes. Use unspecified for original confidence whose meaning is not known. Do not convert a numeric model score into a population probability.
 - `source_ids`, `effect`, `disposition`, `analyst_notes`: evidence links, relational effect, proceed/revise/hold decision, and limits or adopted revisions.
 
-For each source, save its title, publisher, URL or workspace path, publication date when known, access date, kind, whether the original was inspected, scope, what it establishes and its limitations. A URL from a search result is not proof that its content was inspected. Use ordinary URLs as durable references; host citation markers can supplement them.
+For each source, save its title, publisher, URL or workspace path, publication date when known (YYYY, YYYY-MM or YYYY-MM-DD; otherwise unknown or undated, which is normal for archival and historical material), access date (required once the source is inspected), kind, whether the original was inspected, scope, what it establishes and its limitations. A URL from a search result is not proof that its content was inspected. Use ordinary URLs as durable references; host citation markers can supplement them.
 
 `project/state.json` holds scope/cutoff, versions, actual host/provider, steps, gates, record paths, unresolved questions and a specific next action. Read the current record before updating it. Store no credentials or session tokens. Keep gate execution separate from evidentiary conclusions; unavailable research is not a passed check. Apply the detailed contract in `automation-and-evidence-gates.md` only when those gates or automated runs are part of the requested work.
 
@@ -41,7 +41,7 @@ Optional record validation:
 python3 .agents/skills/storyengine-integration/scripts/validate_project.py .
 ```
 
-The validator checks record shape, reference integrity and incompatible completion states. It does not judge source quality or decide whether a cultural interpretation is true.
+The validator checks record shape, reference integrity, claims that exceed their inspected evidence, and incompatible completion states: a step marked complete needs its recorded coverage and its captured response (`response_ref`). Warnings (an undated source behind a supported claim, a partial or deferred step with no reason) do not fail validation. It does not judge source quality or decide whether a cultural interpretation is true.
 
 ## Resume
 

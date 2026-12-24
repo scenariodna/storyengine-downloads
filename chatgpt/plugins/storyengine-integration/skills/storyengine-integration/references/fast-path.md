@@ -11,7 +11,7 @@ Read this file before sending a pass. It holds everything needed to send. The re
 5. **Second batch only when needed.** Up to four more searches, only for a proposition in StoryEngine's rows that the first batch did not touch. If the reply is cut off before a section the reply needs, ask StoryEngine for the rest at the same time.
 6. **Write the reply** in pass-pack section 3's order, in full, with the card as a markdown table. Speed comes from fewer steps, never from a shorter reply.
 
-No reply started after about 80 seconds: check sign-in, retry once in a new chat, then stop and give the manual path (pass-pack section 5).
+After an attempted send, follow "After you press send" in `storyengine-browser-run.md` and `scripts/run_state.py`: no automatic resend once Submit may have been pressed (silence, an empty chat after a reload, a sign-out, an error line or a Copy button prove nothing); wait at most eight times (about five minutes); then keep the chat and its link and let the person choose to wait, resend once in a new chat, or paste it themselves.
 
 Time budget: send as soon as agent mode reaches the page; StoryEngine's structure on screen within about 2 minutes; the finished reply within about 3 minutes (agent mode clicks by hand, so it runs slower than Claude's scripts).
 
