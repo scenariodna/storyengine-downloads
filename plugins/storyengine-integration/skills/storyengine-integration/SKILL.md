@@ -40,7 +40,7 @@ Read `references/coexistence-and-triggering.md` when installing this beside othe
 
 ## Version
 
-This is StoryEngine Integration **1.6.1 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
+This is StoryEngine Integration **1.6.2 (Claude package)**. Version history is in `release.json`. For an update request, read `references/updating.md`. Inspect the actual saved skill before claiming its active version; an attached replacement does not prove installation.
 
 ## Read first
 
@@ -64,6 +64,8 @@ Use these parts, in this order, with these headings and no others: no document t
 9. `## What this means for your question`: two or three sentences: what the client can act on, what it rests on, what would change it.
 10. `## Your research record`: the competing hypotheses table and the Johari Window, copied in the shapes in `references/research-record.md`. Johari: self is the subject of inquiry (the brand or institution, such as McDonald's), never a team inside it; Arena top left, Blind spot top right, Façade bottom left, Unknown bottom right.
 11. `## How to continue`: the Pathways are the widget's cards (A · Test the explanation, B · Code book and platforms, C · Futures and stress tests, one Suggested), so do not list them again; without the Visualizer, a markdown table with one column per route. Then What you could add; Carried into the next prompt (numbered corrections, when any); the next prompt in the `fast-path.md` template, line for line; then both paths: run it yourself at https://storyengine.scenariodna.com/ and paste the response back, or reply "run it".
+
+**A requested ending is added, never swapped in.** When the client asks for labeled lines or a fixed ending, every part above still appears and their lines go last, with the labels as given. When the client asks not to be told which hypothesis the evidence supports, hold back only the verdict: every mark in the competing hypotheses table is `?`, no hypothesis leads, the Role column reads Open, and What changed says the choice is theirs.
 
 **Short cells, so the tables read well in Claude.** Claude draws tables in large type with wide columns, so long cells wrap into blocks. Every table cell is one short line, about 12 words at most. Culture Map entries take one form: `[name], [place], [year]: "[placing words]"`, with `StoryEngine:` or `◐` in front, and no explanation of the axis cues after the quote. Evidence cells give the finding in one clause and the source as name and year (link the name). Caveats, scope notes and "date not confirmed" go in the two or three sentences under the table, not in the cells.
 

@@ -19,6 +19,8 @@ record:
   }
 
 Marks: ● consistent, ◐ mixed, ✕ inconsistent, – no bearing, ? open.
+Exactly one row leads, unless every mark is ?: then the user is judging, no row leads, and
+"reading" says what would help them choose.
 """
 
 from __future__ import annotations
@@ -60,7 +62,12 @@ def check(rec: dict) -> None:
             raise SystemExit("record.hypotheses: give two to six rows")
         if not hy[0].get("prior"):
             raise SystemExit("record.hypotheses: the first row is the user's prior (prior: true)")
-        if sum(1 for h in hy if h.get("lead")) != 1:
+        # Every mark "?" means the user asked to judge the evidence themselves: no row may lead.
+        undecided = all(m == "?" for h in hy for m in h.get("marks", []))
+        leads = sum(1 for h in hy if h.get("lead"))
+        if undecided and leads:
+            raise SystemExit("record.hypotheses: every mark is ?, so no row can lead")
+        if not undecided and leads != 1:
             raise SystemExit("record.hypotheses: mark exactly one row lead")
         for h in hy:
             if not str(h.get("text", "")).strip():
