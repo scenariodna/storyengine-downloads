@@ -14,14 +14,9 @@ Use the best source available, in this order:
 
 When the export's menu differs from the list, trust the export, use its labels, and tell the user in one line that the list needs updating.
 
-## Toolkit scope
+## The nine assistants
 
-Most clients hold one toolkit of three assistants rather than all nine. Each assistant's toolkit is listed in `assistant-menus.json`: Intelligence (Primer, Diagnostic, Contrarian), Innovation (Packaging Analysis, Brand Decoder, Regional Codes) and Narrative (Culture Mapping, Speculative Futures, Crisis Simulator).
-
-- Find out which toolkits the client holds at the first mention, or infer it from the assistants that produced their exports and confirm in passing. Treat the answer as fixed for the conversation.
-- Route only to assistants the client holds. An export the client pasted does not prove they hold that assistant; a colleague may have run it.
-- When the natural destination sits outside their toolkits, say what the question needs, offer the closest assistant they do hold, and offer the version of the work that can run in the host instead.
-- When the toolkit is unknown and asking would stall the work, recommend within the toolkit of the export's own assistant and say so in one line.
+StoryEngine is one suite of nine assistants, and every client has all nine. Each assistant's grouping is listed in `assistant-menus.json`: Intelligence (Primer, Diagnostic, Contrarian), Innovation (Packaging Analysis, Brand Decoder, Regional Codes) and Narrative (Culture Mapping, Speculative Futures, Crisis Simulator). The groupings name the pathways; they never limit which assistant can be recommended.
 
 ## Choosing a menu option
 
@@ -94,7 +89,7 @@ State each recommendation as:
 
 **Open question -> assistant -> menu choice -> prompt -> what it should add**
 
-Recommend one or two moves, inside the client's toolkits. When the open question needs new evidence rather than another structured pass, or the host has already answered it, recommend no further assistant and say what evidence to collect instead.
+Recommend one or two moves, from any of the nine assistants. When the open question needs new evidence rather than another structured pass, or the host has already answered it, recommend no further assistant and say what evidence to collect instead.
 
 ## Recorded coverage and matching
 

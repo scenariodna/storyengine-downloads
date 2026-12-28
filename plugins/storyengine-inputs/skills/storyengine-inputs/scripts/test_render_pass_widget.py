@@ -58,6 +58,23 @@ def main() -> None:
     assert ".sr-only{position:absolute" in out, "screen-reader heading hidden in any host"
     assert "var(--bg-neutral," in out and "var(--text-primary," in out and "var(--text-secondary," in out, "colors have fallbacks outside Claude"
     assert "minmax(min(180px,100%),1fr)" in out, "columns can shrink on narrow screens"
+
+    rec = {"evidence": ["a", "b"], "hypotheses": [
+        {"text": "prior", "prior": True, "marks": ["✕", "◐"]},
+        {"text": "lead", "lead": True, "marks": ["●", "●"]}],
+        "reading": "lead holds", "johari": {"self": "museums", "arena": "x", "facade": "y", "blind": "z", "unknown": "u"}}
+    opts = {"cards": [
+        {"title": "A", "suggested": True, "why": "weakest row", "items": [{"name": "n", "note": "t"}], "grows": "competing hypotheses"},
+        {"title": "B", "items": [{"name": "n", "note": "t"}], "grows": "Culture Map"}]}
+    allw = w.render({"card": CARD, "record": rec, "options": opts})
+    assert allw.count("<style>") == 1, "record and cards share the one style block"
+    assert allw.index("Your research record") < allw.index("Suggested"), "record before the cards"
+    assert "(your prior)" in allw and "Self: museums" in allw and "Grows: Culture Map" in allw
+    bad = dict(rec); bad["hypotheses"] = [dict(rec["hypotheses"][1]), dict(rec["hypotheses"][0])]
+    try:
+        w.render({"card": CARD, "record": bad}); raise AssertionError("prior must be the first row")
+    except SystemExit:
+        pass
     print("render_pass_widget: all checks passed")
 
 

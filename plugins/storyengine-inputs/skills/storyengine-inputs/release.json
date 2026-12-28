@@ -1,7 +1,7 @@
 {
   "name": "storyengine-inputs",
-  "version": "1.3.1",
-  "released": "2026-12-12",
+  "version": "1.3.2",
+  "released": "2026-12-28",
   "shared_files": [
     "references/assistant-menus.json",
     "references/assistant-menus.md",
@@ -19,10 +19,14 @@
     "scripts/test_render_pass_widget.py"
   ],
   "works_with": {
-    "storyengine-integration": "1.4.3",
+    "storyengine-integration": "1.6.2",
     "storyengine-audit-gate": "1.3.5"
   },
   "changes": [
+    "1.3.2 Claude package (28 December 2026), on 1.3.1: the tested 1.3.2-rc.3 build, contents unchanged apart from the version and status, carrying the files it shares with Integration 1.6.2. (1) All nine assistants: StoryEngine is one suite and every client has all nine, so the opening toolkit question and the toolkit routing limit are removed (SKILL.md, assistant-menus.md). (2) The research record and option cards are drawn by code inside the card widget (new scripts/render_record.py and scripts/render_options.py; render_pass_widget.py takes record and options). (3) The competing hypotheses table can be drawn with every mark open and no leading row (shared render_record.py, from 27 December).",
+    "1.3.2-rc.3: rc.3 (14 December 2026): StoryEngine moved to GPT-6.2 today; a reply now starts after about two minutes of silence and takes about three minutes in all. The stall rule waited only about 80 seconds and resent the prompt; it now waits about four minutes before treating a pass as unanswered, allows eight waits, and tells the user once that a pass takes about three minutes (storyengine-browser-run.md; Workshop lesson-pack.md).",
+    "1.3.2-rc.3: rc.2 (14 December 2026): after Tim's rc.1 test (6 minutes, no widget, record and cards reduced to prose), the record and option cards are drawn by code inside the one card widget from short slots (new shared scripts/render_record.py; render_lesson_widget.py and render_pass_widget.py take record and options). The skill never writes the record or cards as prose.",
+    "1.3.2-rc.3: all nine assistants. StoryEngine is one suite and every user has all nine; the toolkit question at the opening and the toolkit-scope routing limit are removed. Shared assistant-menus.md updated with Integration 1.5.0-rc.3.",
     "1.3.1: Shared pass card from Integration 1.4.3: label and progress strip name the host from the new `host` slot (\"this session\" when absent); card style works outside Claude (hidden screen-reader heading, color fallbacks, shrinkable columns, balanced line breaks). No other change.",
     "1.2.6: Archetype order corrected to the counterclockwise language order in the live StoryEngine instructions of 31 October 2026: Rebel, Sage, Magician; Explorer, Creator, Jester; Hero, Lover, Innocent; Caregiver, Ruler, Everyman. Replaces the 1.2.5 order (Everyman first, Innocent first).",
     "1.2.6: Tension partners corrected: each archetype mirrors its partner straight across the X axis (Everyman-Rebel, Ruler-Sage, Caregiver-Magician, Hero-Jester, Lover-Creator, Innocent-Explorer).",
@@ -45,23 +49,45 @@
     "1.2.0: Checks before building, fitted to correct-the-step-not-the-reading; menu-choice prompts with the shared header; stop as a next move; return checks; handoff with storyengine-integration; shared files."
   ],
   "files": {
-    "SKILL.md": "7ff3adac98052a540aa2f740364b32790aef4445a71e413271c0118e559b236e",
+    "SKILL.md": "88be20b0c9debabc6e48f1d7bfe3091ddcff00a56c68af811ec661f798ff607a",
     "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
-    "references/assistant-menus.md": "d171cb248a0f52dc750d2adadc18d08db5bc52e5a482f82ed2bc66265a363d74",
+    "references/assistant-menus.md": "d352e4854e3775aebe4a3a241a38439e1270cb753885d173e74d1bc36a468f5a",
     "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
     "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
     "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
     "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
     "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
     "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
-    "scripts/render_pass_widget.py": "ff9f6d8b9809cf3e57dff2f73b200eae880cf328f45aa7f1d3400d27214dc2d6",
+    "scripts/render_options.py": "fe8d7c956a33ac0a4c2b74f048810270999d004acb90980923a5a3bc37106336",
+    "scripts/render_pass_widget.py": "045cd2d02b5dd3d6246f7f31fe7670f321ea0abb104292f1647f629184327135",
+    "scripts/render_record.py": "2235bc2c2379c099638b27b9bcee9d2a690ec6edcf5dbe5c9367905d979ea1fe",
     "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
     "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
     "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
     "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
-    "scripts/test_render_pass_widget.py": "b7fc5a5852fa1990ae722217ad00a5fb970beebbc4139c780ac2499d6eb43c18"
+    "scripts/test_render_pass_widget.py": "1b145531d6c6cfc25aa1c221e5c44d57ac2c15341d1fc2611d5fb1c0f9f4cd04"
   },
   "upgrade_baselines": [
+    {
+      "id": "1.3.1",
+      "files": {
+        "SKILL.md": "7ff3adac98052a540aa2f740364b32790aef4445a71e413271c0118e559b236e",
+        "references/assistant-menus.json": "97fb0ac53a31813733ac6008e77d123ba09fb08107c6c92a8547dc5fb04d89e0",
+        "references/assistant-menus.md": "d171cb248a0f52dc750d2adadc18d08db5bc52e5a482f82ed2bc66265a363d74",
+        "references/checks.md": "48175184b3535c6783013b073979902132c40bf5940fc5ad8f20a9dd1f4fcb1e",
+        "references/map-geometry-standards.md": "0d4c59c4623a2bce8868e3ba05782154c4b9a1d74d6953cb09999d8064b0aaac",
+        "scripts/check_response.py": "b9bcc22c5bc36b9b0aea812722aaa6ed292d795714b3ed5e9745f3d17f403e89",
+        "scripts/fixtures/assistant-menus.json": "703bf7f778f8ee93e526cbfa78c71712d12b1537fd62c5220309954eca58ae2e",
+        "scripts/render_map.py": "23791280e3105d182e55c0ed82c8595f5d0392dfb70b9b28846dcdedbfcaa1d0",
+        "scripts/render_map_table.py": "fd1796fe1ac522e4ab72355252554b2245a7bfd56e7656048ed151a7e6411aac",
+        "scripts/render_pass_widget.py": "ff9f6d8b9809cf3e57dff2f73b200eae880cf328f45aa7f1d3400d27214dc2d6",
+        "scripts/test_check_response.py": "4cdc653681026fb31e0c1c4fd40c321f37f2737e9f72a3d74dc0ddd3bb65547d",
+        "scripts/test_observed_menus.py": "36b1ce4e3e09fb4631ab6a1391bce31925b26f2ad321911a5b604426a0f70483",
+        "scripts/test_render_map.py": "e71f98a1490fab5877ebfc0cc48a6dcd50d5c37bb1aa11d512350c921395c8c5",
+        "scripts/test_render_map_table.py": "7875b1fc85608f786985c559f69ef0bffed9725d87b740ead5d35f7ebb29f54d",
+        "scripts/test_render_pass_widget.py": "b7fc5a5852fa1990ae722217ad00a5fb970beebbc4139c780ac2499d6eb43c18"
+      }
+    },
     {
       "id": "claude-1.3.0",
       "files": {
@@ -152,5 +178,5 @@
     }
   ],
   "method_version": "1.4.0",
-  "status": "release"
+  "status": "released 1.3.2 (approved by Tim Stock, 28 December 2026)"
 }

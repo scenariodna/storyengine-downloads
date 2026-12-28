@@ -18,8 +18,8 @@
    "label": "Claude Inputs",
    "file": "storyengine-inputs-claude.zip",
    "skill": "storyengine-inputs",
-   "version": "1.3.1",
-   "sha256": "52a72c41c99578b442773a9412cf834cd6798300cb3307d2dbbfde2a1137e716"
+   "version": "1.3.2",
+   "sha256": "2f33be3e1a89d4585ee091f43b5c9a786a9413b563f09d5d98d91c726e9b9398"
   },
   {
    "label": "Perplexity Audit Gate",

@@ -5,7 +5,7 @@ description: Analyze scenarioDNA StoryEngine or Culture Mapping outputs. Use whe
 
 # StoryEngine Inputs
 
-Version 1.3.1, paired with `storyengine-integration` 1.4.3. Version history is in `release.json`. These files are identical in both skills and change together or not at all: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and fixtures, and the renderers `scripts/render_map.py`, `scripts/render_map_table.py` and `scripts/render_pass_widget.py` with their tests.
+Version 1.3.2, paired with `storyengine-integration` 1.6.2. Version history is in `release.json`. These files are identical in both skills and change together or not at all: `references/checks.md`, `references/assistant-menus.md`, `references/assistant-menus.json`, `references/map-geometry-standards.md`, `scripts/check_response.py` and its tests and fixtures, and the renderers `scripts/render_map.py`, `scripts/render_map_table.py` and `scripts/render_pass_widget.py` with their tests.
 
 ## When this runs
 
@@ -35,19 +35,13 @@ Claude is not another assistant in the suite and does not produce StoryEngine an
 
 Most sessions open with something like "I want to analyze StoryEngine outputs" and nothing attached. Do not explain the skill, list its capabilities, or ask a series of setup questions. Ask for the output and for one piece of scope, in two sentences:
 
-> Paste the output and I will take it from there. Which toolkit are you working with, Intelligence, Innovation, or Narrative, or some combination?
+> Paste the output and I will take it from there.
 
-If they paste without answering, infer the toolkit from the assistant that produced it and confirm in passing rather than asking again.
+If they have no output yet but have a question ("I want to use StoryEngine to look at X"), do not stop at asking for a paste. When `storyengine-integration` is installed, it takes the request. When it is not, recommend one starting assistant by the job the question needs, and give a first prompt in the Next moves format with the gateway link, so they leave with something to run.
 
-If they have no output yet but have a question ("I want to use StoryEngine to look at X"), do not stop at asking for a paste. When `storyengine-integration` is installed, it takes the request. When it is not, recommend one starting assistant inside their toolkit by the job the question needs, and give a first prompt in the Next moves format with the gateway link, so they leave with something to run.
+## The nine assistants
 
-## Toolkit scope
-
-Most users hold one toolkit of three assistants rather than all nine. A session that routes work to an assistant they cannot open wastes the session.
-
-Record what they have at the first mention and treat it as fixed for the conversation. Route only inside that scope. The toolkit of each assistant is listed in `references/assistant-menus.json`, and `references/assistant-menus.md` sets out the full rule. An export a user pastes does not prove they hold that assistant; a colleague may have run it. Where the natural destination for an open question sits outside it, say what the question needs, offer the closest assistant they do hold, and offer the version of the work that runs here instead.
-
-A single-toolkit user should never see less capability, only different routing.
+StoryEngine is one suite of nine assistants, and every user has all nine. Each assistant's grouping (Intelligence, Innovation, Narrative) is listed in `references/assistant-menus.json`; the groupings never limit which assistant can be recommended.
 
 ## How a session runs
 
@@ -386,7 +380,7 @@ When Integration is not installed, offer only the work this skill does, and do n
 ## Reference files
 
 - `references/checks.md`: the full arrival and return checks (shared with Integration)
-- `references/assistant-menus.md`: steering each assistant's own menu, the prompt header and toolkit scope (shared)
+- `references/assistant-menus.md`: steering each assistant's own menu, the prompt header and the nine assistants (shared)
 - `references/assistant-menus.json`: menu choices and warning lines for the nine assistants (shared)
 - `references/map-geometry-standards.md`: canonical coordinates for Culture Map, Johari Window, and Greimas Semiotic Square (shared)
 - `scripts/check_response.py`: optional checking script (shared)
